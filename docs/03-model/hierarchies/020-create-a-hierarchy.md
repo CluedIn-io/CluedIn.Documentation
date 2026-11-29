@@ -188,6 +188,28 @@ CluedIn creates one hierarchy for each golden record of the first level (the roo
 
     The hierarchies are created as drafts. You can review and modify each of them, and then publish it, as described in [Work in a hierarchy project](/model/hierarchies/work-in-a-hierarchy-project).
 
+    The recipe is saved, so that you can run it again later to [find new hierarchies](#find-new-hierarchies-from-a-saved-recipe). Recipe names are unique: to run a recipe again, use **Find new hierarchies** rather than creating it again with the same name.
+
 {: .note }
 The number of hierarchies that one recipe can create is limited by the **Max Number of Multi Projects from Top Roots** organization setting (50 by default). If the recipe matches more roots than that, no hierarchies are created; make the recipe more specific, or ask your administrator to raise the limit.
+
+### Find new hierarchies from a saved recipe
+
+The hierarchies created from a recipe stay as they are: new data does not change them. When new data completes the chain of a root golden record that was skipped before—for example, a contract vendor is added behind a wholesaler—run the saved recipe again to create hierarchies for such roots. CluedIn creates hierarchies only for roots that do not have one from the recipe yet; the hierarchies it created before are not changed.
+
+**To find new hierarchies from a saved recipe**
+
+1. On the navigation pane, go to **Management** > **Hierarchy Builder**.
+
+1. In the upper-left corner of the **Hierarchy Builder** page, select **Create** > **Find new hierarchies**.
+
+1. In **Recipe**, select the saved recipe. The pane shows the recipe, how many hierarchies have been created from it, and when it was last run.
+
+1. Select **Find new**. CluedIn shows how many root golden records qualify now and do not have a hierarchy from the recipe yet, how many already have one, and the names of the new roots.
+
+    ![Find new hierarchies pane for the Supply chain recipe, with 1 new root record qualifying and 2 that already have a hierarchy](/assets/images/management/hierarchy-builder/find_new_hierarchies_from_recipe.png)
+
+1. Select **Create new hierarchies**. A hierarchy is created for each new root, and the pane shows a summary.
+
+If you delete a hierarchy that was created from a recipe, its root counts as new again the next time you find new hierarchies. To delete a saved recipe, select it, and then select **Delete recipe**. The hierarchies created from it are kept.
 
