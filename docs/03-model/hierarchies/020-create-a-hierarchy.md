@@ -29,6 +29,8 @@ There are several ways to create a hierarchy:
 
 - [Create a hierarchy based on relations](#create-a-hierarchy-based-on-relations) – choose this option if you want to leverage the existing relations between golden records and visualize them in the hierarchy.
 
+- [Create hierarchies from a recipe](#create-hierarchies-from-a-recipe) – choose this option if you want to create many hierarchies at once, one for each golden record that has a complete chain of relations across several business domains.
+
 {: .important }
 After you save a hierarchy project, the hierarchy remains static. If any changes are made to the relations or edges outside of the hierarchy project, these changes do not become reflected in the hierarchy. To refresh node details such as the name and business domain, see [Sync entities](/model/hierarchies/work-in-a-hierarchy-project#sync-entities).
 
@@ -145,3 +147,47 @@ Sometimes your data has natural hierarchies that are represented as relations. Y
     - **Relations** tab – displays the relations between the golden record and other elements of the hierarchy.
 
     - **History** tab – displays records about new relations added to the golden record.
+
+## Create hierarchies from a recipe
+
+A recipe describes a multi-level relationship pattern: the business domain of each level, and the relation type that leads from one level to the next. For example:
+
+`/UltimateParent` —`/hasFinanceVendor`→ `/FinanceVendor` —`/hasWholeSaler`→ `/Wholesaler` —`/hasContractVendor`→ `/ContractVendor`
+
+CluedIn creates one hierarchy for each golden record of the first level (the root) that has **at least one** related golden record on every level of the recipe. Roots with a broken chain are skipped—for example, an ultimate parent that has a finance vendor, but no wholesaler behind it. Inside each hierarchy, only the complete chains are kept: a branch that stops before the last level is left out.
+
+**To create hierarchies from a recipe**
+
+1. On the navigation pane, go to **Management** > **Hierarchy Builder**.
+
+1. In the upper-left corner of the **Hierarchy Builder** page, select **Create** > **Create from recipe**.
+
+    The **Create hierarchies from recipe** pane opens on the right side of the page.
+
+1. In **Hierarchy name**, enter the name that each hierarchy starts with. Each hierarchy is named after it, followed by the name of its root golden record (for example, _Supply chain - Acme Holdings_). If several roots have the same name, a number is added to tell them apart.
+
+1. (Optional) In **Folder**, select the folder to create the hierarchies in.
+
+1. In **Levels**, define the recipe from the root down. For each level, do the following:
+
+    1. In **Business domain**, select the business domain of the golden records on this level.
+
+    1. For every level except the last one, in **Relation type**, select the edge type that leads to the next level, and in **Edge direction**, select whether the edge points from this level to the next one (**Outgoing**) or from the next level to this one (**Incoming**).
+
+    To add a level, select **Add level**. To remove a level, select the delete icon on it. A recipe needs at least two levels.
+
+    The recipe is summarized below the levels, so that you can check the whole chain at a glance.
+
+1. Select **Preview**. CluedIn shows how many root golden records qualify, how many are skipped and at which level they stop, and the names of the qualifying roots.
+
+    ![Create hierarchies from recipe pane with a four-level recipe and its preview, showing 2 of 4 root records qualifying](/assets/images/management/hierarchy-builder/create_hierarchies_from_recipe_preview.png)
+
+1. Select **Create hierarchies**. When the hierarchies are created, the pane shows a summary of how many hierarchies were created, how many roots were skipped because of a missing level, and any hierarchy that could not be created (for example, because a hierarchy with the same name already exists). Select a hierarchy in the summary to open it, or select **Done**.
+
+    ![Summary of the recipe after creation, with 2 hierarchies created and 2 roots skipped because of missing levels](/assets/images/management/hierarchy-builder/create_hierarchies_from_recipe_result.png)
+
+    The hierarchies are created as drafts. You can review and modify each of them, and then publish it, as described in [Work in a hierarchy project](/model/hierarchies/work-in-a-hierarchy-project).
+
+{: .note }
+The number of hierarchies that one recipe can create is limited by the **Max Number of Multi Projects from Top Roots** organization setting (50 by default). If the recipe matches more roots than that, no hierarchies are created; make the recipe more specific, or ask your administrator to raise the limit.
+
