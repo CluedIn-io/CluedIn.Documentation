@@ -203,7 +203,7 @@ names a formula uses at runtime.
 | `DocumentSize` | Number or blank | Document size |
 | `ProviderDefinitionId` | GUID or blank | Provider definition identifier of the source that sent a data part |
 | `ProviderDefinitionIds` | Single-column GUID table | Provider definition identifiers of the record's sources. A data part has only its own; a golden record has those of all its data parts |
-| `Providers` | Single-column text table | Origins of the record's identifiers, for example the source name in `/Customer#Salesforce:123` |
+| `Providers` | Single-column text table | Origins of all the record's identifiers, for example `Salesforce` from `/Customer#Salesforce:123`. An identifier's origin is not necessarily the source that sent the record; use `ProviderDefinitionId` for that |
 | `OutgoingEdges`, `IncomingEdges` | Tables | Relationship edges carried on the record - see below |
 | `_metadataId` | GUID | Internal identity used by the runtime; do not set it. The formula editor does not offer it |
 

@@ -100,18 +100,6 @@ Another example is to select from data parts belonging to a particular business 
 GetVocabularyKeyValue(DataPart, "customer.sourceTier") = "Authoritative"
 ```
 
-To select from data parts sent by a particular source, filter on the data part's provider definition ID, or on the provider names taken from its identifiers:
-
-```powerfx
-!IsEmpty(Filter(DataPart.ProviderDefinitionIds, Value = GUID("03b88b70-d11f-4572-8f3d-ab6260610498")))
-```
-
-```powerfx
-"Salesforce" in DataPart.Providers
-```
-
-A data part's `ProviderDefinitionIds` and `Providers` hold only that data part's own sources, not those of the whole golden record.
-
 This pattern is useful for survivorship requirements such as:
 
 - Use the latest value only from data parts that have passed a validation check.
@@ -120,6 +108,16 @@ This pattern is useful for survivorship requirements such as:
 - Combine several conditions to model more complex source-governance rules.
 
 The condition is evaluated against the data part being considered for survivorship. It receives two variables: `DataPart`, the candidate data part, and `GoldenRecord`, the golden record it belongs to. There is no `Entity` variable in this condition. Vocabulary values are text, so compare them with text such as `"true"` rather than the Boolean `true`. See [Power Fx formulas](/govern/rules/power-fx-formulas#the-context-variables).
+
+To select data parts sent by a particular source, compare the data part's provider definition ID with the ID of that source:
+
+```powerfx
+DataPart.ProviderDefinitionId = GUID("03b88b70-d11f-4572-8f3d-ab6260610498")
+```
+
+For a data part, `ProviderDefinitionIds` holds that same single ID, so `!IsEmpty(Filter(DataPart.ProviderDefinitionIds, Value = GUID("03b88b70-d11f-4572-8f3d-ab6260610498")))` matches the same data parts.
+
+`DataPart.Providers` is different: it lists the origins of all the data part's identifiers, not only the source that sent it. For example, a data part sent by a file data source that carries a `/Customer#Salesforce:123` identifier has `Salesforce` among its providers. So `"Salesforce" in DataPart.Providers` matches every data part with a Salesforce identifier, whichever source sent it. To select by the sending source, use `ProviderDefinitionId`.
 
 {:.important}
 If no candidate data part matches the condition, the **Latest Matching Condition** action cannot select a matching data part. Design the rule conditions so that the expected records can satisfy the expression, or use additional survivorship rules to provide an appropriate fallback.
