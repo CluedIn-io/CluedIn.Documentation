@@ -120,7 +120,9 @@ Go to **Administration** > **Feature Flags**, and then enable the **Manual data 
 | Action | How |
 |--|--|
 | Add a record | Type into the next empty row, or select **Add row** |
-| Add many records from Excel or a CSV file | Copy them and paste into the table, or select **Smart paste** |
+| Paste cells from Excel | Select the first cell and press **Ctrl+V**: the cells go in place, as in Excel, adding rows as needed |
+| Add many records from Excel or a CSV file, matching their columns to the fields | Paste rows with their header row, press **Ctrl+Shift+V**, or select **Smart paste** |
+| Fill cells by dragging, as in Excel | Drag the small square at the bottom-right corner of the selection (the fill handle) down, up, left or right. Double-click it to fill down as far as the column next to it has data. |
 | Copy the selected cell into the empty cells below it | **Fill down**. Cells that already have a value are not changed. |
 | Keep the header row or the first column in view while scrolling | **Freeze** > **Freeze header row** / **Freeze first column** |
 | Show only the rows with a missing required field or a value that breaks a validation rule | **Filter** > **Rows with issues** |
@@ -154,15 +156,34 @@ Selecting a cell with a single click puts it in Ready mode. On a Mac, use **⌘*
 | Fill down / fill right: copy the top row (or left column) of the selection into the rest of it; with one cell selected, copy the cell above (or to the left) | **Ctrl+D** / **Ctrl+R** |
 | Copy the value of the cell above into the cell, to edit it | **Ctrl+'** |
 | Insert the current date / time | **Ctrl+;** / **Ctrl+Shift+;** |
-| Copy, cut, paste | **Ctrl+C**, **Ctrl+X**, **Ctrl+V**. Selected cells are copied as rows of tab-separated values, as Excel does. A single value pasted over several selected cells goes into all of them; a block of cells pasted from Excel opens [Smart paste](#paste-records-from-excel). |
+| Copy, cut, paste | **Ctrl+C**, **Ctrl+X**, **Ctrl+V**. Selected cells are copied as rows of tab-separated values, as Excel does. A block of cells pastes in place from the selected cell; a single value pasted over several selected cells goes into all of them. Rows pasted with a header row of field names open [Smart paste](#paste-records-from-excel). |
+| Paste with Smart paste | **Ctrl+Shift+V** |
 | Open the list of a list cell (such as a country) | **Alt+↓**, or start typing |
 | Undo, redo, save | **Ctrl+Z**, **Ctrl+Y**, **Ctrl+S**. While typing in a cell, **Ctrl+Z** cancels the typing, as in Excel. |
 
-Fill down, **Ctrl+D**, **Ctrl+R** and clearing don't change an identifier seed column, so its values stay unique.
+Fill down, **Ctrl+D**, **Ctrl+R**, the fill handle and clearing don't change an identifier seed column, so its values stay unique, nor a [calculated](/ingest/manual-data-entry/calculated-fields) column, whose values come from its formula.
+
+### Fill cells with the fill handle
+
+As in Excel, the selected cells have a small square at their bottom-right corner, the fill handle. Drag it over the cells to fill; a dashed outline shows them.
+
+![The fill handle of a Street address cell holding Unit 1, dragged down over the next three cells, which have a dashed outline]({{ "/assets/images/integration/manual-data-entry/manual-data-entry-fill-handle.png" | relative_url }})
+
+What the cells get follows Excel:
+
+| The selection holds | The fill gives |
+|--|--|
+| One number, such as `5` | Copies of it. Hold **Ctrl** when you let go to count on instead: `6`, `7`, … |
+| Two or more numbers, such as `1`, `3` | The next numbers in the series: `5`, `7`, … Hold **Ctrl** to repeat them instead. |
+| A date (`YYYY-MM-DD`) | The next days, or the series of the selected dates. |
+| Text ending in a number, such as `Unit 1` or `CUST-008` | `Unit 2`, `Unit 3`, … (keeping zeros in front: `CUST-009`, `CUST-010`). |
+| Anything else | Copies, repeating the selection. |
+
+Filling upward or to the left counts backward. Double-click the fill handle to fill down as far as the column next to the selection has data. Filling into the empty rows below the records makes them records.
 
 ### Paste records from Excel
 
-Copy rows from Excel, Google Sheets or a CSV file—with or without their header row—and paste them anywhere in the table (or select **Smart paste** and paste them into the box).
+Copy rows from Excel, Google Sheets or a CSV file and paste them into the table. When the first row holds column names that match the fields, the **Smart paste** panel opens to match the columns to the fields; to open it for any pasted rows, press **Ctrl+Shift+V**, or select **Smart paste** and paste them into the box. Other blocks of cells go in place from the selected cell, as in Excel.
 
 1. The **Smart paste** panel shows each pasted column, a few of its values, and the field it goes to. Columns are matched to the fields by their names, and AI matches the rest from their names and values—for example, **Town** to **City** or **Staff** to **Employees**. If the first row isn't column names, clear **The first row holds the column names**: the columns then go to the fields in order, starting at the selected column.
 

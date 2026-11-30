@@ -80,19 +80,23 @@ A form field is an element in a manual data entry project that represents a prop
 
     - **Long text**, **Number**, **Date**, **Email address**, **Web address (URL)**, **Phone number** and **Image (link)** – an input made for that kind of value. Each one also checks the value's format; see [field types](/ingest/manual-data-entry/validation-rules#field-types-and-the-format-they-imply). An image link shows a preview of the image.
 
-    - **Pick List** – an input type where you can select an option from a predefined list. If you select this form field type, you need to add the options for the list.
+    - **Calculated (formula)** – a value computed from the record's other fields with an Excel-style formula, for example `=[First name] & " " & [Last name]`. It can't be typed over. See [Calculated fields](/ingest/manual-data-entry/calculated-fields).
+
+    - **Pick List** – an input type where you can select an option from a list: items you enter, or the golden records of a business domain.
 
     - **Toggle** – an input type where you can switch between two states—true or false.
 
     - **Date and time**, **Time** – a date and time, or a time of day.
 
-1. If you selected **Pick List** in the previous step, add the pick list items:
+1. If you selected **Calculated (formula)**, enter the **Formula**. It is checked as you type, and the fields and functions you can use are listed under it. For the formula language, see [Calculated fields](/ingest/manual-data-entry/calculated-fields).
+
+1. If you selected **Pick List**, add its items. Under **Items**, **Enter the items** is selected:
 
     1. In the **Pick list items** field, enter an option for the list, and then select **+ Add item**.
 
         The pick list item appears in the **Added pick list items section**.
 
-    1. To add more pick list items, repeat step 6.1.
+    1. To add more pick list items, repeat the previous step.
 
         ![Form Field Type set to Pick List, with three items in Added pick list items: Project Manager, Accountant and Delivery Manager]({{ "/assets/images/integration/manual-data-entry/manual-data-entry-pick-list.png" | relative_url }})
 
@@ -102,9 +106,13 @@ A form field is an element in a manual data entry project that represents a prop
 
         When records are entered, the list offers only the items for the value chosen in the other field, and stays unavailable until that field has a value.
 
-1. If you selected **Text Field** and the value must come from a list of records—like a vocabulary key of the [Lookup data type](/model/data-catalog/lookup-data-type)—under **Allowed values**, select **Records of a glossary term**, and then select the glossary term. The names of the golden records in the term are the values to choose from.
+    To take the items from CluedIn instead—for example, the Country golden records you already have—select **Golden records of a business domain** under **Items**, select the business domain and, optionally, the vocabulary key whose value to show under **Value to show** (the record name by default). The list then offers the golden records that exist when records are entered. To narrow it by another field, select that field under **Depends on another field** and enter the vocabulary key of the records' property that holds the matching value.
+
+1. If you selected **Text Field** and the value must come from a list of records—like a vocabulary key of the [Lookup data type](/model/data-catalog/lookup-data-type)—under **Allowed values**, select **Records of a glossary term**, and then select the glossary term. The names of the golden records in the term are the values to choose from. To offer all the golden records of a business domain instead, select **Golden records of a business domain**, and then select the business domain and, optionally, the **Value to show**.
 
     ![Allowed values set to Records of a glossary term, with the Customers glossary term selected and an optional field to depend on]({{ "/assets/images/integration/manual-data-entry/manual-data-entry-allowed-values-glossary.png" | relative_url }})
+
+    ![Allowed values set to Golden records of a business domain, with the Customer59618 business domain selected, an empty Value to show (the record name), and an optional field to depend on]({{ "/assets/images/integration/manual-data-entry/manual-data-entry-allowed-values-golden-records.png" | relative_url }})
 
     To narrow the list by another field (cascading), select that field under **Depends on another field**, and then enter the vocabulary key of the records' property that holds the matching value. For example, for a City field whose records have a `city.state` property, depend on the State field and enter `city.state`.
 
@@ -142,7 +150,7 @@ A form field is an element in a manual data entry project that represents a prop
 
     The form field is added to the **Form Fields** tab of the manual data entry project.
 
-1. To add more form fields, repeat steps 1–14.
+1. To add more form fields, repeat steps 1–15.
 
     Once you have created all the form fields you need, [review](#review-and-modify-mapping-configuration) the mapping configuration for the records that will be created in a project and modify it as needed.
 
