@@ -121,7 +121,7 @@ When the **Golden Record History - New Tree View** [feature flag](/administer/fe
 - **Date** – limits the versions to **Any time**, or to the last 7, 30, or 90 days.
 - **Sort** – **Newest first** or **Oldest first**.
 
-Every active filter appears as a chip above the list. Select the **x** on a chip to remove that filter, or **Clear all** to remove them all. Each filter change updates the list, the counts, and the lineage immediately.
+Every active filter appears as a chip in the toolbar. Select the **x** on a chip to remove that filter, or **Clear all** to remove them all. If there are more chips than fit, select **N more…** to see and remove the rest. Each filter change updates the list, the counts, and the lineage immediately.
 
 ### Sources and fields
 
