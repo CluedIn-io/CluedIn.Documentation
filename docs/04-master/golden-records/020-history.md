@@ -155,7 +155,7 @@ Select a row to open its version details. Select any field name to open that fie
 
 The lineage is always to the left of the list. By default it is collapsed to a narrow rail: the golden record's star, one grey line, and one dot in the source's color for each row. A note above the list tells you whether it's collapsed or how many sources it shows.
 
-To expand or collapse the lineage, select the handle on its edge. To change its width, drag the edge; the width you choose is remembered. Drag the edge back towards the rail to collapse it, or double-click it to reset the width.
+To expand or collapse the lineage, select the handle on its edge. To change its width, drag the edge. The lineage remembers its width and whether you left it expanded or collapsed. Drag the edge back towards the rail to collapse it, or double-click it to reset the width.
 
 When expanded, each source in the list has its own column. Its line runs from the gold bar at the top, which joins all sources into the golden record, down to its last version in the list, and continues dashed when the source has older versions that aren't shown. Merges are drawn as dashed grey lines.
 
