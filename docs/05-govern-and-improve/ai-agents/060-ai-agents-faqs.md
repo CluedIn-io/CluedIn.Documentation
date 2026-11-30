@@ -25,7 +25,7 @@ This article addresses commonly asked questions about [AI agents](/govern/ai-age
 
 CluedIn is deployed inside your Azure tenant. CluedIn does not build its own AI or large language models (LLMs); instead, customers bring their own LLMs.
 
-As of now, CluedIn supports two mechanisms for enabling AI features in CluedIn. In future, a third mechanism will be added. Details about these mechanisms are provided below.
+CluedIn supports three mechanisms for enabling AI features. Details about these mechanisms are provided below.
 
 ### Fully local (on-premises or private infrastructure)
 
@@ -45,14 +45,13 @@ How it works:
 
 This is the most common setup that CluedIn customers use for AI features.
 
-<!-- Hiding this section since the code is peding rebase, test and merge activities>
-### Open chat/public API (coming in November 2025)
+### Public provider APIs
 
-- This option will support publicly hosted LLMs (including [Google Gemini](https://gemini.google.com/), [Open AI](https://openai.com/), and [Anthropic Claude](https://claude.ai/)).
-- In this configuration, communication occurs over the public internet, secured via HTTPS and authenticated API tokens.
-- Data remains encrypted during transit and at rest, but customers must ensure they trust the provider’s Terms and Conditions regarding data usage. For example, some providers commit not to use API data for training.
+- CluedIn can call hosted LLMs directly through each provider's own API: [OpenAI](https://platform.openai.com/), [Anthropic Claude](https://www.anthropic.com/api), [Google Gemini](https://ai.google.dev/), [Amazon Bedrock](https://aws.amazon.com/bedrock/) and [Databricks Model Serving](https://docs.databricks.com/aws/en/machine-learning/model-serving/).
+- In this configuration, communication occurs over the public internet, secured via HTTPS and authenticated with the API key or token you provide. Amazon Bedrock requests stay within the AWS region you choose, and Databricks requests go to your own workspace.
+- Data remains encrypted in transit, but you must make sure you trust the provider's terms and conditions regarding data usage. For example, some providers commit not to use API data for training.
 
--->
+To set up any of these providers, see [Configure a platform](/govern/ai-agents/prerequisites-to-using-ai-agents#configure-a-platform).
 
 ## AI agent configuration
 
