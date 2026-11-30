@@ -132,6 +132,7 @@ The filter pane on the left is one list with two categories, **Sources** and **F
 - Select a category or group header to collapse or expand it. When something is selected, the header shows how many, with **Clear** to clear them.
 - Sources and each field group show eight items at first. Select **Show all** to see the rest, or **Show fewer** to go back.
 - The category headers stay at the top of the pane while you scroll, and **Fields** also stays at the bottom so you can always reach it.
+- While fields are selected, select **View values** in the **Fields** header to see them side by side: the golden record's current value of each selected field, then a table of the value every data part gave it. Select **Back to history** to return to the list.
 
 ![The filter pane scrolled down: the Sources header stays at the top, and the Fields header with its Metadata group below]({{ "/assets/images/golden-records/history-v2/filter-panel.png" | relative_url }})
 
