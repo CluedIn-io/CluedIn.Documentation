@@ -52,7 +52,7 @@ The **AI Agents** feature is controlled by [feature flags](/administer/feature-f
 
 The **AI Agents** feature requires you to define the configuration for the following:
 
-- Platform – that is, the environment where your AI model lives. For example, in Azure, the platform is the Azure OpenAI Service.
+- Platform – that is, the environment where your AI model lives. For example, in Azure, the platform is the Azure OpenAI Service. CluedIn also connects to Claude, OpenAI, Amazon Bedrock, Gemini and Databricks Model Serving.
 
 - Deployment – that is, a specific version of a model you want to use. For GPT-based deployments, we recommend **GPT-5.1 or higher**.
 
@@ -60,7 +60,7 @@ The **AI Agents** feature requires you to define the configuration for the follo
 
 ### Configure a platform
 
-A platform is an external AI service provider that hosts and manages the AI models used by agents. The platform defines the foundational capabilities and APIs that agents interact with. An example of a platform is Azure OpenAI Service.
+A platform is an external AI service provider that hosts and manages the AI models used by agents. The platform defines the foundational capabilities and APIs that agents interact with. Examples of platforms are Azure OpenAI Service, OpenAI, Amazon Bedrock, Gemini and Databricks Model Serving.
 
 **To configure a platform**
 
@@ -70,15 +70,47 @@ A platform is an external AI service provider that hosts and manages the AI mode
 
 1. Enter a user-friendly **Name** of the platform.
 
-1. In the **Platform** list, select one of the available platforms. Currently, only the **Azure Open AI** platform is available.
+1. In the **Platform** list, select the provider that hosts your AI models: **Azure Open AI**, **Claude**, **OpenAI**, **Amazon Bedrock**, **Gemini** or **Databricks Model Serving**.
 
-1. Provide the **API Key** and **Base URL** so that CluedIn can authenticate and send requests to the platform hosting the AI models.
+1. Provide the connection details for that provider so that CluedIn can authenticate and send requests to it. The fields differ by provider. See [Platform connection settings](#platform-connection-settings).
 
     ![The Create pane for an AI platform, with Name, Platform set to Azure Open AI, Api Key and Base Url filled in]({{ "/assets/images/management/ai-agents/configure-a-platform/create_platform_pane.png" | relative_url }})
 
 1. Select **Create**.
 
     The platform is created, and you can proceed to configure the deployment.
+
+#### Platform connection settings
+
+| Platform | Field | Required | What to enter |
+|--|--|--|--|
+| **Azure Open AI** | **Api Key** | Required | A key from the **Keys and Endpoint** page of your Azure OpenAI or Azure AI Foundry resource. |
+| | **Base Url** | Required | The endpoint URL from the same page, for example `https://my-resource.openai.azure.com/`. |
+| **Claude** | **Api Key** | Required | An API key from the Anthropic Console (`console.anthropic.com`). |
+| **OpenAI** | **Api Key** | Required | An API key from the OpenAI Platform (`platform.openai.com`) **API keys** page. |
+| | **Organization Id** | Optional | The OpenAI organization to bill, for example `org-abc123`. Needed only when the key belongs to more than one organization. |
+| | **Project Id** | Optional | The OpenAI project to bill, for example `proj_abc123`. |
+| **Amazon Bedrock** | **Region** | Required | The AWS region code where you use Bedrock, for example `us-east-1`. |
+| | **Api Key** | Required, unless you use an access key | An Amazon Bedrock API key, created in the Bedrock console under **API keys**. |
+| | **Access Key Id** | Required, unless you use an API key | The access key ID of an IAM user or role that is allowed to call Bedrock, for example with the `AmazonBedrockLimitedAccess` policy. |
+| | **Secret Access Key** | Required with **Access Key Id** | The secret access key that belongs to that access key ID. |
+| | **Session Token** | Optional | The session token, only if the access key is temporary (from AWS STS). |
+| **Gemini** | **Api Key** | Required | A Gemini API key from Google AI Studio (`aistudio.google.com`). |
+| **Databricks Model Serving** | **Workspace Url** | Required | The URL of your Databricks workspace, for example `https://adb-1234567890123456.7.azuredatabricks.net`. |
+| | **Access Token** | Required | A personal access token or a service principal token with **Can Query** permission on the serving endpoints you want to use. |
+
+Use **Test Connection** before you save to check that CluedIn can reach the provider with these settings.
+
+#### Deployment names by platform
+
+The **Name** of a deployment is the identifier that the provider expects for the model:
+
+- **Azure Open AI** – the deployment name you chose in Azure, for example `gpt-5.1`.
+- **Claude** – the Claude model ID, for example `claude-opus-5-5`.
+- **OpenAI** – the OpenAI model ID, for example `gpt-5.4-mini` or `text-embedding-3-small`.
+- **Amazon Bedrock** – the Bedrock model ID or inference profile ID, for example `amazon.nova-pro-v1:0` or `us.anthropic.claude-sonnet-4-5-20250929-v1:0`. Many newer models can only be called on demand through an inference profile. If Bedrock rejects a model ID, use the inference profile ID for your geography (it starts with a prefix such as `us.` or `eu.`).
+- **Gemini** – the Gemini model ID, for example `gemini-2.5-flash`.
+- **Databricks Model Serving** – the name of the serving endpoint, for example `databricks-claude-sonnet-4`. Only endpoints that serve a chat or embeddings model can be used.
 
 ### Configure a deployment
 
