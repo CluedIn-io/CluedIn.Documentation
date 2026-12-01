@@ -87,9 +87,37 @@ immediately and removes its delivery history.
 - A failed delivery is not retried automatically, and only the most recent delivery's result is
   kept - there is no delivery history beyond it.
 
+## Turn off webhook delivery for an installation
+
+Webhook delivery is on by default. If no organization on your installation uses webhooks, a
+platform administrator can turn delivery off to save the work CluedIn otherwise does for every
+platform event (building the payload and looking up matching subscriptions).
+
+| Setting | Environment variable | Default | Effect |
+|---|---|---|---|
+| `Webhooks.Dispatch.Enabled` | `CLUEDIN_APPSETTINGS__WEBHOOKS_DISPATCH_ENABLED` | `true` | When `false`, no events are delivered to any webhook subscription on any organization. |
+
+Set the environment variable to `false` on every CluedIn server pod (`cluedin-server`,
+`cluedin-server-processing`, and `cluedin-server-crawling`), then restart them. Each pod logs one of
+these lines at startup, so you can check which mode it is running in:
+
+```text
+[WebhookDispatch] Webhook delivery is enabled (Webhooks.Dispatch.Enabled = true), subscribing to events
+[WebhookDispatch] Webhook delivery is disabled (Webhooks.Dispatch.Enabled = false), not subscribing to events
+```
+
+When delivery is off:
+
+- You can still create, view, and delete webhook subscriptions under **Developer features >
+  Webhooks**, but no events are sent to them.
+- CluedIn removes the shared `RemoteEvents_WebhookDispatch` message queue, so events don't pile up
+  while delivery is off.
+- Events raised while delivery is off are never delivered, not even after you turn it back on.
+
 ## If something goes wrong
 
 | Symptom | Cause | Fix |
 |---|---|---|
 | **Endpoint URL** shows "Use a secure address that starts with https://" | The URL is not `https://`, or it resolves to a private/loopback address | Use a public `https://` endpoint |
 | **Last delivery** shows **Failed** | Your endpoint returned a non-2xx status, or could not be reached | Check your endpoint's logs for the matching `sequenceNumber`; CluedIn does not retry a failed delivery |
+| No webhook receives any event, and **Last delivery** never updates | Webhook delivery is turned off for the installation (`Webhooks.Dispatch.Enabled` is `false`) | Ask your platform administrator to set `CLUEDIN_APPSETTINGS__WEBHOOKS_DISPATCH_ENABLED` to `true`, or remove it, on the server pods, then restart them |
