@@ -27,11 +27,15 @@ Use the filter above the table to find a register by country, register or identi
 | Brazil | [CNPJ](/govern/rest-api-enricher-samples/cnpj-brazil) | CNPJ | not needed |
 | Canada | [Corporations Canada](/govern/rest-api-enricher-samples/corporations-canada) | Corporation number or business number | ISED API key (free) |
 | Colombia | [RUES](/govern/rest-api-enricher-samples/rues-colombia) | NIT | optional |
+| Croatia | [Court Register (Sudski registar)](/govern/rest-api-enricher-samples/sudreg-croatia) | OIB or MBS | Court Register client ID and secret (free) |
+| Czech Republic | [ARES](/govern/rest-api-enricher-samples/ares-czech-republic) | IČO | not needed |
 | Estonia | [e-Business Register](/govern/rest-api-enricher-samples/e-business-register-estonia) | Registry code | not needed |
 | Finland | [Finnish Business Information System](/govern/rest-api-enricher-samples/ytj-finland) | Business ID (Y-tunnus) | not needed |
+| France | [Recherche d'entreprises](/govern/rest-api-enricher-samples/recherche-entreprises-france) | SIREN | not needed |
 | Greece | [GEMI](/govern/rest-api-enricher-samples/gemi-greece) | GEMI number or AFM | GEMI Open Data API key (free) |
 | Hong Kong | [Companies Registry](/govern/rest-api-enricher-samples/companies-registry-hong-kong) | Business Registration number | not needed |
 | India | [MCA company master data](/govern/rest-api-enricher-samples/mca-india) | CIN | data.gov.in API key (free) |
+| Ireland | [Companies Registration Office](/govern/rest-api-enricher-samples/cro-ireland) | Company number | CRO Open Services API key (free) |
 | Israel | [Companies Registrar](/govern/rest-api-enricher-samples/companies-registrar-israel) | Company number | not needed |
 | Japan | [gBizINFO](/govern/rest-api-enricher-samples/gbizinfo-japan) | Corporate number | gBizINFO API token (free) |
 | Latvia | [Enterprise Register](/govern/rest-api-enricher-samples/enterprise-register-latvia) | Registration number | not needed |
@@ -42,6 +46,7 @@ Use the filter above the table to find a register by country, register or identi
 | Nigeria | [CAC](/govern/rest-api-enricher-samples/cac-nigeria) | RC number | CAC VAS API key (paid) |
 | Norway | [Brønnøysund Register Centre](/govern/rest-api-enricher-samples/brreg-norway) | Organization number | not needed |
 | Philippines | [SEC](/govern/rest-api-enricher-samples/sec-philippines) | SEC registration number | SEC API Marketplace key and secret |
+| Poland | [National Court Register (KRS)](/govern/rest-api-enricher-samples/krs-poland) | KRS number | not needed |
 | Saudi Arabia | [Wathq Commercial Registration](/govern/rest-api-enricher-samples/wathq-saudi-arabia) | CR number | Wathq API key (paid) |
 | Serbia | [APR](/govern/rest-api-enricher-samples/apr-serbia) | Registration number | not needed |
 | Singapore | [ACRA](/govern/rest-api-enricher-samples/acra-singapore) | UEN | optional |
@@ -49,5 +54,29 @@ Use the filter above the table to find a register by country, register or identi
 | Slovenia | [AJPES Business Register](/govern/rest-api-enricher-samples/ajpes-slovenia) | Registration or tax number | AJPES username and password (paid) |
 | South Africa | [CIPC](/govern/rest-api-enricher-samples/cipc-south-africa) | Enterprise number | CIPC APIVerse subscription key |
 | South Korea | [OpenDART](/govern/rest-api-enricher-samples/opendart-south-korea) | DART corporation code | OpenDART API key (free) |
+| Sweden | [Bolagsverket](/govern/rest-api-enricher-samples/bolagsverket-sweden) | Organisation number | Bolagsverket client ID and secret (free) |
+| Switzerland | [Zefix](/govern/rest-api-enricher-samples/zefix-switzerland) | UID (CHE number) | Zefix PublicREST user name and password (free) |
 | Taiwan | [Ministry of Economic Affairs](/govern/rest-api-enricher-samples/moea-taiwan) | Unified business number | not needed |
 | Thailand | [Open-DBD](/govern/rest-api-enricher-samples/dbd-thailand) | Juristic person registration number | not needed |
+| United States | [SEC EDGAR](/govern/rest-api-enricher-samples/sec-edgar-united-states) | CIK | not needed (a User-Agent with your contact email is required) |
+
+## Registers covered by other enrichers or not covered
+
+Some registers already have their own enricher, so they don't need a REST API enricher sample:
+
+| Register | Enricher |
+| -------- | -------- |
+| Denmark – Central Business Register (CVR) | [CVR](/govern/enrichment/cvr) |
+| United Kingdom – Companies House | [Companies House](/govern/enrichment/companies-house) |
+| Global – Legal Entity Identifiers (LEI) | [Gleif](/govern/enrichment/gleif) |
+| Global – company data from many registers | [OpenCorporates](/govern/enrichment/open-corporates) |
+
+There is no sample for a register that doesn't offer a per-company REST API, or whose API we couldn't verify. For example:
+
+- **Germany** – the Handelsregister and Unternehmensregister have no public API.
+- **Belgium** – the Crossroads Bank for Enterprises (KBO/BCE) publishes bulk open-data files; its web services are paid and SOAP-based.
+- **Austria** – the Firmenbuch is available only through licensed clearing houses.
+- **Italy** and **Spain** – company data is available only through paid commercial channels (InfoCamere, Registradores).
+- **Lithuania** – the Register of Legal Entities open-data API didn't answer reliably when the samples were written.
+
+If you need one of these, use a commercial data provider, or ask your CluedIn contact.
