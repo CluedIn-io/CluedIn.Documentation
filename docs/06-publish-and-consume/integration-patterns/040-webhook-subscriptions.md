@@ -22,6 +22,8 @@ polling the API.
 
 - Tenant management access (`Informed` to view subscriptions, `Consultant` to create, delete, or
   send a test event) under **Developer features**.
+- Webhook delivery turned on for your installation by a platform administrator - it is off by
+  default. See [Turn on webhook delivery for an installation](#turn-on-webhook-delivery-for-an-installation).
 - An HTTPS endpoint in your own system that can receive a POST request and respond quickly - CluedIn
   does not wait for your endpoint to finish processing.
 
@@ -87,19 +89,20 @@ immediately and removes its delivery history.
 - A failed delivery is not retried automatically, and only the most recent delivery's result is
   kept - there is no delivery history beyond it.
 
-## Turn off webhook delivery for an installation
+## Turn on webhook delivery for an installation
 
-Webhook delivery is on by default. If no organization on your installation uses webhooks, a
-platform administrator can turn delivery off to save the work CluedIn otherwise does for every
-platform event (building the payload and looking up matching subscriptions).
+Webhook delivery is off by default, because handling every platform event (building the payload
+and looking up matching subscriptions) costs work that an installation without webhooks doesn't
+need. A platform administrator has to turn it on before any webhook receives events.
 
 | Setting | Environment variable | Default | Effect |
 |---|---|---|---|
-| `Webhooks.Dispatch.Enabled` | `CLUEDIN_APPSETTINGS__WEBHOOKS_DISPATCH_ENABLED` | `true` | When `false`, no events are delivered to any webhook subscription on any organization. |
+| `Webhooks.Dispatch.Enabled` | `CLUEDIN_APPSETTINGS__WEBHOOKS_DISPATCH_ENABLED` | `false` | When `true`, events are delivered to the webhook subscriptions of every organization. When `false`, no events are delivered. |
 
-Set the environment variable to `false` on every CluedIn server pod (`cluedin-server`,
-`cluedin-server-processing`, and `cluedin-server-crawling`), then restart them. Each pod logs one of
-these lines at startup, so you can check which mode it is running in:
+Set the environment variable to `true` on every CluedIn server pod (`cluedin-server`,
+`cluedin-server-processing`, and `cluedin-server-crawling`), then restart them. Use the same value
+on every pod: a pod with delivery off removes the shared queue that pods with delivery on read from.
+Each pod logs one of these lines at startup, so you can check which mode it is running in:
 
 ```text
 [WebhookDispatch] Webhook delivery is enabled (Webhooks.Dispatch.Enabled = true), subscribing to events
@@ -112,7 +115,7 @@ When delivery is off:
   Webhooks**, but no events are sent to them.
 - CluedIn removes the shared `RemoteEvents_WebhookDispatch` message queue, so events don't pile up
   while delivery is off.
-- Events raised while delivery is off are never delivered, not even after you turn it back on.
+- Events raised while delivery is off are never delivered, not even after you turn it on.
 
 ## If something goes wrong
 
@@ -120,4 +123,4 @@ When delivery is off:
 |---|---|---|
 | **Endpoint URL** shows "Use a secure address that starts with https://" | The URL is not `https://`, or it resolves to a private/loopback address | Use a public `https://` endpoint |
 | **Last delivery** shows **Failed** | Your endpoint returned a non-2xx status, or could not be reached | Check your endpoint's logs for the matching `sequenceNumber`; CluedIn does not retry a failed delivery |
-| No webhook receives any event, and **Last delivery** never updates | Webhook delivery is turned off for the installation (`Webhooks.Dispatch.Enabled` is `false`) | Ask your platform administrator to set `CLUEDIN_APPSETTINGS__WEBHOOKS_DISPATCH_ENABLED` to `true`, or remove it, on the server pods, then restart them |
+| No webhook receives any event, and **Last delivery** never updates | Webhook delivery is off for the installation (`Webhooks.Dispatch.Enabled` is `false`, the default) | Ask your platform administrator to set `CLUEDIN_APPSETTINGS__WEBHOOKS_DISPATCH_ENABLED` to `true` on every server pod, then restart them |
