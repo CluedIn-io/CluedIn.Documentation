@@ -225,7 +225,7 @@ ReadOnlyWhenPopulated for /Customer
 
 When you write a `RegexPattern` rule:
 
-- Don't use backslashes, because they are removed before the add-in reads the pattern. Use a character class instead, for example `[0-9]` instead of `\d` or `[.]` instead of `\.`.
+- Don't use backslashes. In a description saved in CluedIn, they are lost before the add-in reads the pattern. Use a character class instead, for example `[0-9]` instead of `\d` or `[.]` instead of `\.`.
 - Use only one `RegexPattern` rule per business domain on a vocabulary key. To check several conditions, combine them into one pattern.
 
 **When a value breaks a rule**
@@ -240,7 +240,7 @@ The `ReadOnlyWhenPopulated` rule lets users fill in a value in Excel while it is
 
 - Populated cells in the column are greyed out.
 - An empty cell can be filled in and published as usual. The value is protected as soon as it is published.
-- Changing or clearing a populated cell is a validation error, so the change can't be published. To undo it, enter the original value again or press Ctrl+Z.
+- Changing or clearing a populated cell is a validation error, so the change can't be published. To undo it, enter the original value again.
 
 {:.important}
 The rule is enforced only by the Excel add-in. The value can still be changed in CluedIn itself or by other sources, such as ingestion or the API. A value that was filled in somewhere else after you loaded the worksheet is protected in Excel only after you select **Refresh**.
