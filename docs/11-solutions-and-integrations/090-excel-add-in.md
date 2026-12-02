@@ -189,25 +189,65 @@ When the data from CluedIn is loaded to Excel, you can modify it by making chang
 
     ![The Overview tab with the Last Published date and time highlighted]({{ "/assets/images/microsoft-integration/excel-add-in/overview-last-published.png" | relative_url }})
 
+### Validate data in Excel
+
+The add-in can check the values that users enter in Excel, for example that a value is filled in, isn't too long, or matches a pattern. You define these validation rules in the description of a vocabulary key, and the add-in applies them to that key's column.
+
+**To add a validation rule**
+
+1. In CluedIn, open the vocabulary key, select **Edit**, and add the rule to its **Description**. For more information, see [Edit a vocabulary key](/model/vocabularies/manage-vocabulary-keys#edit-a-vocabulary-key).
+
+    Write each rule on its own line, using one of the formats in the following table. Replace the placeholders in square brackets, including the brackets, with your own values. `[BUSINESS_DOMAIN]` is the business domain of the worksheet, including the leading slash, for example `/Customer`. A rule only applies to worksheets loaded for that business domain, so one vocabulary key can have different rules for different business domains.
+
+1. In Excel, load the data again by selecting **Load** on the **Load Data** tab, so that the worksheet picks up the rule.
+
+| Rule | What it checks |
+|---|---|
+| `Required for [BUSINESS_DOMAIN]` | The cell isn't empty. |
+| `MinValue for [BUSINESS_DOMAIN] [VALUE]` | The value is at least `[VALUE]`. `[VALUE]` is a number, or a date and time in ISO 8601 format, such as `2024-01-30T00:00Z`. |
+| `MaxValue for [BUSINESS_DOMAIN] [VALUE]` | The value is at most `[VALUE]`, a number or an ISO 8601 date and time. |
+| `MinLength for [BUSINESS_DOMAIN] [VALUE]` | The value has at least `[VALUE]` characters. |
+| `MaxLength for [BUSINESS_DOMAIN] [VALUE]` | The value has at most `[VALUE]` characters. |
+| `RegexPattern for [BUSINESS_DOMAIN] [REGEX_PATTERN] **[VALIDATION_MESSAGE]**` | The value matches the JavaScript regular expression `[REGEX_PATTERN]`. If it doesn't, the cell shows `[VALIDATION_MESSAGE]`, which must be between double asterisks. |
+| `ReadOnlyWhenPopulated for [BUSINESS_DOMAIN]` | The value can't be changed or cleared once it is populated. See [Protect populated values](#protect-populated-values). |
+
+Apart from `Required`, the rules only check cells that have a value. The add-in also checks values against the data type of the vocabulary key: a **DateTime** key needs an ISO 8601 date and time, such as `2024-01-30T14:30Z` or `2024-01-30T14:30+10:00`, an **Integer** key a whole number, and a **Number** key a number.
+
+For example, this description makes an organization number required for the `/Customer` business domain, limits it to 20 characters, checks its format, and stops users from changing it once it is set:
+
+```
+The company's registration number.
+Required for /Customer
+MaxLength for /Customer 20
+RegexPattern for /Customer ^NO[0-9]+$ **Must be NO followed by digits**
+ReadOnlyWhenPopulated for /Customer
+```
+
+When you write a `RegexPattern` rule:
+
+- Don't use backslashes, because they are removed before the add-in reads the pattern. Use a character class instead, for example `[0-9]` instead of `\d` or `[.]` instead of `\.`.
+- Use only one `RegexPattern` rule per business domain on a vocabulary key. To check several conditions, combine them into one pattern.
+
+**When a value breaks a rule**
+
+- The cell gets a red border. Select the cell to see what is wrong with it.
+- You can't publish while a row that you changed has a cell that breaks a rule. The task pane shows a warning, and nothing is published until you fix the cells and select **Publish** again.
+- Values already in CluedIn that break a rule are marked when you load the data, but they only stop you from publishing if you change their row.
+
+#### Protect populated values
+
+The `ReadOnlyWhenPopulated` rule lets users fill in a value in Excel while it is empty, but not change or clear it once it holds a value. Use it for values that are captured once and must not be edited afterwards, such as an organization number.
+
+- Populated cells in the column are greyed out.
+- An empty cell can be filled in and published as usual. The value is protected as soon as it is published.
+- Changing or clearing a populated cell is a validation error, so the change can't be published. To undo it, enter the original value again or press Ctrl+Z.
+
+{:.important}
+The rule is enforced only by the Excel add-in. The value can still be changed in CluedIn itself or by other sources, such as ingestion or the API. A value that was filled in somewhere else after you loaded the worksheet is protected in Excel only after you select **Refresh**.
+
 ### Cluster and edit data in Excel
 
 You can identify groups of different cell values that may represent the same thing. Additionally, you can merge these values into one, thereby performing data cleaning.
-
-**To enforce validation checks on columns**
-
-Users can now define validation rules directly within the description field of a vocabulary key. These rules follow a standardized format:
-
- - Required for [BUSINESS_DOMAIN]
- - MinValue for [BUSINESS_DOMAIN] [VALUE]
- - MaxValue for [BUSINESS_DOMAIN] [VALUE]
- - MinLength for [BUSINESS_DOMAIN] [VALUE]
- - MaxLength for [BUSINESS_DOMAIN] [VALUE]
- - RegexPattern for [BUSINESS_DOMAIN] [REGEX_PATTERN] \*\*[VALIDATION_MESSAGE]\*\*
-
-Note: You don't need the [] in your final result, these are just placeholders. You will need the double asteriks for your validation method, remember to include that. Once you have added your rules, you will need to refresh the Excel plugin with the refresh button and click "Load Data" again so that Excel can load the expected validation into a new session. When you make a change to a cell in Excel that violates the validation, you will see a warning in the CluedIn plugin window of Excel. You will need to fix your record before you can publish again. The Regex patterns you will need to use are those that are supported by Javascript. 
-
-
-The Excel add-in automatically parses these rules and applies the corresponding validations to the worksheet.
 
 **To cluster and edit data**
 
