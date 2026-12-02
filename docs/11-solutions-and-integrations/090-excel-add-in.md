@@ -239,7 +239,7 @@ When you write a `RegexPattern` rule:
 The `ReadOnlyWhenPopulated` rule lets users fill in a value in Excel while it is empty, but not change or clear it once it holds a value. Use it for values that are captured once and must not be edited afterwards, such as an organization number.
 
 - Populated cells in the column are greyed out.
-- An empty cell can be filled in and published as usual. The value is protected as soon as it is published.
+- An empty cell can be filled in and published as usual. The value is protected as soon as it is published, although it keeps the blue published fill until you select **Refresh**, and only then turns grey.
 - Changing or clearing a populated cell is a validation error, so the change can't be published. To undo it, enter the original value again.
 
 {:.important}
