@@ -31,7 +31,7 @@ You can add an enricher both before and after processing the data.
 
 1. On the navigation pane, go to **Preparation** > **Enrich**.
 
-1. Select **Add Enricher**.
+1. Select **Add Enricher** > **Add manually**.
 
 1. On the **Choose Enricher** tab, select the needed enricher, and then select **Next**.
 
@@ -56,6 +56,81 @@ On the enricher details page, you can manage the enricher:
 - Inactivate the enricher if you no longer need it.
 
 - Manage users who have access to the data coming through the enricher. For more details, see [Data access](/administer/users-and-roles/data-access).
+
+## Add an enricher from a file
+
+If you already have an enricher's configuration, for example one exported from another environment or kept in source control, you can add the enricher by uploading a settings file instead of filling in the **Configure** tab. You can also use a file to update an enricher that already exists.
+
+You can upload either of these:
+
+- A `.json` settings file. The enricher keeps its default icon.
+- A `.zip` file that contains a `.json` settings file and, optionally, an image (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.bmp` or `.svg`) to use as the enricher's icon.
+
+The file can be up to 1000 KB.
+
+**To add an enricher from a file**
+
+1. On the navigation pane, go to **Preparation** > **Enrich**.
+
+1. Select **Add Enricher** > **Add from file**.
+
+    ![The Add enricher menu on the enrichers list, with the options Add manually and Add from file]({{ "/assets/images/preparation/enricher/add-from-file/add-enricher-menu.png" | relative_url }})
+    {: .documentation-screenshot}
+
+1. Drag the file onto the panel, or select **Browse files** and choose it.
+
+1. If the `.zip` file contains an image, adjust the crop to choose the part of the image that becomes the enricher's icon. The two previews below the image show how the icon will look.
+
+    ![The Add Enricher panel after a ZIP file was selected: the icon from the file in a crop area, two icon previews, and a warning that the file version is older than the installed enricher version]({{ "/assets/images/preparation/enricher/add-from-file/add-from-file-panel.png" | relative_url }})
+    {: .documentation-screenshot}
+
+1. Review any warnings, and then select **Add**.
+
+    If the file creates a new enricher, the enricher details page opens. If the file updates an existing enricher, its configuration is saved and the panel closes.
+
+### Settings file format
+
+The settings file is a JSON object with the following properties.
+
+| Property | Required | Description |
+|--|--|--|
+| `providerId` | Yes | The ID of the enricher type, for example `41FD7617-F9AD-45AA-A20A-04F2C26BDDC6` for the [Web](/govern/enrichment/web) enricher. It must match an enricher that is available in your organization. |
+| `authInfo` | Yes | The enricher's configuration: the same values as the fields on the **Configure** tab. The names of the properties depend on the enricher. |
+| `enricherLandingZone` | When `authInfo.enricherV2SendToLandingZone` is `true` | The settings for sending the enricher's results to a data set for mapping. |
+| `enricherId` | No | The ID of an existing enricher to update. Leave it empty, or leave it out, to create a new enricher. |
+| `hiddenFields` | No | The names of `authInfo` properties to hide on the enricher details page. To show a hidden property again, update the enricher with a file whose `authInfo` sets `<property>_hidden` to `false`, for example `"websiteKey_hidden": false`. |
+| `version` | No | The version of the enricher that the file was made for. If it is older than the installed enricher, CluedIn shows a warning so that you can check the settings before you add the enricher. |
+| `enricherName`, `source`, `sourceQuality` | No | When updating an enricher, its new display name, source, and source quality. Properties that you leave out keep their current values. |
+
+For example, this file adds a Web enricher that enriches `/companies` golden records using their `companies.website` vocabulary key:
+
+```json
+{
+    "version": "4.6.0",
+    "providerId": "41FD7617-F9AD-45AA-A20A-04F2C26BDDC6",
+    "enricherId": "",
+    "authInfo": {
+        "acceptedEntityType": "/companies",
+        "websiteKey": "companies.website",
+        "enricherV2SendToLandingZone": true
+    },
+    "enricherLandingZone": {
+        "name": "Web",
+        "entityType": "/companies",
+        "autoMap": true,
+        "origin": "web",
+        "vocabKeyPrefix": "website",
+        "autoSubmission": false,
+        "useEnricherOriginEntityCode": true,
+        "supportConfidenceScore": false,
+        "minConfidenceScore": 0,
+        "maxConfidenceScore": 100
+    }
+}
+```
+
+{:.note}
+To see the version of each enricher when you add one manually, go to **Administration** > **Settings** > **Advanced settings**, and then turn on **Display enricher version** in the **Enrichers** section. The version then appears next to each enricher on the **Choose Enricher** tab. The warning about an older file version appears whether or not this setting is on.
 
 ## Configure with AI
 
@@ -161,6 +236,7 @@ According to the [data life cycle](/get-started/core-concepts/data-life-cycle), 
 - **Enrichment changes golden records.** Information from the enricher arrives as a clue with the same primary identifier as the golden record. During processing, CluedIn turns it into a data part and merges it into the existing golden record by identifiers, so the golden record gains new properties and a new data part in its history. See [Concept of enricher](/govern/enrichment/concept-of-enricher).
 - **Triggering enrichment with GraphQL** acts on every golden record that the search query returns, for example all golden records of a business domain.
 - **To remove enriched data**, [delete the enricher's data part](/master/golden-records/delete-data-parts-from-golden-records) from the golden record. A data part from an enricher may appear again, so inactivate the enricher before you delete it.
+- **Adding from a file with an `enricherId` of an existing enricher overwrites that enricher's configuration** with the `authInfo` in the file. The enricher's other settings, such as its data set mapping, are not changed.
 - **Selecting Suggest settings only fills in the Configure tab.** AI suggestions are not saved, and the enricher is not created, until you select **Save**.
 
 ## If something goes wrong
@@ -169,5 +245,7 @@ According to the [data life cycle](/get-started/core-concepts/data-life-cycle), 
 - **The enricher finds nothing for a golden record.** Check that the golden record has a value in the vocabulary key the enricher searches with, and that the enricher's authentication details are complete on the enricher details page.
 - **Enrichment results wait for review instead of appearing on the golden record.** The enricher returned several candidates. Review them on the **Matches** tab; see [Multi-match enrichment](/govern/enrichment/multi-match).
 - **Deleted enrichment data comes back.** Inactivate the enricher, and then delete the data part again.
+- **Add is disabled after you select a settings file.** The panel shows why. For example, the `.zip` file has no `.json` settings file, `providerId` or `authInfo` is missing, `providerId` doesn't match an enricher available in your organization, or a JSON file in the `.zip` file is not valid JSON. Fix the file, select **Reset File**, and select it again.
+- **The file is not supported or is too large.** Only `.json` and `.zip` files of up to 1000 KB are accepted.
 - **Suggest settings is disabled.** Select a **Business domain** first; AI needs it to find vocabulary key candidates.
 - **AI could not suggest a configuration.** This can happen when no AI endpoint is configured, or when the AI request fails. Expand **Advanced** to check or change the AI endpoint, and try **Suggest settings** again. You can still fill in the **Configure** tab yourself.
