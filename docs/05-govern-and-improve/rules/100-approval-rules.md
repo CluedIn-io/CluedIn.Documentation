@@ -92,7 +92,7 @@ An administrator (a user with the **OrganizationAdmin** role) can apply a held c
 
     ![The Force change dialog with its warning and a reason]({{ "/assets/images/management/rules/approval-rules/force-change.png" | relative_url }})
 
-The change is applied immediately. The approval history of the request records it as **FORCE CHANGE - approval bypassed by an administrator**, followed by the reason, and the requester is notified that the change was applied without approval. Any **Send Email** action of the rule runs, as it would after an approval.
+The change is approved at once and applied to the record as soon as it has been processed. The approval history of the request records it as **FORCE CHANGE - approval bypassed by an administrator**, followed by the reason, and the requester is notified that an administrator bypassed the approval. Any **Send Email** action of the rule runs, as it would after an approval.
 
 ## Emails from approval rules
 
