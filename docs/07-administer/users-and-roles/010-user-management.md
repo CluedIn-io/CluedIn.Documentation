@@ -56,9 +56,21 @@ The following diagram shows the flow of adding users to CluedIn.
 
 1. On the actions pane, select **Users**. Then, select **Invite User**.
 
-1. On the **Invite User** pane, enter the user's email address. Then, in the lower-right corner, select **Invite**.
+1. On the **Invite User** pane, enter the email addresses of the users you want to invite. To invite several users at once, enter or paste a list of addresses, one per line or separated by commas or semicolons. You can also paste recipients that you copied from your email client, such as `Jane Doe <jane@example.com>`. Repeated addresses are invited only once.
 
-    The user will receive an email with a link to activate their account. After the user follows the link and creates a password, you will see the user on the **All users** page.
+    ![The Invite User pane with four email addresses entered, the message "4 users will be invited", and the Invite 4 users button]({{ "/assets/images/administration/user-management/bulk-invite-users-1.png" | relative_url }})
+
+    If an entry is not a valid email address, it is listed under the field and you cannot send the invitations until you correct or remove it.
+
+1. Optionally, in **Roles**, select the roles to give the invited users. If you don't select a role, the users get the default role.
+
+1. In the lower-right corner, select **Invite**. The button shows how many users will be invited.
+
+    If all invitations are sent, the pane closes and a confirmation message shows how many users were invited. If some addresses could not be invited, for example because the user already exists or was already invited, the pane stays open and shows the status of each address. The remaining addresses are still invited.
+
+    ![The Invite User pane showing "3 of 4 invited", with three addresses marked Invited and one marked Already a user or invited]({{ "/assets/images/administration/user-management/bulk-invite-users-2.png" | relative_url }})
+
+    Each invited user will receive an email with a link to activate their account. After the user follows the link and creates a password, you will see the user on the **All users** page.
 
     ![The All users page showing the invited user john.smith@foobar.com with the OrganizationUser role and an Active status toggle]({{ "/assets/images/administration/user-management/invite-user-email-2.png" | relative_url }})
 
