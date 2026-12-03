@@ -9,7 +9,7 @@ content_type: how-to
 redirect_from: ["/integration/endpoint", "/developer/webhooks"]
 source_path: docs/040-integration/data-sources/150-endpoint.md
 tags: ["integration"]
-last_modified: 2024-10-31
+last_modified: 2026-12-03
 ---
 
 ## On this page
@@ -130,6 +130,26 @@ To be accepted by CluedIn, your HTTP POST request should meet the following prer
 1. In Postman, paste the URL that you copied to the URL input field of your request. Then, send the request.
 
     The data has been sent to CluedIn. You can now view it on the [Preview](/ingest/processing/preview) tab of the data set. The next steps involve [creating a mapping](/ingest/mapping/create-mapping) and [processing the data](/ingest/processing/process-data).
+
+## Edit the sync schedule of an endpoint onboarded from a catalog
+
+An ingestion endpoint onboarded from an Azure Databricks Unity Catalog table or a Microsoft Fabric table can be kept in sync with that table on a schedule. The data set page shows the sync status: whether scheduled sync is on, its frequency, and when it last ran.
+
+**To edit the sync schedule**
+
+1. Open the data set of the ingestion endpoint. In the **Azure Databricks sync** or **Microsoft Fabric sync** panel, select **Edit schedule**.
+
+1. Turn **Scheduled sync** on or off, and select the **Sync frequency**: **Every 15 minutes**, **Hourly**, or **Daily**. If the schedule was set to another frequency outside the UI, it is listed as **Custom** and kept unless you select a different one.
+
+    ![Microsoft Fabric sync panel with the edit form open, showing Scheduled sync turned on, Daily selected as the sync frequency, and the Save schedule and Cancel buttons]({{ "/assets/images/integration/data-sources/edit-sync-schedule-1.png" | relative_url }})
+
+1. Select **Save schedule**.
+
+    The panel shows the new frequency and whether scheduled sync is on. If the schedule cannot be saved, for example because the connection the sync reads from no longer exists, the reason is shown in the form so that you can correct it and save again.
+
+    ![Microsoft Fabric sync panel after saving, showing that the endpoint is kept in sync on a schedule with a Daily frequency, and the Edit schedule and Run now buttons]({{ "/assets/images/integration/data-sources/edit-sync-schedule-2.png" | relative_url }})
+
+To sync the table once without changing the schedule, select **Run now**.
 
 ## Schema protection
 
