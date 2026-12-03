@@ -35,6 +35,35 @@ When you open a group of duplicates, you can find the following details:
 
 - Matching values – consistent values for the same property or vocabulary key across all golden records within the group.
 
+## Find and export groups of duplicates
+
+A project can find many groups of duplicates. To triage them, filter and sort the list on the **Matches** tab of the deduplication project.
+
+- **Search clusters**: shows only the groups whose name contains the text you type. Clear the box to see the full list again, with your other filters still applied.
+
+- **Status**: shows only groups in the statuses you select, for example **New** and **Rejected**. Leave it empty to show every status. For the meaning of each status, see [Deduplication reference](/master/deduplication/deduplication-reference).
+
+- **Confidence**: shows only groups whose match confidence is at least **85%** or at least **60%**. Groups whose confidence has not been calculated yet are hidden while this filter is set.
+
+- **Min matches** and **Max matches**: shows only groups with a number of golden records in that range.
+
+- **Sorting**: select the arrows in a column header to sort by **Name**, **Number of matches**, **Status** or **Confidence**. When sorting by confidence, groups without a calculated confidence always come last.
+
+When no group matches your filters, the list says so. Change or clear the filters to see more groups.
+
+![The Matches tab filtered to New and Rejected groups with 85% or higher confidence, sorted by confidence]({{ "/assets/images/management/deduplication/matches-filters-and-sort.png" | relative_url }})
+
+**To export groups of duplicates**
+
+1. On the **Matches** tab, set the search, filters and sorting so that the list shows the groups you want.
+
+1. Select **Export**, and then select **Export as CSV** or **Export as Excel**.
+
+The file contains one row per golden record in each group that the list shows, in the same order. Each row has the group ID, the golden record ID and name, the group status, the group confidence, and the matching rules that formed the group. The **GroupId** and **EntityId** columns identify each row, so you can record **Merge** or **DoNotMerge** decisions in the file and bring them back with **Import decisions**.
+
+{:.important}
+**Approve all**, **Merge all** and the threshold actions still apply to every group in the project, not only to the groups the filters show.
+
 ## Process a group of duplicates
 
 To ensure the merged golden records meet your requirements, you need to process each group of duplicates. Processing a group of duplicates involves three key steps:
