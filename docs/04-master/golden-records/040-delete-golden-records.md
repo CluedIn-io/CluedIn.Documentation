@@ -58,7 +58,11 @@ If you no longer need a set of golden records, you can select those golden recor
 
 1. Review the details of the golden records that will be deleted, and then select **Next**.
 
+    For a large selection, CluedIn first checks whether each golden record can be deleted and shows the progress (for example, _Checking 250 of 600 records_). **Next** becomes available once all records have been checked. If more than 100 golden records are selected, the list shows only the first 100, with records that cannot be deleted at the top.
+
 1. Confirm that you want to delete golden records by entering _DELETE_. Then, select **Confirm**.
+
+    For a large selection, the golden records are deleted in batches, and the progress is shown (for example, _Deleting 250 of 600 records_). Keep the dialog open until the deletion is done. If a batch fails, you'll see a message saying how many golden records were deleted before the failure.
 
     ![Animation: on the search results page, selecting golden records, choosing delete, reviewing them, selecting Next, entering DELETE, and confirming]({{ "/assets/images/golden-records/delete-golden-records-search.gif" | relative_url }})
 
