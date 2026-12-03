@@ -9,7 +9,7 @@ content_type: how-to
 redirect_from: ["/consume/streams/manage-streams"]
 source_path: docs/150-consume/streams/020-manage-streams.md
 tags: ["consume", "data export", "streams"]
-last_modified: 2026-10-12
+last_modified: 2026-12-03
 ---
 
 ## On this page
@@ -83,6 +83,31 @@ Running an export manually does not replace or disable the configured export sch
 
 {:.important}
 Stream actions are defined by the export target. **Run Export** is therefore not available for every stream, and other export targets can expose different actions.
+
+## Replay failed records
+
+Sometimes the export target cannot accept a record for a while. For example, a webhook receiver may answer with HTTP 429 (Too Many Requests) because it is rate limiting, or it may be briefly unavailable. When that happens, CluedIn does not drop the record. It retries the record with an increasing delay between attempts (1 second, then 2, 4, 8, and so on, up to 30 seconds). If the export target still does not accept the record after all retries, CluedIn keeps the record for the stream as a **failed** record, so that you can send it again later.
+
+The stream details page shows how many failed records the stream has in **Failed**, next to **Backlog** and **Exported**.
+
+![The stream details page header showing the Backlog, Exported and Failed counters and the Replay failed button]({{ "/assets/images/consume/streams/stream-replay-failed.png" | relative_url }})
+
+**To replay failed records**
+
+1. Make sure the export target can accept records again. For example, wait until the rate limit of the receiving system has reset.
+
+1. Open the stream.
+
+1. Near the upper-right corner of the stream details page, select **Replay failed**.
+
+    CluedIn sends the failed records to the stream again and shows how many records were replayed. The records go through the stream like any other record, so if the export target still rejects them, they are retried and, if needed, kept as failed records again.
+
+**Replay failed** appears only when the stream has failed records. To replay records, your access level for the Streams claim in the Consume section must be at least Consulted.
+
+You can also read the number of failed records and replay them through the REST API, with `GET /api/streams/{id}/failedMessages` and `POST /api/streams/{id}/failedMessages/replay`. The replay endpoint accepts an optional `limit` query parameter to replay only some of the failed records.
+
+{:.important}
+If you change filters, actions, or the export target configuration of a stream, CluedIn clears the failed records together with the rest of the stream queue, because the stream exports all records again anyway.
 
 ## Edit a stream
 
