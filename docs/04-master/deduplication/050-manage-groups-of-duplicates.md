@@ -70,6 +70,18 @@ To ensure the merged golden records meet your requirements, you need to process 
 
     Once all groups within the project have been processed, proceed to merge the groups.
 
+**To approve or reject many groups at once**
+
+On the **Matches** tab, with no groups selected, use one of the following options:
+
+- **Approve all** – approves every new and unmerged group. Select **Include rejected groups** to approve rejected groups too.
+
+- **Approve all above threshold** – approves the new and unmerged groups whose confidence is at or above the threshold that you set with the slider. The dialog shows the selected threshold and how many groups will be affected.
+
+- **Reject all below threshold** – rejects the new groups whose confidence is below the threshold that you set.
+
+An option is unavailable when there are no groups left for it to act on, for example, **Approve all** after every group has been approved.
+
 ## Merge groups
 
 Only groups with the **Approved** status can be merged. For additional details on group statuses, see [Deduplication reference](/master/deduplication/deduplication-reference).
@@ -111,7 +123,7 @@ You can unmerge records in one of the following ways:
 
     ![Animation: merged groups on the Matches tab are unmerged and their status changes from Merge Committed to Unmerged]({{ "/assets/images/management/deduplication/unmerge-records.gif" | relative_url }})
 
-    After you unmerge the records, the group status is changed to **Unmerged**, and you can no longer process the group. If you want to continue working with the same group, you can [discard matches](/master/deduplication/manage-a-deduplication-project#discard-matches) and start again.
+    After you unmerge the records, the group status is changed to **Unmerged**. You can approve an unmerged group again, on its own or with **Approve all**, and then merge it again. You don't need to discard matches and generate them again. If you want to change the matching rules or the project's filters, [discard matches](/master/deduplication/manage-a-deduplication-project#discard-matches) and start again.
 
 ## Verify the result
 
@@ -137,4 +149,4 @@ For all statuses, see [Group statuses](/master/deduplication/deduplication-refer
 - **A group cannot be merged.** Only groups with the **Approved** status can be merged. Rejected groups cannot be merged until you approve them.
 - **You are not sure about the values you selected.** Before merging, select **Reset Conflicts** to start again, or **Revoke** the approval to bring the group back to **New**.
 - **The merged golden record is not what you expected.** [Unmerge the records](#unmerge-records), then [discard matches](/master/deduplication/manage-a-deduplication-project#discard-matches), adjust the matching rules, and generate matches again.
-- **You want to work with an unmerged group again.** A group with the **Unmerged** status can no longer be processed. [Discard matches](/master/deduplication/manage-a-deduplication-project#discard-matches) and generate them again.
+- **You want to work with an unmerged group again.** Approve the **Unmerged** group, on its own or with **Approve all**, and then merge it. If **Approve all** is unavailable, there are no new, unmerged or (with **Include rejected groups**) rejected groups left to approve.
