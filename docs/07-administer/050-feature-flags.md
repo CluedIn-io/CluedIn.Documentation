@@ -63,6 +63,10 @@ Hiding enabled feature flags only changes what is displayed on the **Feature Fla
 
 To show the enabled feature flags again, turn off the option that hides enabled features.
 
+### See who changed a feature flag
+
+Every time a feature flag is enabled or disabled, individually or in bulk, CluedIn records it in the Global Audit Log (**Administration** > **Global Audit Logs**) as **Enabled feature flag** or **Disabled feature flag**. The entry shows the name of the flag, the user who changed it, and when. The same entries appear in **Recent activity** on the [home page](/get-started/home-page#recent-activity).
+
 
 Each feature has a status to indicate the state of the feature's readiness for production. The following table provides a description of each feature status.
 
