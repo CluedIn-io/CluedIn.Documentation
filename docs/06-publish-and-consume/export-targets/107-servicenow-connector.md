@@ -69,6 +69,8 @@ To create tickets for events in CluedIn itself, open the export target, select *
 | Glossary | Glossary categories and terms were added, changed or deleted. |
 | AI agents | AI agents, jobs, job runs and endpoints were added, changed or deleted. |
 
+To leave out single events of a selected group, enter them in the group's **exclude events** field, separated by commas, for example `RuleState`. An excluded event never raises a ticket, even if **More platform events (advanced)** names it. **Test connection** reports names that aren't events of that group.
+
 Each selected group has its own **ticket message**. Use it to tell the right team what to do. Besides `{count}` and `{subject}`, it supports `{event}`, the event name (for example, `RuleCreated`). If a group's message is empty, its tickets use the general **Ticket message**.
 
 ![A ticket message for each selected event group]({{ "/assets/images/consume/export-targets/servicenow-event-group-messages.png" | relative_url }})
