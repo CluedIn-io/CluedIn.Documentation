@@ -64,7 +64,7 @@ If you already have an enricher's configuration, for example one exported from a
 You can upload either of these:
 
 - A `.json` settings file. The enricher keeps its default icon.
-- A `.zip` file that contains a `.json` settings file and, optionally, an image (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.bmp` or `.svg`) to use as the enricher's icon.
+- A `.zip` file that contains exactly one `.json` settings file and, optionally, an image (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.bmp` or `.svg`) to use as the enricher's icon.
 
 The file can be up to 1000 KB.
 
@@ -245,7 +245,7 @@ According to the [data life cycle](/get-started/core-concepts/data-life-cycle), 
 - **The enricher finds nothing for a golden record.** Check that the golden record has a value in the vocabulary key the enricher searches with, and that the enricher's authentication details are complete on the enricher details page.
 - **Enrichment results wait for review instead of appearing on the golden record.** The enricher returned several candidates. Review them on the **Matches** tab; see [Multi-match enrichment](/govern/enrichment/multi-match).
 - **Deleted enrichment data comes back.** Inactivate the enricher, and then delete the data part again.
-- **Add is disabled after you select a settings file.** The panel shows why. For example, the `.zip` file has no `.json` settings file, `providerId` or `authInfo` is missing, `providerId` doesn't match an enricher available in your organization, or a JSON file in the `.zip` file is not valid JSON. Fix the file, select **Reset File**, and select it again.
+- **Add is disabled after you select a settings file.** The panel shows why. For example, the `.zip` file has no `.json` settings file or more than one, `providerId` or `authInfo` is missing, `providerId` doesn't match an enricher available in your organization, or a JSON file in the `.zip` file is not valid JSON. Fix the file, select **Reset File**, and select it again.
 - **The file is not supported or is too large.** Only `.json` and `.zip` files of up to 1000 KB are accepted.
 - **Suggest settings is disabled.** Select a **Business domain** first; AI needs it to find vocabulary key candidates.
 - **AI could not suggest a configuration.** This can happen when no AI endpoint is configured, or when the AI request fails. Expand **Advanced** to check or change the AI endpoint, and try **Suggest settings** again. You can still fill in the **Configure** tab yourself.
