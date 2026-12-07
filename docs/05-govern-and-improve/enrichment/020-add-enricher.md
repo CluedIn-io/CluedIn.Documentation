@@ -84,7 +84,12 @@ The file can be up to 1000 KB.
     ![The Add Enricher panel after a ZIP file was selected: the icon from the file in a crop area, two icon previews, and a warning that the file version is older than the installed enricher version]({{ "/assets/images/preparation/enricher/add-from-file/add-from-file-panel.png" | relative_url }})
     {: .documentation-screenshot}
 
-1. Review any warnings, and then select **Add**.
+1. Review the summary of what adding the file will do, and any warnings, and then select **Add**.
+
+    The summary shows whether the file creates a new enricher or updates an existing one, the enricher type, the file version, and the names of the settings that the file sets. Settings listed in `hiddenFields` are marked **(hidden)**. The values of the settings are not shown, because they can include secrets such as API keys. For a new enricher, the summary also shows the landing zone that records are sent to, if mapping is enabled in the file. For an update, it shows the name, source, and source quality that will be saved.
+
+    ![The Add Enricher panel after a REST API settings file was selected: a summary that the file creates a new REST API enricher, with its file version, the six settings it sets, its landing zone, and the default icon]({{ "/assets/images/preparation/enricher/add-from-file/add-from-file-summary.png" | relative_url }})
+    {: .documentation-screenshot}
 
     If the file creates a new enricher, the enricher details page opens. If the file updates an existing enricher, its configuration is saved and the panel closes.
 
