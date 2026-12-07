@@ -86,7 +86,7 @@ The file can be up to 1000 KB.
 
 1. Review the summary of what adding the file will do, and any warnings, and then select **Add**.
 
-    The summary shows whether the file creates a new enricher or updates an existing one, and the enricher type. For a new enricher, it also shows the landing zone that records are sent to, if mapping is enabled in the file. For an update, it shows the name, source, and source quality that will be saved.
+    The summary shows whether the file creates a new enricher or updates an existing one, and the enricher type. For a new enricher, it also shows the name, source, and source quality that the file sets, and the landing zone that records are sent to, if mapping is enabled in the file. For an update, it shows the name, source, and source quality that will be saved.
 
     Under **Settings**, the summary lists each setting that the file sets, in the order of the enricher's form, with its value:
 
@@ -113,7 +113,7 @@ The settings file is a JSON object with the following properties.
 | `enricherId` | No | The ID of an existing enricher to update. Leave it empty, or leave it out, to create a new enricher. |
 | `hiddenFields` | No | The names of `authInfo` properties to hide on the enricher details page. To show a hidden property again, update the enricher with a file whose `authInfo` sets `<property>_hidden` to `false`, for example `"websiteKey_hidden": false`. |
 | `version` | No | The version of the enricher that the file was made for. If it is older than the installed enricher, CluedIn shows a warning so that you can check the settings before you add the enricher. |
-| `enricherName`, `source`, `sourceQuality` | No | When updating an enricher, its new display name, source, and source quality. Properties that you leave out keep their current values. |
+| `enricherName`, `source`, `sourceQuality` | No | The enricher's display name, source, and source quality. `source` must be one of the values in the **Source** list on the enricher details page, for example `IT department`. `sourceQuality` is a whole number from 0 to 10. When you create an enricher, properties that you leave out get their default values. When you update an enricher, they keep their current values. |
 
 For example, this file adds a Web enricher that enriches `/companies` golden records using their `companies.website` vocabulary key:
 
