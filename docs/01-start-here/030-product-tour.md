@@ -38,6 +38,32 @@ Each step gives a short explanation, and most steps include a **Take me there** 
 
 ![Welcome step of the product tour]({{ "/assets/images/getting-started/product-tour/tour-welcome-step.png" | relative_url }})
 
+## Why these areas matter
+
+Some steps also explain why that area is worth your time, not just what it does. You'll find the same answers below.
+
+![A step with its "why" note]({{ "/assets/images/getting-started/product-tour/tour-why-note.png" | relative_url }})
+
+### Why skip upfront modeling?
+
+Upfront modeling puts you in the mindset of drawing a box around your data, and in practice that box is never maintainable. Start with the data you have and shape the model as you learn from it.
+
+### Why tag monitoring?
+
+Some data quality problems cannot be fixed automatically. Monitoring them means you are alerted when one needs a person's attention, instead of finding out later from the systems that use your data.
+
+### Why clean the data?
+
+Clean data is the obvious benefit, but there is another reason. Matching and merging works the opposite way to what you might expect: instead of building matching rules to fit your data, build rules for what you would be willing to automate, then clean your data to fit those rules.
+
+### When should you use AI agents?
+
+Want the truth? Because AI agents can use the same tools you use in CluedIn, there is really no task where an AI agent does not make sense.
+
+### Why MCP?
+
+Put simply, setting up your use case in CluedIn through an AI client is easier, quicker, and cheaper, and it produces a better solution in the end.
+
 ## Starting the tour
 
 The tour opens automatically the first time you sign in to a new organization. You can dismiss it at any time with **Skip tour** or the close button — it never blocks you from using the rest of CluedIn.
