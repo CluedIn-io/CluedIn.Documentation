@@ -24,5 +24,6 @@ These guides link to the product documentation rather than repeating it.
 - [Copilot](https://documentation.cluedin.net/solutions/copilot.md): Asking questions about your golden records in natural language through Copilot.
 - [Event Hub Integration](https://documentation.cluedin.net/solutions/event-hub-integration.md) (how-to): Azure Event Hub integration enables the transmission of workflow events from CluedIn to your event hub.
 - [Azure Open AI Integration](https://documentation.cluedin.net/solutions/open-ai-integration.md) (how-to): With Azure OpenAI integration, you can leverage AI capabilities to analyze data and determine mapping for you.
+- [Azure Databricks](https://documentation.cluedin.net/solutions/databricks.md) (how-to): In this article, you will learn how to connect CluedIn to an Azure Databricks workspace and onboard Unity Catalog tables into CluedIn as ingestion endpoints.
 - [Excel Add-in](https://documentation.cluedin.net/solutions/excel-add-in.md) (how-to): In this article, you will learn how to add the Excel Add-in, connect it to CluedIn, and use it to work with data.
 - [Use cases](https://documentation.cluedin.net/solutions/use-cases.md): End-to-end walkthroughs of a business problem: what the data looks like going in, what CluedIn does to it, and what comes out the other side.
