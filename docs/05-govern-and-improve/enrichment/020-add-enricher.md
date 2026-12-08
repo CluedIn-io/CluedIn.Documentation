@@ -81,7 +81,7 @@ The file can be up to 1000 KB.
 
 1. If the `.zip` file contains an image, adjust the crop to choose the part of the image that becomes the enricher's icon. The two previews below the image show how the icon will look.
 
-    ![The Add Enricher panel after a ZIP file was selected: the icon from the file in a crop area, two icon previews, and a warning that the file version is older than the installed enricher version]({{ "/assets/images/preparation/enricher/add-from-file/add-from-file-panel.png" | relative_url }})
+    ![The Add Enricher panel after a ZIP file was selected: the icon from the file in a crop area, two icon previews, a warning that the file version is older than the installed enricher version, and a summary that the file creates a new Web enricher with its landing zone, the icon from the file, and its settings]({{ "/assets/images/preparation/enricher/add-from-file/add-from-file-panel.png" | relative_url }})
     {: .documentation-screenshot}
 
 1. Review the summary of what adding the file will do, and any warnings, and then select **Add**.
