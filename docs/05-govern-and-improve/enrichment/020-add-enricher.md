@@ -31,7 +31,7 @@ You can add an enricher both before and after processing the data.
 
 1. On the navigation pane, go to **Preparation** > **Enrich**.
 
-1. Select **Add Enricher** > **Add manually**.
+1. Select **Add enricher** > **Add manually**.
 
 1. On the **Choose Enricher** tab, select the needed enricher, and then select **Next**.
 
@@ -72,7 +72,7 @@ The file can be up to 1000 KB.
 
 1. On the navigation pane, go to **Preparation** > **Enrich**.
 
-1. Select **Add Enricher** > **Add from file**.
+1. Select **Add enricher** > **Add from file**.
 
     ![The Add enricher menu on the enrichers list, with the options Add manually and Add from file]({{ "/assets/images/preparation/enricher/add-from-file/add-enricher-menu.png" | relative_url }})
     {: .documentation-screenshot}
@@ -110,7 +110,7 @@ The settings file is a JSON object with the following properties.
 | `providerId` | Yes | The ID of the enricher type, for example `41FD7617-F9AD-45AA-A20A-04F2C26BDDC6` for the [Web](/govern/enrichment/web) enricher. It must match an enricher that is available in your organization. |
 | `authInfo` | Yes | The enricher's configuration: the same values as the fields on the **Configure** tab. The names of the properties depend on the enricher. |
 | `enricherLandingZone` | When `authInfo.enricherV2SendToLandingZone` is `true` | The settings for sending the enricher's results to a data set for mapping. |
-| `enricherId` | No | The ID of an existing enricher to update. Leave it empty, or leave it out, to create a new enricher. If no enricher in your organization has this ID, for example because the file comes from another environment, the panel says so and adding the file creates a new enricher. |
+| `enricherId` | No | The ID of an existing enricher to update. Leave it empty, or leave it out, to create a new enricher. If no enricher in your organization has this ID, for example because the file comes from another environment, the panel says so and adding the file creates a new enricher. The file's `providerId` must be for the same type of enricher as the existing one. |
 | `hiddenFields` | No | The names of `authInfo` properties to hide on the enricher details page. To show a hidden property again, update the enricher with a file whose `authInfo` sets `<property>_hidden` to `false`, for example `"websiteKey_hidden": false`. |
 | `version` | No | The version of the enricher that the file was made for. If it is older than the installed enricher, CluedIn shows a warning so that you can check the settings before you add the enricher. |
 | `enricherName`, `source`, `sourceQuality` | No | The enricher's display name, source, and source quality. `source` must be one of the values in the **Source** list on the enricher details page, for example `IT department`. `sourceQuality` is a whole number from 0 to 10. When you create an enricher, properties that you leave out get their default values. When you update an enricher, they keep their current values. |
@@ -258,7 +258,7 @@ According to the [data life cycle](/get-started/core-concepts/data-life-cycle), 
 - **The enricher finds nothing for a golden record.** Check that the golden record has a value in the vocabulary key the enricher searches with, and that the enricher's authentication details are complete on the enricher details page.
 - **Enrichment results wait for review instead of appearing on the golden record.** The enricher returned several candidates. Review them on the **Matches** tab; see [Multi-match enrichment](/govern/enrichment/multi-match).
 - **Deleted enrichment data comes back.** Inactivate the enricher, and then delete the data part again.
-- **Add is disabled after you select a settings file.** The panel shows why. For example, the `.zip` file has no `.json` settings file or more than one, `providerId` or `authInfo` is missing, `providerId` doesn't match an enricher available in your organization, or a JSON file in the `.zip` file is not valid JSON. Fix the file, select **Reset File**, and select it again.
+- **Add is disabled after you select a settings file.** The panel shows why. For example, the `.zip` file has no `.json` settings file or more than one, `providerId` or `authInfo` is missing, `providerId` doesn't match an enricher available in your organization, or a JSON file in the `.zip` file is not valid JSON. When the file updates an existing enricher (`enricherId`), its `providerId` must also be for the same type of enricher; a file for a REST API enricher can't update a Web enricher. If CluedIn can't check whether the enricher with that `enricherId` exists, for example because of a network error, select the file again to retry. Fix the file, select **Reset File**, and select it again.
 - **The file is not supported or is too large.** Only `.json` and `.zip` files of up to 1000 KB are accepted.
 - **Suggest settings is disabled.** Select a **Business domain** first; AI needs it to find vocabulary key candidates.
 - **AI could not suggest a configuration.** This can happen when no AI endpoint is configured, or when the AI request fails. Expand **Advanced** to check or change the AI endpoint, and try **Suggest settings** again. You can still fill in the **Configure** tab yourself.
