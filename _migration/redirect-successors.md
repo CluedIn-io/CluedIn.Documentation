@@ -41,6 +41,10 @@ page that replaces it, and add a row here.
 
 | Old URL | Unpublished page | Now redirects to | Why |
 |---|---|---|---|
+| `/operate/operations/reset-tool` | Reset tool (archived) | [`/operate/operations`](/operate/operations) | Outdated reset instructions retired; the operations index directs readers to CluedIn Support. |
+| `/paas-operations/reset-tool` | Reset tool (archived) | [`/operate/operations`](/operate/operations) | Legacy URL for the retired reset-tool article. |
+| `/operate/operations/reset-tool.md` | Reset tool (archived) | [`/operate/operations`](/operate/operations) | Replace the generated Markdown copy so deployments that keep existing files cannot retain outdated instructions. |
+| `/paas-operations/reset-tool.md` | Reset tool (archived) | [`/operate/operations`](/operate/operations) | Preserve the legacy Markdown URL without retaining outdated instructions. |
 | `/deployment/infra-how-tos/ama-backup` | Backup and restore (superseded draft) | [`/operate/backup-and-restore`](/operate/backup-and-restore) | Already redirected by the Backup and restore index; the duplicate on the archived draft was removed. |
 | `/development/modelling` | Modelling | [`/develop/integrations`](/develop/integrations) | Explains feeding data in through custom integrations (providers and enrichers). |
 | `/development/administration-operations` | Administration Operations | [`/api/administration-and-configuration`](/api/administration-and-configuration) | Admin-only operations invoked through the API. |

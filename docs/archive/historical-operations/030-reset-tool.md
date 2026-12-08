@@ -1,15 +1,18 @@
 ---
 layout: cluedin
-title: Reset tool
-parent: Day-to-day operations
-grand_parent: Deploy & operate
+title: Reset tool (archived)
+parent: Historical operations
+grand_parent: Archive
 nav_order: 30
-permalink: /operate/operations/reset-tool
+permalink: /archive/historical-operations/reset-tool
 content_type: how-to
-redirect_from: ["/paas-operations/reset-tool"]
+published: false
 source_path: docs/190-paas-operations/110-reset-tool.md
 headerIcon: "paas"
 ---
+
+{:.warning}
+This article was archived on 8 December 2026 because its reset-tool instructions are outdated. It is retained for historical reference and should not be used as current operational guidance. Contact [CluedIn Support](mailto:support@cluedin.com) for guidance on resetting an environment.
 
 ## On this page
 {: .no_toc .text-delta }

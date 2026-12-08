@@ -404,7 +404,10 @@ old_url,new_url
 /paas-operations/cost-reduction,/operate/cost-and-scaling/cost-reduction
 /paas-operations/private-endpoint,/operate/configuration/private-endpoint
 /paas-operations/queues-in-cluedin,/operate/queues-in-cluedin
-/paas-operations/reset-tool,/operate/operations/reset-tool
+/operate/operations/reset-tool,/operate/operations
+/paas-operations/reset-tool,/operate/operations
+/operate/operations/reset-tool.md,/operate/operations
+/paas-operations/reset-tool.md,/operate/operations
 /paas-operations/review-logs-in-log-analytics-workspace,/operate/monitoring/review-logs-in-log-analytics-workspace
 /paas-operations/security-inventory,/operate/security/security-inventory
 /paas-operations/support-scope,/operate/operations/support-scope
