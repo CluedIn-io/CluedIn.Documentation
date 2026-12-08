@@ -69,6 +69,9 @@ Like the manual rule builder, this only creates RACI responsibility records—it
 
 Because Who, Functions and Business domains can each hold more than one selection, one **Add** can set up many responsibilities at once—for example, two roles across three functions and one business domain creates six responsibilities in a single action. This is the fastest way to set up several similar roles or users together; see [Make changes directly in the matrix](#make-changes-directly-in-the-matrix) for one-off additions afterward.
 
+{:.important}
+If a business domain has no one responsible for it yet, you can also set up its responsibilities directly from the [Global Data Model](/model/global-data-model#set-up-responsibility-for-a-business-domain). Select the business domain's card and select **Set up** in its **People** section. Responsibilities created there appear in this matrix like any others.
+
 ## Verify the result
 
 After you select **Add**, a confirmation message appears and the matrix below updates immediately:
