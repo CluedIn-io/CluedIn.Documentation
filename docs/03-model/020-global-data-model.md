@@ -7,7 +7,7 @@ permalink: /model/global-data-model
 content_type: how-to
 redirect_from: ["/governance/global-data-model"]
 tags: ["governance", "data model", "ontology", "business domains", "relationships"]
-last_modified: 2026-09-24
+last_modified: 2026-12-08
 ---
 
 ## On this page
@@ -144,6 +144,42 @@ Unconnected domains can be important when reviewing the completeness of a model.
 Enable **Size cards by record count** to make the visual size of business-domain cards reflect their record volume.
 
 This helps large, high-volume domains stand out and can make it easier to identify the major hubs in the data model.
+
+## Inspect a business domain
+
+Select a business-domain card to open its details panel. The panel shows the domain's general statistics, the people responsible for it, its data certification, its vocabularies, and its data quality metrics.
+
+### See who is responsible
+
+The **People** section lists the roles and users responsible for the business domain, and the functions each of them is responsible for, such as Duplicates, Clean, or Streams. These responsibilities come from the [RACI matrix](/administer/users-and-roles/raci-matrix). If the business domain is owned by a role, that role appears under **Owned by**.
+
+The same people appear as avatars on the business domain's card, so you can see at a glance which parts of the model have responsible owners and which don't.
+
+### Set up responsibility for a business domain
+
+If no one is responsible for a business domain, the **People** section says so and shows a **Set up** button. You can assign responsibility from there without leaving the Global Data Model.
+
+![The details panel for the User business domain, with the People section stating that no one is currently assigned responsibility for this business domain, and a Set up button below it]({{ "/assets/images/model/global-data-model/gdm-node-panel-no-responsibility.png" | relative_url }})
+
+**To set up responsibility for a business domain**
+
+1. On the Global Data Model, select the business domain's card.
+
+1. In the **People** section, select **Set up**.
+
+1. Under **Who**, select one or more roles or users.
+
+1. Under **Functions**, review the functions they will be responsible for. Every function is selected by default, because being responsible for a business domain usually means being responsible for everything on it. Remove any function that the selected roles or users shouldn't be responsible for.
+
+    ![The Set up responsibility panel for the User business domain, with admin@foobar.com selected under Who and every function selected under Functions]({{ "/assets/images/model/global-data-model/gdm-set-up-responsibility-panel.png" | relative_url }})
+
+1. Select **Save**.
+
+A confirmation message appears. The **People** section now lists the roles and users you selected and their functions, and their avatars appear on the business domain's card.
+
+![The details panel for the User business domain after saving, with admin@foobar.com listed under People with their functions, and a confirmation message stating that responsibility was set up for User]({{ "/assets/images/model/global-data-model/gdm-node-panel-responsibility-set-up.png" | relative_url }})
+
+These are ordinary RACI matrix responsibilities, so you can review, extend, or remove them later in the [RACI matrix](/administer/users-and-roles/raci-matrix). As in the RACI matrix itself, setting up responsibility doesn't grant any access. It records who owns the business domain.
 
 ## Use the Global Data Model for governance
 
