@@ -28,6 +28,8 @@ The **Home** page also includes an **Ask Copilot** panel so you can send a messa
 
 ![The Ask Copilot panel on the Home page, showing a continued conversation with Copilot's reply and the message input box]({{ "/assets/images/microsoft-integration/copilot/home-page-ask-copilot.png" | relative_url }})
 
+Both the Copilot chat page and the Copilot settings page (**Administration** > **Azure Integration** > **Copilot**) have a **Guide** button. It opens a short built-in guide to setting up and using Copilot. See [In-app guides](/get-started/in-app-guides).
+
 CluedIn Copilot provides a broad set of skills (also called functions) that cover data onboarding, data quality, cleaning, deduplication, rules, AI jobs, streams, vocabularies, search, and other data management tasks.
 
 To ask Copilot what it can do, use prompts similar to:
