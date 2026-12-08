@@ -1,68 +1,55 @@
 ---
 layout: cluedin
-title: Enricher logs
+title: Enrichment logs
 parent: Golden records
 grand_parent: Master
 nav_order: 80
 permalink: /master/golden-records/enricher-logs
 content_type: how-to
+last_modified: 2026-12-08
 ---
 
-When an enricher fails to add data to a golden record, you can view the
-errors for that specific record without leaving its golden record page,
-instead of searching for them on the enricher's own Logs tab.
+When an enricher fails to add data to a golden record, you can see the errors for that one record from its golden record page, without searching the enricher's own **Logs** tab.
 
 ## Prerequisites
 
-- You need access to enrichers (the same permission that lets you see the
-  **Enrich** section) to see the **Enricher logs** option.
-- At least one enricher must have run for the golden record. If none have,
-  the panel tells you so and there is nothing further to view.
+- You need permission to view enrichers (the same permission that shows the **Enrich** section). Without it, the **Enrichment logs** option is not shown.
+- At least one enricher must apply to the golden record's business domain. If none does, the panel shows **No enrichment has run for this record yet.**
 
-## View enricher logs for a golden record
+## View the enrichment logs of a golden record
 
 1. Open the golden record.
 
-1. In the upper-right corner, select **More**, and then select **Enricher
-   logs**.
+1. In the upper-right corner, select **More**, and then select **Enrichment logs**.
 
-    ![The More menu on a golden record header, open, with Copy link, Trigger external enrichment, Re-process entity, and Enricher logs options]({{ "/assets/images/golden-records/enricher-logs-menu-item.png" | relative_url }})
+    ![The More menu on a golden record page, open, with the options Copy link, Trigger external enrichment, Re-process entity, and Enrichment logs]({{ "/assets/images/golden-records/enricher-logs-menu-item.png" | relative_url }})
 
-1. In the **Enricher logs** panel, use the first dropdown to pick which of
-   the record's enrichers to view logs for. By default, the first enricher
-   is selected.
+    The **Enrichment logs** panel opens.
 
-1. Use the date filter next to it to narrow the results to a time range.
+1. In the enricher list, select the enricher whose errors you want to see. The list contains only the enrichers that apply to the golden record's business domain, whether they are active or not. The first enricher in the list is selected when the panel opens.
 
-1. Select a row to expand it and see the clues (records) that were involved
-   in that error, the same detail view used on the enricher's own Logs tab.
-   The row expands in place; a second panel does not open.
+1. Optionally, use the date filter next to the enricher list to show only the errors reported in a time range. By default, errors from any date are shown.
 
-If no enrichers have run for the record yet, the panel shows a message
-instead of the picker and table:
+1. To see the details of an error, select the arrow at the start of its row. The row expands and shows the full message and the clues (records) that were involved in the error.
 
-![The Enricher logs panel, open, showing the message \"No enrichers have run for this record yet.\"]({{ "/assets/images/golden-records/enricher-logs-panel-empty.png" | relative_url }})
+    ![The Enrichment logs panel for a golden record, with the Get Icon from Google enricher selected and one error row expanded]({{ "/assets/images/golden-records/enricher-logs-panel.png" | relative_url }})
 
-## What you see
+## What the panel shows
 
 The table has two columns:
 
 - **Message** – the error message.
-- **Reported at** – when the error was logged.
+- **Reported at** – when the error was reported.
 
-Only enricher **errors** for this record are shown. Other log types, such as
-mapping or processing errors, are not tied to a specific record and so are
-never shown here. For the full set of log types a data set can produce, see
-[Logs](/ingest/troubleshooting/logs).
+The panel shows only the errors that the selected enricher reported for this golden record. Other log entries of the enricher, such as errors about other records or mapping and processing errors, are not shown here; to see them, open the enricher's own **Logs** tab. For the log types a data set can produce, see [Logs](/ingest/troubleshooting/logs).
+
+To open the selected enricher's **Logs** tab in a new browser tab, select **View full logs**. The link is unavailable, with the tooltip **This enricher doesn't have a full logs page.**, when the enricher has no **Logs** tab. It is also unavailable when you don't have permission to open the enricher's page.
 
 ## What this changes
 
-Nothing. The panel only displays existing logs; it doesn't delete, retry, or
-modify anything.
+Nothing. The panel only displays existing logs; it doesn't delete, retry, or change anything.
 
 ## If something goes wrong
 
-If the panel keeps showing no logs for an enricher you expect errors from,
-widen the date filter, or check that enricher's own Logs tab for the same
-record (search its clues for the record's identifiers) to confirm whether
-the errors were logged under a different time range.
+- **No enrichment logs found** – the selected enricher reported no errors for this golden record in the selected time range. Select another enricher, or widen the date filter.
+- **No enrichment has run for this record yet.** – no enricher applies to the golden record's business domain. To check which business domains an enricher applies to, see the enricher's configuration.
