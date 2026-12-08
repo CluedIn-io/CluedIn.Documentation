@@ -208,6 +208,46 @@ When the AI client connects to CluedIn, you will be redirected to CluedIn to:
 
 The permissions available through MCP are associated with the authenticated CluedIn user.
 
+## Create records through MCP
+
+An AI assistant connected to CluedIn over MCP can create records with two operations:
+
+- **CreateRecord** creates a single record.
+- **CreateRecords** creates up to 1,000 records in one request.
+
+Ask the assistant in plain language, for example:
+
+```text
+Using CluedIn, create a customer called Jane Doe with the email jane@example.com.
+```
+
+```text
+Using CluedIn, create these five products in the Product business domain: ...
+```
+
+Each record has the following fields:
+
+| Field | Required | Description |
+|--|--|--|
+| `EntityType` | Yes | An existing business domain, for example `/Customer`. CluedIn does not create a new business domain for the record. |
+| `Name` | Yes | The display name of the record. |
+| `Description` | No | A description of the record. |
+| `Origin` | No | The source system of the record's identifier, for example `Salesforce`. The default is `Mcp`. |
+| `Code` | No | The identifier of the record in its source system. If you leave it out, CluedIn generates a unique identifier. |
+| `Properties` | No | The values of the record by full vocabulary key name, for example `{ "customer.email": "jane@example.com" }`. |
+| `Tags` | No | Tags to add to the record. |
+
+If you create a record with the same business domain, origin and code as an existing record, CluedIn updates that record instead of creating a new one.
+
+The result includes the ID of each record (`entityId`). For a bulk request, it also includes the outcome of each record, by its position in the request. Each record in a bulk request is checked separately, so one invalid record does not stop the others. A failed record includes the reason, for example an unknown business domain, a missing name, or a property name that is not a vocabulary key.
+
+CluedIn processes new records in the background, so they appear in search shortly after the request succeeds.
+
+To create records, you need at least the **Consulted** level of the **Integration > Manual Data Entry Input** claim. CluedIn also applies your access control policies. A record that sets values you are not allowed to change is rejected.
+
+{:.important}
+If clue approval is turned on in your environment, you cannot create records through MCP yet.
+
 ---
 
 # Claude
