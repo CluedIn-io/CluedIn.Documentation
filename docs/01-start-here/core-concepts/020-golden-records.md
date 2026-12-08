@@ -190,7 +190,35 @@ The available tabs include:
 
 - **Topology** – view a visualization of the data parts that form a golden record.
 
-- **Hierarchy** – view the hierarchy projects that the current golden record is part of.
+- **Hierarchy** – view the hierarchy projects that the current golden record is part of. Hierarchy projects kept in folders appear as folder rows; select a folder to open it, and use the breadcrumb to go back to the root.
+
+    ![Hierarchies tab of a golden record with the Sales folder open, listing the Customers by company hierarchy project]({{ "/assets/images/golden-records/entity-page/hierarchies-tab-folder.png" | relative_url }})
+
+### See whether approval rules apply
+
+The header of the golden record page shows whether edits to the record can be held for approval:
+
+- **Approval rule applies** – one or more active approval rules match this record. Hover over the badge to see the names of those rules.
+- **Batch approval** – the record's business domain uses batch approval, so every edit is held for approval.
+- **No approval rules** – no approval rule matches the record, so edits take effect directly.
+
+![Golden record header with the Approval rule applies badge and its tooltip naming the Organization changes need approval rule]({{ "/assets/images/golden-records/entity-page/approval-rules-indicator.png" | relative_url }})
+
+### Data quality metrics
+
+The **Data Quality Metrics** panel on the **Overview** tab scores the golden record on each enabled metric. Hover over the info icon next to the panel title for a description of every metric, or hover over a metric name for its own description:
+
+- **Accuracy** – whether the data correctly represents real-world values.
+- **Completeness** – how much of the required data is present.
+- **Connectivity** – how well the record is linked to other records through meaningful relations.
+- **Relevance** – how significant or useful the record is for business purposes.
+- **Consistency** – how often the sources that contribute to the record agree on the same value.
+- **Currentness** – how recently the record was updated, compared with how often it is expected to be refreshed.
+- **Provenance** – how much of the record comes from a known, identifiable source.
+- **Explainability** – how many of the record's properties map to a governed vocabulary key with a documented meaning.
+- **Approval** – how much of the record went through an approval process before it took effect.
+
+![Data Quality Metrics panel with its tooltip describing all nine metrics]({{ "/assets/images/golden-records/entity-page/data-quality-metrics-tooltip.png" | relative_url }})
 
 ### Manage tags and aliases manually
 
@@ -235,6 +263,25 @@ This is useful when a steward needs to correct several related values at the sam
 Making the edits in one transaction keeps the set of changes together and reduces the need to repeatedly save the record while performing a single stewardship task.
 
 To make a bulk property edit, open the **Properties** tab, edit the required values, and save the changes together.
+
+### Edit a value used as an identifier or a relation
+
+A property value can also be used as an [identifier](/model/identifiers) of the golden record (for example, an ERP ID that is part of an entity code) or as the target of an outgoing relation (for example, a company ID that links a customer to its company with a _/WorksFor_ edge). When you save a change to such a value, CluedIn asks **How do you want to handle this?** for each affected property:
+
+- For an **identifier**:
+    - **Remove the old identifier and reprocess the record** – the old identifier is removed and the record is reprocessed. If the old identifier is what joined some of the record's data parts together, the record is split.
+    - **Add a new identifier and keep the old one** – the default. The record keeps the old identifier and also gets one for the new value.
+
+    The remove option is unavailable when the old identifier is the origin code of every data part that contains it, because a data part's origin code cannot be removed.
+
+- For a **relation (edge)**:
+    - **Add a new edge for the new value and keep the existing one** – the record becomes related to both records.
+    - **Replace the existing edge with one for the new value** – the default. The relation is repointed to the record for the new value.
+
+![How do you want to handle this? dialog for an erpId change used as an identifier and a companyId change used as a /WorksFor edge]({{ "/assets/images/golden-records/entity-page/identifier-edge-choice.png" | relative_url }})
+
+{:.important}
+If the edit is held for approval, removing the old identifier is not applied when the change is approved. Remove the identifier separately after approval if needed.
 
 ## Streams tab
 
