@@ -73,6 +73,7 @@ This claim covers the following actions:
 This claim governs access to the actions for creating new records directly in CluedIn and adding or editing golden record properties. It covers the following actions:
 
 - Creating a new record in a manual data entry project.
+- Creating records through the [MCP server](/govern/ai-agents/ai-agents-faqs#create-records-through-mcp) (the CreateRecord and CreateRecords operations).
 - Editing the quality of a manual data entry project.
 - Managing logs of a manual data entry project: configuring retention period and purging logs.
 - Editing golden record property on the golden record details page.
