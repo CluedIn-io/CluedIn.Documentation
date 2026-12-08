@@ -16,7 +16,44 @@ tags: ["management", "ai agents", "review ai agent results"]
 - TOC
 {:toc}
 
-All changes that an AI agent makes to golden records are recorded for further review. You can revert any of the changes whenever needed.
+All changes that an AI agent makes to golden records are recorded for further review. You can revert any of the changes whenever needed. You can also view the system objects, such as rules and deduplication projects, that an AI agent has created.
+
+## View the objects created by an AI agent
+
+Some AI agent jobs create system objects once you approve their results: for example, rules, deduplication projects, or other AI agent jobs. The **Artifacts** tab of an AI agent lists every such object that the agent's jobs have created, so you can find and open them in one place.
+
+**To view the objects created by an AI agent**
+
+1. On the navigation pane, go to **AI agents** (or, alternatively, **Management** > **AI Agents**).
+
+1. Select the needed agent in the list. Then, go to the **Artifacts** tab. The number next to the tab name is the number of objects that the agent's jobs have created.
+
+    ![Artifacts tab of an AI agent, listing the rules and deduplication projects the agent created, with the search box and the job and type filters above the list]({{ "/assets/images/management/ai-agents/view-changes-made-by-ai-agents/artifacts_tab.png" | relative_url }})
+
+    The list has one row per object, newest first, with the following columns:
+
+    - **Name** – the name of the object. Select it to open the object's page.
+
+    - **Type** – the type of the object, such as **Data part rule** or **Deduplication project**.
+
+    - **Job** – the AI agent job that created the object. Select it to open the job.
+
+    - **Created on** – the date and time when the object was created.
+
+1. To find the needed objects, do any of the following:
+
+    - In the search box, start typing a part of the object name, type, or job name.
+
+    - In the **All jobs** dropdown, select a job to show only the objects it created. In the **All types** dropdown, select a type to show only objects of that type.
+
+    - To sort the list, select the arrows in the column header, or open the three-dot menu of the column and select **Sort ascending** or **Sort descending**.
+
+    If no objects match, select **Clear filters** to reset the search and both filters. When you open an object and then come back to the tab, your search, filters, sorting, and page are kept.
+
+Only objects created from approved results are listed. Results that are still pending approval, test run results, and jobs whose skills do not create any objects (for example, jobs that only change golden records) do not add anything to the **Artifacts** tab. If an object has been deleted since, it is no longer listed.
+
+{:.note}
+If you do not have access to an object, its name is shown in grey with a lock icon and cannot be opened. To get access, contact your administrator.
 
 ## View changes made by an AI agent
 
