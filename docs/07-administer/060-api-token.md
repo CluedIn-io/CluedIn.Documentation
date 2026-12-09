@@ -120,7 +120,7 @@ Binding a token to policies restricts which data it can see. It doesn't grant ac
 
 ## Manage API tokens
 
-- **View Active Tokens**: The **Administration** > **API Tokens** page lists all currently active tokens.  
+- **View Active Tokens**: The **Administration** > **API Tokens** page lists all currently active tokens. The **Author** column shows the user who generated each token.  
 - **View Restrictions**: For a token with allowed endpoints or access control policies, select **View restrictions** to see them.  
 - **Revoke a Token**: To disable access, select the token, and then select **Revoke/Delete**. Revocation is immediate.  
 - **Audit Usage**: Some environments log usage details (last used timestamp, created by). Review periodically to keep tokens up to date.  
