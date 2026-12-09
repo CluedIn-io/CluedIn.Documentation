@@ -97,7 +97,7 @@ When you save a data part rule, a survivorship rule, or a golden record rule, Cl
 
 - To save the rule anyway, select **Save anyway**.
 
-Two rules do the same thing when they have the same filters and the same actions with the same conditions and values. The check does not compare the name, description, folder, or status of the rules, and it ignores the order of filter conditions within a group. Inactive rules are included, and the dialog marks them as inactive.
+Two rules do the same thing when they have the same filters and the same actions with the same conditions and values, in the same order. Because actions run one after another, rules whose actions run in a different order are treated as different. The check does not compare the name, description, folder, or status of the rules, and it ignores the order of filter conditions within a group. Inactive rules are included, and the dialog marks them as inactive.
 
 The check runs only when a save changes the rule's filters or actions, so it does not appear for a rule that has no filters or actions yet. It also does not appear when you rename a rule or change only its description, folder, or status, even if the rule was saved anyway as a copy of another rule. Duplicating a rule with its **Duplicate** action makes a copy without this check.
 
