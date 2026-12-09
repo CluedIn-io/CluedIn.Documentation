@@ -8,7 +8,7 @@ permalink: /operate/configuration/configuration-import-export
 content_type: how-to
 redirect_from: ["/administration/configuration-import-export"]
 tags: ["administration", "configuration", "deployment", "import", "export"]
-last_modified: 2026-09-24
+last_modified: 2026-12-08
 ---
 
 ## On this page
@@ -110,6 +110,40 @@ For example, after exporting configuration from Development:
 1. Run the import.
 
 After validating the configuration in Test, you can repeat the process to promote the approved package to Production.
+
+## Connect another environment
+
+Instead of downloading a package from one environment and uploading it to another, you can add the other environment as an **instance**. CluedIn then calls that environment's migration API over HTTPS with an API token you generate there.
+
+### Prerequisites
+
+- An API token generated **on the other environment**, with the **Admin** > **Tenant Management** claim set to **Accountable**. Every call CluedIn makes to that environment's migration API requires this claim. A token generated with every claim left at **None**, the default, is refused with `403 Forbidden`. For how to generate a token and set its claims, see [Generate an API token](/administer/api-token).
+
+### Add an instance
+
+1. Go to **Administration** > **Configuration Import / Export**.
+
+1. Select **Instances**, and then select **Add instance**.
+
+1. Enter the following:
+
+    | Field | What to enter |
+    |--|--|
+    | **Display name** | A name for the other environment, such as `Staging`. |
+    | **Base URL** | The other environment's own URL, such as `https://org.example.com`. |
+    | **API token** | The token you generated on the other environment. |
+
+1. Select **Test connection**. When it shows **Connection succeeded**, select **Add instance**.
+
+### If something goes wrong
+
+| Error | What it means | What to do |
+|--|--|--|
+| `... (403 Forbidden) - the API token does not have permission ...` | The other environment accepted the token, but the token does not have the claim its migration API requires. | On the other environment, generate a new API token with **Admin** > **Tenant Management** set to **Accountable**, and then edit the instance and paste the new token. |
+| `... (401 Unauthorized) - that environment rejected the API token ...` | The token has expired, has been revoked, or was generated on a different environment. | Generate a new API token on the other environment, and then edit the instance and paste it. |
+| `Could not find the CluedIn migration API at ...` | None of the URLs CluedIn tried reached the other environment's migration API. | Check that **Base URL** is the other environment's own URL. |
+
+The URL in an error can contain `/api/api/`. This is expected on a standard deployment, whose ingress removes one `/api` before forwarding the request.
 
 ## Recommended Development, Test, and Production flow
 
