@@ -46,7 +46,7 @@ Some AI agent jobs create system objects once you approve their results: for exa
 
     - In the **All jobs** dropdown, select a job to show only the objects it created. In the **All types** dropdown, select a type to show only objects of that type.
 
-    - To sort the list, select the arrows in the column header, or open the three-dot menu of the column and select **Sort ascending** or **Sort descending**.
+    - To sort the list by a column, select the up arrow (ascending) or the down arrow (descending) in the column header.
 
     If no objects match, select **Clear filters** to reset the search and both filters. When you open an object and then come back to the tab, your search, filters, sorting, and page are kept.
 
