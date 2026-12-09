@@ -111,7 +111,7 @@ The **Overall Trust Score** is a single number from 0–100, averaging every ava
 
 ### Trust Dimensions
 
-- **Provenance** – the fraction of a record's data that can be traced back to a known, identifiable source.
+- **Provenance** – the fraction of a record's data that can be traced back to a known, identifiable source. Data from a data source, connector or enricher counts as known, and so do changes people make in CluedIn: manual edits, clean projects, and merges. Data counts as unknown only when CluedIn can't tell where it came from.
 - **Explainability** – the fraction of a record's properties that map to a governed vocabulary key, rather than an untracked, free-form value whose meaning and origin aren't documented.
 - **Human Accountability** – the only organization-wide metric here, rather than per-record: the fraction of AI agent suggestions that were explicitly acted on by a person rather than auto-approved. This metric only appears once your organization has at least one AI agent suggestion.
 
