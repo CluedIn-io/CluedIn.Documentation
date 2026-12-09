@@ -9,7 +9,7 @@ content_type: how-to
 redirect_from: ["/management/rules/create-rule"]
 source_path: docs/080-management/rules/020-create-rule.md
 tags: ["management", "rules"]
-last_modified: 2023-11-16
+last_modified: 2026-12-09
 ---
 
 ## On this page
@@ -79,11 +79,27 @@ Creating a rule involves defining the golden records to which the rule will be a
 
 1. Near upper-right corner, select **Save**, and then confirm that you want to save the rule.
 
+    If another rule of the same type already does the same thing, the rule is not saved. Instead, a dialog lists the existing rules; see [Rules that do the same thing](#rules-that-do-the-same-thing).
+
 1. Activate the rule by turning on the toggle next to the rule status.
 
     ![Animation: creating a golden record rule named Training with a filter and an Add Tag action, then saving and activating it]({{ "/assets/images/management/rules/create-a-rule.gif" | relative_url }})
 
     At this point, the rule has not yet been applied to the golden records. To ensure the rule is configured correctly, we recommend applying it to one golden record to verify the results.
+
+## Rules that do the same thing
+
+When you save a data part rule, a survivorship rule, or a golden record rule, CluedIn checks whether another rule of the same type already does the same thing. If one does, the rule is not saved, and the **A rule that does the same thing already exists** dialog lists the existing rules.
+
+![The A rule that does the same thing already exists dialog, listing the existing rule Tag VIP people (new) as inactive, with Save anyway and Don't save buttons]({{ "/assets/images/management/rules/create-a-rule/equivalent_rule_warning.png" | relative_url }})
+
+- To keep only the existing rule, select **Don't save**. Your changes stay on the page, unsaved, so that you can change the rule or leave the page and discard them. Select a rule name to open the existing rule in a new tab.
+
+- To save the rule anyway, select **Save anyway**.
+
+Two rules do the same thing when they have the same filters and the same actions with the same conditions and values, in the same order. Because actions run one after another, rules whose actions run in a different order are treated as different. The check does not compare the name, description, folder, or status of the rules, and it ignores the order of filter conditions within a group. Inactive rules are included, and the dialog marks them as inactive.
+
+The check runs only when a save changes the rule's filters or actions, so it does not appear for a rule that has no filters or actions yet. It also does not appear when you rename a rule or change only its description, folder, or status, even if the rule was saved anyway as a copy of another rule. Duplicating a rule with its **Duplicate** action makes a copy without this check.
 
 ## Test a rule on one record
 
@@ -240,6 +256,8 @@ Reprocessing runs in the background. Selecting the reprocessing button starts it
 - **Errors in the PowerFx Rule log category.** A [PowerFx formula](/govern/rules/power-fx-formulas) in the rule is misconfigured.
 
 - **The rule was not applied to a golden record.** Check that the rule is active, that the golden record matches the rule's filters (run the same filters in search), and that the record has been reprocessed since the rule was activated. The **Explain log** shows whether any matching rules were found. See [Rules not working as expected](/troubleshooting/rules-not-working).
+
+- **The A rule that does the same thing already exists dialog appears.** Another rule of the same type already has the same filters and actions. Open it from the dialog and decide which one to keep; see [Rules that do the same thing](#rules-that-do-the-same-thing).
 
 - **Another rule overrides the result.** Rules run in the rule processing order. See [Edit rule processing order](/govern/rules/manage-rules#edit-rule-processing-order).
 
