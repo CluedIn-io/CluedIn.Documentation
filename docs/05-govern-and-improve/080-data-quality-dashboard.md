@@ -7,8 +7,8 @@ permalink: /govern/data-quality-dashboard
 content_type: concept
 redirect_from: ["/governance/data-quality-dashboard"]
 source_path: docs/070-governance/030-data-quality-dashboard.md
-tags: ["governance", "data quality", "metrics", "accuracy", "completeness", "connectivity", "relevance", "consistency", "currentness", "iso 25012", "business domains", "ai agents", "trust center", "provenance", "explainability", "human accountability", "thresholds"]
-last_modified: 2026-10-15
+tags: ["governance", "data quality", "metrics", "accuracy", "completeness", "connectivity", "relevance", "consistency", "currentness", "iso 25012", "business domains", "ai agents", "trust center", "provenance", "explainability", "human accountability", "thresholds", "custom metrics"]
+last_modified: 2026-12-10
 ---
 
 ## On this page
@@ -63,6 +63,43 @@ Every metric tile, on the Overview tab and in the Trust Center, lets you set a t
 {:.note}
 A threshold of 0, or no threshold set, means the metric has no target configured — no badge is shown and it's never flagged as below target.
 
+## Adding a custom metric
+
+As well as the built-in metrics, you can define your own **custom metrics**. A custom metric combines several built-in metrics into one score that matches how your organization judges its data, for example, a "Customer Readiness" metric weighted towards Accuracy.
+
+**To add a custom metric**
+
+1. On the **Overview** tab, select **Add metric** next to the **Metrics** heading.
+2. Enter a **Name**, and optionally a **Description**. The name must be unique, and it can't be the same as a built-in metric's name.
+3. In **Calculation**, choose how the selected metrics are combined:
+    - **Average** – the mean of the selected metrics.
+    - **Weighted average** – the mean of the selected metrics, with each one counted in proportion to the weight you give it.
+    - **Minimum** – the lowest of the selected metrics, so the custom metric is only as good as its weakest part.
+    - **Maximum** – the highest of the selected metrics.
+4. In **Based on**, select the built-in metrics to combine. If you chose **Weighted average**, enter a weight for each one, for example `3` for a metric that should count three times as much as one weighted `1`.
+5. Optionally, enter a **Threshold**: a whole-number percentage below which the metric is flagged as needing attention.
+6. Select **Add metric**.
+
+    ![The Add custom metric panel, defining Customer Readiness as a weighted average of Accuracy (weight 3), Completeness and Connectivity, with an 80% threshold]({{ "/assets/images/governance/data-quality-dashboard/add-custom-metric.png" | relative_url }})
+
+The new metric appears straight away as its own tile on the Overview tab. You don't need to wait for the metric jobs to run, because its score is calculated from the built-in metrics' current scores. The same calculation is applied wherever the built-in metrics appear, as follows:
+
+- The tile shows the overall score and the change against the previous calculation, plus a summary of how the score is calculated.
+- The metric is included in the trend and snapshot charts.
+- It appears as a column in the [Quality by Business Domain](#quality-by-business-domain) and [Quality by Source](#quality-by-source) breakdowns, calculated from that business domain's or source's own scores.
+- When it has a threshold and falls below it, it is listed under **Needs attention**, like a built-in metric.
+
+![A custom metric tile showing Customer Readiness at 70%, its calculation summary, a red Target: 80% badge, and Edit and Delete actions]({{ "/assets/images/governance/data-quality-dashboard/custom-metric-tile.png" | relative_url }})
+
+**To change or remove a custom metric**
+
+- Select the **Target** badge, or **Set threshold**, to change its threshold, the same as for a built-in metric.
+- Select **Edit** to change its name, description, calculation, metrics or threshold.
+- Select **Delete**, and then confirm, to remove it. Deleting a custom metric doesn't affect the built-in metrics it was based on.
+
+{:.note}
+Adding, editing and deleting custom metrics requires the **Governance > Metrics** claim at the **Consultant** level or above, or the administrator role. A custom metric has no **View records** link, because it is a combination of other metrics rather than a check on its own set of records. It is also left out of the [Overall Trust Score](#overall-trust-score), which already averages the built-in metrics it is made from.
+
 ## Quality by Business Domain
 
 The **Quality by Business Domain** section shows a heatmap of every data quality metric against every [business domain](/model/business-domains/business-domains-explained) that has been scored. Each cell shows the score for one metric within one business domain, so you can quickly spot which combinations of metric and business domain need attention.
@@ -103,7 +140,7 @@ The **Trust Center** tab brings together an overall trust score, the trust-speci
 
 ### Overall Trust Score
 
-The **Overall Trust Score** is a single number from 0–100, averaging every available data quality metric, including the trust dimensions below. It's colour-coded:
+The **Overall Trust Score** is a single number from 0–100, averaging every available built-in data quality metric, including the trust dimensions below. [Custom metrics](#adding-a-custom-metric) aren't included, because they're made from the built-in metrics. It's colour-coded:
 
 - **Green** (80–100) – your data quality and trust signals are strong.
 - **Amber** (50–79) – some trust signals need attention.
