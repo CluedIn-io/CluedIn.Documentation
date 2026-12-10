@@ -203,6 +203,8 @@ A prompt in an AI agent job is a set of instructions or natural language input t
 
     ![The Instructions section of the job, with a prompt that refers to the Clients data source and lists three fixes]({{ "/assets/images/management/ai-agents/configure-a-prompt/prompt.png" | relative_url }})
 
+    To have the agent follow your organization's standards and procedures in this job, add them as documents. See [Give an AI agent documents to follow](/govern/ai-agents/give-an-ai-agent-documents-to-follow).
+
     Once you configured the prompt, test the job configuration to make sure that the results meet your expectations and the task is performed correctly.
 
 ### Test the job
