@@ -123,6 +123,14 @@ You can monitor the following:
 
     For detailed information, refer to the description of the [three LLM hosting models](#available-architecture-and-deployment-options).
 
+ - Calls to MCP servers.
+
+    When an AI agent job calls a tool of one of the agent's MCP servers, CluedIn logs the call together with the AI agent, job and run. The details of each suggestion list the [MCP servers that were used](/govern/ai-agents/review-the-results-returned-by-an-ai-agent#mcp-servers-used-by-an-ai-agent-job).
+
+ - Changes to AI agent settings.
+
+    The audit log records changes to an AI agent's embedding, vision and validator endpoints, its budget limits and the **Stop running on budget exceeded** setting, with the old and new values. It also records MCP servers being added or removed and changes to their allowed calls.
+
  - Outbound API calls and integration activity.
 
     - For fully local and Azure Foundry AI hosting options, you can whitelist API calls coming from CluedIn – and if necessary, CluedIn only.
