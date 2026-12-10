@@ -26,7 +26,7 @@ An AI agent can follow your organization's own standards and procedures, such as
 
 | Where | Field | Required | What it accepts | Example |
 |--|--|--|--|--|
-| **Add documents** pane | Files | Yes | PDF, Word (.doc, .docx), Excel (.xls, .xlsx), CSV, text (.txt, .md) and images (.png, .jpg, .jpeg). Up to 50 MB each. Each file name must be unique within the agent. | `Data cleaning guidelines.docx` |
+| **Add documents** pane | Files, or documents from **Unstructured Documents** | Yes | PDF, Word (.doc, .docx), Excel (.xls, .xlsx), CSV, text (.txt, .md) and images (.png, .jpg, .jpeg). Up to 50 MB each. Each file name must be unique within the agent. | `Data cleaning guidelines.docx` |
 | **Add documents to job** pane | Agent documents | Yes | One or more of the agent's documents, or new files to upload. | `Data cleaning guidelines.docx` |
 
 ## Add documents to an AI agent
@@ -39,7 +39,9 @@ An AI agent can follow your organization's own standards and procedures, such as
 
     Each file uploads straight away and shows its progress. A file that can't be added shows the reason instead: **This file type isn't supported**, **This file is larger than 50 MB**, or **A document with this name already exists**. An image added to an agent with no vision endpoint shows **This agent has no OCR (vision) endpoint configured, so images cannot be processed**. To leave a file out, select **X** next to it.
 
-1. Select **Add _N_ documents**.
+1. To add documents already uploaded to the **Unstructured Documents** section of **Ingest**, select them in the **From Unstructured Documents** list on the same pane. You can search by name, classification or business domain. Only documents that have finished processing are listed, and a document the agent already has is marked **Already added**.
+
+1. Select **Add _N_ documents**. _N_ counts both the files you uploaded and the documents you selected.
 
     The documents appear at the top of the list with the **Reading** status while the agent reads them, which can take a few minutes. Each document then becomes **Ready**, or **Couldn't read** if the agent couldn't read it.
 
