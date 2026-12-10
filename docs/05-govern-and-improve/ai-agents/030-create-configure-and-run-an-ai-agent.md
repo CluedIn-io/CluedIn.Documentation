@@ -274,6 +274,11 @@ You can run the job:
 
 1. On the job page, turn on the status toggle to enable the job.
 
+    {:.important}
+    If the job is not enabled yet, you can do this step and the next one at once: in the upper-right corner of the job page, select **Save, enable and run**. CluedIn saves your changes, enables the job, and starts a run. The button is unavailable, with the reason shown in its tooltip, when the job cannot be enabled yet—for example, when it has no data source or prompt.
+
+    ![The job page of a disabled AI agent job with the Save, enable and run button]({{ "/assets/images/management/ai-agents/run-a-job/save_enable_and_run.png" | relative_url }})
+
     ![The AI agent job page with the status toggle turned on and showing Enabled]({{ "/assets/images/management/ai-agents/run-a-job/enable_the_job.png" | relative_url }})
 
 1. To run the job now, in the upper-right corner of the job page, select **Run Now**.
@@ -349,7 +354,7 @@ If, after configuring and testing the prompt, the **Test History** pane doesn't 
 ## If something goes wrong
 
 - **The test run returns no suggestions.** The job might be using an incorrect endpoint. Select another endpoint as described in [Troubleshoot an AI agent job](#troubleshoot-an-ai-agent-job), and then test again.
-- **Run Now is not available.** The job is disabled. Turn on the status toggle on the job page.
+- **Run Now is not available.** The job is disabled. Turn on the status toggle on the job page, or select **Save, enable and run**.
 - **The Results tab is empty after a run.** The suggestions may have been approved automatically, they may already have been approved or rejected, or the job may still be running or never have been run. See [Review the results returned by an AI agent](/govern/ai-agents/review-the-results-returned-by-an-ai-agent).
 - **A run takes a long time.** Depending on the size of the data and the model's performance, a run can take from a few seconds to several days. Use **Sampling** to limit the number of golden records while you refine the job.
 - **The AI agent does not produce all expected suggestions.** Run the job and review the results again. Repeat until the agent produces all expected suggestions.
