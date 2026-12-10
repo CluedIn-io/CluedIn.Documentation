@@ -63,7 +63,13 @@ Each data part has the following attributes:
 
 - A **data part ID** (also referred to as record ID). You can view the data part properties (vocabulary keys) by selecting the ID number. These data part properties are used to produce a head, which is then processed by survivorship rules to determine the operational values for the golden record.
 
-- Data part **details**, such as the user who created the data part and dates associated with the data part. For more information about what each date means, see [Filters](#filters).
+- Data part **details**, such as the user who created the data part (**Author**) and dates associated with the data part. For more information about what each date means, see [Filters](#filters).
+
+- **Approved by** – the user who approved the change, shown under **Author** when the data part went through an approval. This happens, for example, when a deduplication group was approved and merged, or when an approval request (a change that someone without the required access made and somebody else approved) was approved. The author is the user who made the change, and **Approved by** is the user who approved it. Data parts that did not need approval do not show **Approved by**.
+
+    ![The data part view with a deduplication merge data part showing Author admin@foobar.com and Approved by approver@foobar.com, above two data parts without an approver]({{ "/assets/images/golden-records/history-approved-by.png" | relative_url }})
+
+    The approvers of all changes to a golden record are also listed under **Approvers** in the **Metadata** pane on the **Properties** tab of the golden record.
 
 - Data part **status** that indicates the type of change made on the data part level. For more information about each status, see [Dat part statuses](#data-part-statuses).
 

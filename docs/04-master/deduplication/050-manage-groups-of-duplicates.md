@@ -94,6 +94,10 @@ All merged golden records produced within the deduplication project are listed o
 
 ![Animation: on the Merges tab, a merged golden record is selected and its Topology tab shows the records that make it up]({{ "/assets/images/management/deduplication/check-merged-record.gif" | relative_url }})
 
+The merged golden record also records who approved the merge. On its **Properties** tab, the **Approvers** field in the **Metadata** pane lists the user who approved the group. If approving the group or merging it required an approval request, the field lists the user who approved that request, not the user who asked for it. On the **History** tab, the merge data part shows the user who merged the group as **Author** and the approver as **Approved by**. For details, see [History](/master/golden-records/history#data-part-view).
+
+![The Properties tab of a merged golden record, with approver@foobar.com listed under Approvers in the Metadata pane]({{ "/assets/images/golden-records/golden-record-approvers.png" | relative_url }})
+
 ## Unmerge records
 
 If merged golden record is not as you expected, you can revert the changes by unmerging records.
