@@ -51,7 +51,7 @@ An AI agent can follow your organization's own standards and procedures, such as
 
 ## Work with an agent's documents
 
-The **Documents** tab lists each document with its type and length (for example, _Word, 14 pages_), status, the jobs it is used in, size, who uploaded it and when. The newest documents are listed first.
+The **Documents** tab lists each document with its type, length and size under its name (for example, _Word, 14 pages · 120 KB_), then its status, the jobs it is used in, who uploaded it and when. The newest documents are listed first. Drag the edge of a column heading to make the column wider or narrower.
 
 - **Find a document**: type part of its name in the search box, or filter by type and status.
 - **Preview a document**: select its name. Word and PDF documents show their pages, Excel workbooks show a table for each sheet, CSV files show a table, and text files and images show their content. The pane also shows which jobs use the document.
