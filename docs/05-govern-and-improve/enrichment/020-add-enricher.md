@@ -145,6 +145,67 @@ For example, this file adds a Web enricher that enriches `/companies` golden rec
 {:.note}
 To see the version of each enricher when you add one manually, go to **Administration** > **Settings** > **Advanced settings**, and then turn on **Display enricher version** in the **Enrichers** section. The version then appears next to each enricher on the **Choose Enricher** tab. The warning about an older file version appears whether or not this setting is on.
 
+## Export an enricher
+
+You can export an enricher's configuration to a file, and then add the file with **Add enricher** > **Add from file**. Use this to copy an enricher to another environment, keep its configuration in source control, or create a similar enricher. You can export one enricher at a time.
+
+To export an enricher, you need at least **Consulted** access to the **Enrichment** claim.
+
+**To export an enricher**
+
+1. On the navigation pane, go to **Preparation** > **Enrich**, and then open the enricher.
+
+1. In the upper-right corner of the enricher details page, select the vertical ellipsis button (**More actions**) > **Export**.
+
+    ![The More actions menu on the enricher details page, with Export above Clear cache, Remove records and Delete enricher]({{ "/assets/images/preparation/enricher/export/more-actions-export.png" | relative_url }})
+    {: .documentation-screenshot}
+
+1. In the **Export enricher** dialog, choose what happens when the file is added:
+
+    - **Keep enricher ID** (default) – The file includes the enricher's ID in `enricherId`, so adding the file in this organization updates this enricher.
+    - **New enricher** – `enricherId` is left empty, so adding the file creates a new enricher.
+
+1. To include the enricher's secrets in the file, select **Include secrets**. A warning reminds you that the file will then contain credentials. Store and share it securely.
+
+    ![The Export enricher dialog with Keep enricher ID selected, Include secrets cleared, and a note that API keys, tokens and passwords are left out of the file]({{ "/assets/images/preparation/enricher/export/export-dialog.png" | relative_url }})
+    {: .documentation-screenshot}
+
+1. Select **Export**. The file is downloaded and named after the enricher:
+
+    - If the enricher has a custom icon, the file is a `.zip` file that contains the `.json` settings file and the icon.
+    - Otherwise, the file is a `.json` settings file.
+
+Each export is recorded in the enricher's **Audit log** as **Exported enricher without secrets** or **Exported enricher with secrets**.
+
+### What the exported file contains
+
+The `.json` settings file has the [settings file format](#settings-file-format):
+
+| Property | Exported value |
+|--|--|
+| `version` | The version of the enricher that is installed. |
+| `providerId` | The ID of the enricher type. |
+| `enricherId` | The enricher's ID with **Keep enricher ID**, or empty with **New enricher**. |
+| `enricherName`, `source`, `sourceQuality` | The enricher's display name, source, and source quality. |
+| `authInfo` | The enricher's configuration, without secrets unless **Include secrets** is selected. |
+| `hiddenFields` | The names of the settings that are hidden on the enricher details page. |
+| `enricherLandingZone` | The enricher's landing zone settings, only when **Enable Mapping** is on. |
+
+### Secrets
+
+If you don't select **Include secrets**, the following settings are left out of `authInfo`:
+
+- The enricher's password fields, such as **API Key** or **API Secret**.
+- Any other setting whose name ends in `token`, `secret`, `password`, `credential`, `connectionstring`, `clientid` or `accounts`, including settings nested inside other settings, such as `apiToken` in a list of request headers.
+
+The secrets are left out of the file, not set to empty values. As a result:
+
+- **When the file updates an existing enricher** (**Keep enricher ID**), the enricher keeps its current secrets.
+- **When the file creates a new enricher**, the **Add Enricher** panel asks for the password fields that the file leaves out. **Add** stays disabled until you fill in the ones the enricher requires.
+
+    ![The Add Enricher panel for an exported REST API file: the summary of the new enricher, a warning that the file does not include all secrets, and an API Key field to fill in]({{ "/assets/images/preparation/enricher/export/add-from-file-missing-secrets.png" | relative_url }})
+    {: .documentation-screenshot}
+
 ## Configure with AI
 
 Instead of filling in the **Configure** tab yourself, you can have AI suggest the vocabulary keys and, optionally, a filter, a rate limit, or a recurring schedule for the enricher.
@@ -250,6 +311,7 @@ According to the [data life cycle](/get-started/core-concepts/data-life-cycle), 
 - **Triggering enrichment with GraphQL** acts on every golden record that the search query returns, for example all golden records of a business domain.
 - **To remove enriched data**, [delete the enricher's data part](/master/golden-records/delete-data-parts-from-golden-records) from the golden record. A data part from an enricher may appear again, so inactivate the enricher before you delete it.
 - **Adding from a file with an `enricherId` of an existing enricher overwrites that enricher's configuration** with the `authInfo` in the file. The enricher's other settings, such as its data set mapping, are not changed.
+- **Exporting an enricher doesn't change it.** It downloads a file and adds an entry to the enricher's audit log.
 - **Selecting Suggest settings only fills in the Configure tab.** AI suggestions are not saved, and the enricher is not created, until you select **Save**.
 
 ## If something goes wrong
@@ -260,5 +322,7 @@ According to the [data life cycle](/get-started/core-concepts/data-life-cycle), 
 - **Deleted enrichment data comes back.** Inactivate the enricher, and then delete the data part again.
 - **Add is disabled after you select a settings file.** The panel shows why. For example, the `.zip` file has no `.json` settings file or more than one, `providerId` or `authInfo` is missing, `providerId` doesn't match an enricher available in your organization, or a JSON file in the `.zip` file is not valid JSON. When the file updates an existing enricher (`enricherId`), its `providerId` must also be for the same type of enricher; a file for a REST API enricher can't update a Web enricher. If CluedIn can't check whether the enricher with that `enricherId` exists, for example because of a network error, select the file again to retry. Fix the file, select **Reset File**, and select it again.
 - **The file is not supported or is too large.** Only `.json` and `.zip` files of up to 1000 KB are accepted.
+- **Export fails for an enricher with Enable Mapping on.** The landing zone settings are read from the data set of the enricher. If they can't be read, nothing is downloaded, so that you don't get a file that can't be added. Try again later.
+- **Export is not in the More actions menu.** You need at least **Consulted** access to the **Enrichment** claim.
 - **Suggest settings is disabled.** Select a **Business domain** first; AI needs it to find vocabulary key candidates.
 - **AI could not suggest a configuration.** This can happen when no AI endpoint is configured, or when the AI request fails. Expand **Advanced** to check or change the AI endpoint, and try **Suggest settings** again. You can still fill in the **Configure** tab yourself.
