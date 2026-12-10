@@ -64,3 +64,41 @@ The project's run status shows **Running** while it evaluates golden records, th
 ## What this changes
 
 For each golden record a Split project splits, it removes the contributing records that no longer match from that golden record, the same way [unmerging records](/master/deduplication/manage-groups-of-duplicates#unmerge-records) does - the removed records are reprocessed and, if their own data still ties them together, reappear as their own golden record. Golden records it evaluates but doesn't split are left completely unchanged.
+
+## Organize Split projects into folders
+
+You can use folders to organize Split projects. Folders and Split projects appear together in the same list, similar to files and folders in a file explorer, the same way as [streams](/publish/streams/manage-streams#organize-streams-into-folders). Split projects that aren't in a folder appear in the root list, below any folders.
+
+Split projects share their folders with deduplication projects: a folder created in either list appears in both, and each list shows only its own projects inside it.
+
+![The Split projects list showing the Q4 reviews folder at the top, followed by Split projects that are not in a folder]({{ "/assets/images/management/deduplication/organize-split-projects-folders-list.png" | relative_url }})
+
+**To create a folder**
+
+1. In the list of Split projects, select **Create** > **Add folder**.
+
+1. Enter a folder name, and then select **Save**.
+
+The new folder appears as a row in the list.
+
+**To move a Split project into a folder**
+
+- Drag the project's name and drop it onto the folder row. The folder row is highlighted while the project is over it. When you drop it, a **Folder updated** message appears and the project leaves the root list.
+
+    ![The Split projects list after the Legacy CRM split project was dropped onto the Q4 reviews folder row, with a Folder updated message]({{ "/assets/images/management/deduplication/organize-split-projects-drag-to-folder.png" | relative_url }})
+
+    You can also select the folder icon on the project's row, select a folder, and then select **Save**.
+
+**To view the Split projects in a folder**
+
+- In the list of Split projects, select the folder.
+
+    ![The contents of the Q4 reviews folder, with a Split projects to Q4 reviews breadcrumb above the list of its projects]({{ "/assets/images/management/deduplication/organize-split-projects-inside-folder-breadcrumb.png" | relative_url }})
+
+    The breadcrumb at the top of the list shows **Split projects > <folder name>**. Select **Split projects** in the breadcrumb to return to the root list.
+
+**To take a Split project out of its folder**
+
+- While viewing the folder's contents, drag the project's name and drop it onto the breadcrumb. The project returns to the root list.
+
+Moving a project into or out of a folder only changes where it's listed. It doesn't change the project's rules, its runs, or any golden records.
