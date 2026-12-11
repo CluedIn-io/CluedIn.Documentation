@@ -9,7 +9,7 @@ content_type: concept
 redirect_from: ["/key-terms-and-features/golden-records/history", "/user-interface/history"]
 source_path: docs/110-key-terms-and-features/golden-records/020-history.md
 tags: ["golden record history"]
-last_modified: 2024-01-15
+last_modified: 2026-12-11
 ---
 
 ## On this page
@@ -25,7 +25,7 @@ Depending on which aspect of the history you want to look at, you can switch bet
 
 - [Golden record history](#golden-record-history) – here, you can view detailed information about all data parts that make up a golden record.
 
-- [Relations history](#relations-history) – here, you can view detailed information about all outgoing relations (also referred to as _edges_) of a golden record.
+- [Relations history](#relations-history) – here, you can see how the relationships (also referred to as _edges_) of a golden record changed over time, along with a graph of its current relationships.
 
     ![The History tab of a golden record with the Golden Record and Relations switch highlighted]({{ "/assets/images/golden-records/history_switch.png" | relative_url }})
 
@@ -120,16 +120,55 @@ You can view the data part statuses when you're on the data part view of the **H
 
 ## Relations history
 
-The relations history page contains detailed information about all outgoing relations (edges) of a golden record. While outgoing edges are included in the golden record history page, viewing them on the relations history page is more convenient.
+The relations history shows how the relationships (also referred to as _edges_) of a golden record changed over time: which relationships were added, which were removed, and which had their properties updated. It also shows the relationships the golden record has now.
 
-Each relation is presented as a separate table entry that contains the source, ID, type, and properties. To view the relation properties, simply expand the dropdown in the **Properties** column.
+![The Relations history: the filter pane on the left, then the search box and filters, the summary line, the relationship graph and the timeline of relationship changes grouped by day]({{ "/assets/images/golden-records/relations-history/relations-history-overview.png" | relative_url }})
 
-![The Relations view of the History page listing outgoing edges with Source, Part Id, Edge Type and Properties columns]({{ "/assets/images/golden-records/history_relations_properties.png" | relative_url }})
+At the top of the page, a summary line shows how many relationship changes match the current filters, and how many of them are added, removed and updated.
 
-You can filter relations by two criteria:
+### Relationship graph
 
-- **Edge Type** – the type of outgoing relation that a golden record has.
+The **Relationship graph (current state)** shows the golden record in the middle and the records it is related to around it. Each related record is labelled with the relationship type, and the arrow shows the direction of the relationship. Select a related record to open it.
 
-- **Properties** – the properties that an outgoing relation of a golden record has.
+A relationship that was removed and no longer exists is still drawn, with a dashed outline and a dashed line, so you can see what the golden record used to be related to. The legend explains each style and shows how many changes are added, removed and updated.
 
-If you added an outgoing relation by mistake or if you no longer need an outgoing relation, you can delete it. To do this, select the part ID in the table, and then select **Delete**.
+### Timeline of changes
+
+Below the graph, the changes are listed by day, newest first, with the number of changes for each day. Each change is colour-coded by its type:
+
+| Change type | Meaning |
+|--|--|
+| Added (green) | The relationship was created. |
+| Removed (red) | The relationship was deleted. |
+| Updated (blue) | The relationship still exists, but its properties changed. |
+
+Each change shows the relationship type, the related record, the source that made the change, when it happened and who made it. Select **Details** to see the edge type, the direction, the codes of both records, the data part that contains the relationship, and the relationship properties before and after the change.
+
+![An updated Parent company relationship with its details expanded, showing the share property changing from 40% to 60%]({{ "/assets/images/golden-records/relations-history/relations-history-details.png" | relative_url }})
+
+### Find a relationship change
+
+Use the filter pane on the left, the search box and the filters above the graph to narrow down the changes. Filters and search update both the graph and the timeline.
+
+- **Search** – finds changes by relationship type, related record, source or author (for example, _supplier_, _parent_ or _country_).
+
+- **Relationship type** – shows only the selected relationship types. Each type shows how many changes it has.
+
+- **Change type** – shows only added, removed or updated changes.
+
+- **Related records** – shows only the changes for the selected related records.
+
+- **Time** – shows only the changes from the last 7, 30 or 90 days, or from a custom date range.
+
+- **Sort** – shows the newest or the oldest changes first.
+
+If no change matches, select **Reset filters** to show all changes again.
+
+### Delete a relationship
+
+If a relationship was added by mistake or you no longer need it, you can delete the data part that contains it. Select **Details** on the change, select the number next to **Data part**, and then select **Delete**.
+
+{:.important}
+Deleting a data part removes everything that data part contributed to the golden record, not only the relationship. Check the properties listed in the panel before you delete it.
+
+![The data part panel opened from a relationship change, with the Delete button]({{ "/assets/images/golden-records/relations-history/relations-history-data-part.png" | relative_url }})
