@@ -8,7 +8,7 @@ permalink: /publish/export-targets/azure-event-hub-connector
 content_type: reference
 redirect_from: ["/consume/export-targets/azure-event-hub-connector"]
 source_path: docs/150-consume/export-targets/040-azure-event-hub.md
-last_modified: 2026-09-23
+last_modified: 2026-12-11
 ---
 
 This article outlines how to configure the Azure Event Hub connector to publish data from CluedIn to Azure Event Hubs.
@@ -41,25 +41,58 @@ This article outlines how to configure the Azure Event Hub connector to publish 
 
     Now, you can select the Azure Event Hub connector in a stream and start exporting golden records.
 
-## Batch events
+## Combine records into one message
 
-The Azure Event Hub connector supports **batching events** before they are sent to Azure Event Hubs.
+By default, the Azure Event Hub connector sends **one Event Hub message per record**. You can instead have it **combine several records into a single message**, which reduces the number of messages your consumers have to read when a stream publishes a high volume of records.
 
-Batching can reduce the number of individual send operations and can improve throughput when a stream is publishing a high volume of records.
+Combining is configured **on the stream that uses the Azure Event Hub export target**, rather than on the export target itself. This means that different streams using the same Azure Event Hub export target can use different settings.
 
-Batching is configured **on the stream that uses the Azure Event Hub export target**, rather than on the export target itself. This means that different streams using the same Azure Event Hub connector can use different batching settings.
-
-To configure batching:
+To combine records:
 
 1. Go to **Consume** > **Streams** and open the stream that uses the Azure Event Hub export target.
 
-1. Open the **Export Target Configuration** for the stream.
+1. On the **Export target configuration** tab, select **Edit export configuration**, select the export target, and then select **Next**.
 
-1. Configure the batching options available for the Azure Event Hub connector.
+1. Turn on **Combine multiple records into a single Event Hub message**, and then set the following options:
 
-1. Save the stream configuration.
+    | Setting | Default | Allowed values | Description |
+    |--|--|--|--|
+    | **Batch size** | 20 | 1–1000 | Maximum number of records in one message. |
+    | **Max message size (KB)** | 800 | 1–1000 | Maximum size of one message. A message is sent before it reaches the batch size if the next record would take it over this size. Keep it below the message size limit of your Event Hubs tier (1 MB on Standard, 256 KB on Basic). |
+    | **Flush interval (seconds)** | 30 | 1–3600 | Longest time a record waits for its message to fill up. When it passes, the waiting records are sent even if there are fewer of them than the batch size. |
 
-When batching is enabled, CluedIn groups multiple events and sends them to Azure Event Hubs together instead of sending every event as an individual operation.
+    ![The Connector properties step of a stream's export configuration, with Combine multiple records turned on and the Batch size, Max message size (KB) and Flush interval (seconds) fields showing validation errors for out-of-range values]({{ "/assets/images/consume/export-targets/event-hub-combine-settings.png" | relative_url }})
+
+1. Finish the remaining steps and save the stream configuration.
+
+### Message format
+
+A combined message wraps the records in a `count` and a `messages` array. Each record has the same shape as when it is sent on its own:
+
+```json
+{
+  "count": 2,
+  "messages": [
+    { "TimeStamp": "...", "Epoch": 1796957731, "VersionChangeType": "Added", "TargetName": "MyStream", "Data": { "Id": "...", "...": "..." } },
+    { "TimeStamp": "...", "Epoch": 1796957732, "VersionChangeType": "Changed", "TargetName": "MyStream", "Data": { "Id": "...", "...": "..." } }
+  ]
+}
+```
+
+Make sure your downstream consumer can read this format before you turn combining on.
+
+### How combined records are sent
+
+- Each change is its own record. If a golden record changes three times, the message contains three records, in the order the changes were exported.
+- Records from different streams are never combined into the same message, even when the streams use the same export target.
+- Records waiting to be combined are kept in the **StreamCache** database, in one table per stream. Rows are deleted as soon as they have been sent, and the table is dropped when the stream is removed or its export target configuration is replaced.
+- Only one CluedIn server sends a stream's records at a time, so running several servers doesn't send a record twice.
 
 {:.important}
-Batching settings are specific to each stream. Changing the batching configuration on one stream does not change the configuration of other streams that use the same Azure Event Hub export target.
+Delivery is _at least once_. If a server stops after a message has been sent but before its records are removed from the StreamCache database, those records are sent again when sending resumes. Design your consumer so that receiving the same record twice is harmless.
+
+{:.important}
+If your CluedIn instance has no StreamCache connection string configured, the connector combines records in memory instead, and a message holds at most 50 records whatever the batch size is.
+
+{:.important}
+Combining settings are specific to each stream. Changing them on one stream does not change other streams that use the same Azure Event Hub export target.
