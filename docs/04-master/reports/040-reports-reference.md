@@ -94,4 +94,4 @@ When a report has more results than this, the export holds the first ones and a 
 
 ## Where custom reports are stored
 
-In the browser's local storage, per organization and user. They are not stored on the server or shared.
+On the CluedIn server, for the whole organization. Everyone with the **Data Catalog** claim at the Informed level or higher sees every saved custom report; saving or deleting one takes the Consultant level or higher. A report's definition (business domain, search text, conditions, fields and chart) is saved, not its results: a report reads the golden records again every time it opens.

@@ -14,7 +14,8 @@ A wizard takes you through five steps, one decision each. A preview beside every
 
 ## Prerequisites
 
-- The **Data Catalog** claim at the Informed access level or higher. See [Claims](/administer/users-and-roles/claims).
+- The **Data Catalog** claim at the Informed access level or higher to open custom reports, and at the Consultant level or higher to save, change, delete or build one with AI. See [Claims](/administer/users-and-roles/claims).
+- To build a report with AI, an AI endpoint of the **Chat** type. See [AI agents](/govern/ai-agents) for setting up AI platforms, deployments and endpoints.
 - To show a vocabulary key as a field, the key must exist. See [Vocabularies](/model/vocabularies).
 
 ## Inputs
@@ -67,6 +68,30 @@ A golden record must match the business domain, the search text and the conditio
 
 You can go back to any step you have completed by selecting it at the top of the wizard, or with **Back**. To stop without saving, select **Cancel**.
 
+## Build a custom report with AI
+
+Describe the report instead of building it step by step. The AI only proposes a report: it opens in the wizard, and nothing is saved until you save it.
+
+1. In the main navigation, select **Reports**.
+
+1. Under **Custom reports**, in **Build a custom report with AI**, describe the report in **Describe your report**, or select one of the examples next to **Try**.
+
+    ![The Build a custom report with AI card with the description Customers without a phone number, by country, three example descriptions, and the Build report button]({{ "/assets/images/master/reports/custom-report-ai-prompt.png" | relative_url }})
+
+1. If your organization has more than one AI chat endpoint, select the **AI endpoint** to use.
+
+1. Select **Build report**. Building takes a few seconds.
+
+1. The wizard opens on the **Name and save** step, with every step filled in and a **Built with AI** note that repeats your description. Check the preview, and select any step at the top of the wizard to see or change what the AI chose.
+
+    ![The wizard on the Name and save step for the AI-built report Customers without a phone number: the Built with AI note, the name, description and summary, and a preview with 6 golden records in a bar chart by country]({{ "/assets/images/master/reports/custom-report-ai-draft.png" | relative_url }})
+
+    ![The Filters step of the AI-built report, with the condition Vocabulary customer.phone Does Not Exist]({{ "/assets/images/master/reports/custom-report-ai-filters.png" | relative_url }})
+
+1. Select **Save report**.
+
+The AI works from the business domains that have golden records and the vocabulary keys it finds on a sample of up to 50 golden records of each, with how often each key has a value. Every name it uses is checked against that list before the report opens. It only adds filter conditions on registered vocabulary keys, because a condition can only use those; for a key that isn't registered, it leaves the condition out and says so in the description. Your description and that list of business domains and keys are sent to the AI endpoint; no golden record values are.
+
 ## Open a saved report
 
 Open the report from **Custom reports** on the **Reports** page. It runs as soon as it opens and shows its totals, its chart and a table of its golden records. Select a golden record's name to open it.
@@ -100,13 +125,13 @@ The Excel workbook has the report data, a **Groups** sheet with the count of gol
 - After **Save report**, a **Report saved** message appears and the report opens on its results.
 - The report is listed under **Custom reports** on the **Reports** page, with its description and when it was last updated.
 
-    ![The Reports page with the custom report Customers by source listed under Custom reports]({{ "/assets/images/master/reports/reports-home-with-custom.png" | relative_url }})
+    ![The Custom reports section of the Reports page: the Build a custom report with AI card, and saved reports as tiles with their chart icon, description, business domain and when they were last updated]({{ "/assets/images/master/reports/reports-home-with-custom.png" | relative_url }})
 
 - The report's totals show how many golden records match and how many are shown. The screen shows up to the first 500; the export holds up to 10,000.
 
 ## What this changes
 
-Saving a custom report stores its definition in **this browser**, for your user and organization only. Other users don't see it, and it isn't available in another browser or after you clear your browser's site data. Building, running or exporting the report only reads golden records. Deleting a report can't be undone.
+Saving a custom report stores its definition in CluedIn for the whole organization: everyone who can open **Reports** sees it and can open it, and users with the Consultant level can change or delete it. Building a report with AI only proposes a report and saves nothing. Building, running or exporting a report only reads golden records. Deleting a report can't be undone.
 
 ## If something goes wrong
 
@@ -118,4 +143,7 @@ Saving a custom report stores its definition in **this browser**, for your user 
 | **Save report** is not available | The report has no name, or an earlier step is incomplete. | Enter a **Name**, and complete the steps that show no check mark. |
 | **Vocabulary keys in your data** is empty | None of the golden records in the preview has a vocabulary key value. | Select **Other vocabulary keys** to choose any key. |
 | **No golden records match this report.** | No golden record matches the business domain, search text and conditions together. | Select **Edit** and remove a condition or clear the search text. |
-| A saved report is missing | It was saved in another browser, by another user, or the browser's site data was cleared. | Build the report again. To keep results, export them. |
+| **The report could not be saved** | You don't have the Consultant level of the **Data Catalog** claim, or the server couldn't be reached. | Ask an administrator for the claim, or try again. |
+| **Build a custom report with AI** says it needs an AI chat endpoint | The organization has no AI endpoint of the **Chat** type. | Select **Set up an AI endpoint**, or ask an administrator to set one up. |
+| **The AI could not build a report from that description.** | The AI's answers kept using business domains or keys that don't exist, or an incomplete chart. | Describe the report differently, naming the business domain and the fields, or build it step by step. |
+| An AI-built report has no condition you asked for | The key isn't a registered vocabulary key, so a condition can't use it. The report's description says so. | Register the key in a vocabulary, or narrow the report down with **Search text** instead. |

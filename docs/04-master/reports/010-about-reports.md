@@ -52,7 +52,9 @@ A custom report is a report you build yourself, in a step-by-step wizard that sh
 - which fields it shows as columns, and in what order, from golden record fields and vocabulary keys;
 - how it looks: a table, a bar chart, a donut chart, or a single number, with the field a chart breaks the golden records down by.
 
-Custom reports are saved in your browser, for your user and organization. They are not shared with other users and do not follow you to another browser. To share a report's results, export it.
+You can also describe the report you want, for example *customers without a phone number, by country*, and let AI build it. The AI picks the business domain, filters, fields and chart from the data in your organization, and opens the result in the wizard for you to check and save. Nothing is saved until you save it.
+
+Custom reports are saved in CluedIn for the whole organization. Everyone who can open **Reports** sees them, and they are the same in every browser.
 
 ## Exporting
 
