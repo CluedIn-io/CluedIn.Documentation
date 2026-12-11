@@ -45,11 +45,12 @@ The merge, before and after, and what records are merging reports can be narrowe
 
 ## Custom reports
 
-A custom report is a report you build yourself:
+A custom report is a report you build yourself, in a step-by-step wizard that shows a live preview of the result as you go. You decide:
 
-- which golden records it covers, by search text, business domain and filter conditions;
-- which columns it shows, from golden record fields or vocabulary keys;
-- optionally, a column to group by, which adds a chart and an extra export sheet with the count of golden records per value.
+- what the report is about: one business domain, or all golden records;
+- which golden records it includes, by search text and filter conditions;
+- which fields it shows as columns, and in what order, from golden record fields and vocabulary keys;
+- how it looks: a table, a bar chart, a donut chart, or a single number, with the field a chart breaks the golden records down by.
 
 Custom reports are saved in your browser, for your user and organization. They are not shared with other users and do not follow you to another browser. To share a report's results, export it.
 

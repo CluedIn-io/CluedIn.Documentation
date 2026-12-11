@@ -8,62 +8,86 @@ permalink: /master/reports/build-a-custom-report
 content_type: how-to
 ---
 
-Build a report with your own choice of golden records and columns, save it, and run it whenever you need it. Do this when none of the [report templates](/master/reports/run-a-report-template) shows what you need, for example a list of customers with their email and country, grouped by country.
+Build a report with your own choice of golden records, fields and chart, save it, and open it whenever you need it. Do this when none of the [report templates](/master/reports/run-a-report-template) shows what you need, for example customers broken down by the systems they come from, with their country and email.
+
+A wizard takes you through five steps, one decision each. A preview beside every step shows the report as it stands, so you see the effect of each choice before you save.
 
 ## Prerequisites
 
 - The **Data Catalog** claim at the Informed access level or higher. See [Claims](/administer/users-and-roles/claims).
-- To show a vocabulary key as a column, the key must exist. See [Vocabularies](/model/vocabularies).
+- To show a vocabulary key as a field, the key must exist. See [Vocabularies](/model/vocabularies).
 
 ## Inputs
 
-| Field | Required | Default | What it accepts | Example |
-|---|---|---|---|---|
-| **Name** | Required to save | None | Any text. It becomes the report's title and the name of its export file. | `Customers by country` |
-| **Description** | Optional | None | Any text, shown under the title. | `Customer golden records and their country` |
-| **Business domain** | Optional | Any | One business domain. | `/Customer` |
-| **Search text** | Optional | None | Text the golden records must contain, as in search. | `example.com` |
-| **Conditions** | Optional | None | [Filter](/master/filters) rules and groups on properties and vocabulary keys. | Vocabulary key `customer.country` Is not null |
-| **Golden record fields** | At least one column | Name, Business domain, Modified, Sources | Built-in columns. | Name |
-| **Vocabulary keys** | At least one column | None | Vocabulary keys to show as columns. | `customer.email` |
-| **Group by** | Optional | No grouping | One of the selected columns. | `customer.country` |
+| Step | Field | Required | Default | What it accepts | Example |
+|---|---|---|---|---|---|
+| Data | Business domain | Optional | All golden records | One business domain that has golden records. | `/Customer` |
+| Filters | **Search text** | Optional | None | Text the golden records must contain, as in search. | `example.com` |
+| Filters | **Conditions** | Optional | None | [Filter](/master/filters) rules and groups on properties and vocabulary keys. | Vocabulary key `customer.country` Is not null |
+| Fields | Fields in your report | At least one | Name, Sources | Golden record fields (Name, Business domain, Modified, Sources) and vocabulary keys, in order. | Name, Sources, `customer.country` |
+| Visualization | Chart | Required | Table | Table, Bar chart, Donut chart or Single number. | Donut chart |
+| Visualization | **Break down by** | For a bar or donut chart | The first eligible field | One of the report's fields, except Name and Modified. | Sources |
+| Name and save | **Name** | Required | None | Any text. It becomes the report's title and the name of its export file. | `Customers by source` |
+| Name and save | **Description** | Optional | None | Any text, shown under the title. | `Customers by the systems they come from` |
 
-A golden record must match every one of **Business domain**, **Search text** and **Conditions** to be included.
+A golden record must match the business domain, the search text and the conditions to be included.
 
-## Build and run a custom report
+## Build a custom report
 
 1. In the main navigation, select **Reports**.
 
 1. Under **Custom reports**, select **New custom report**.
 
-1. In **Report definition**, enter a **Name**, and optionally a **Description**.
+1. **Data.** Select the business domain the report is about, or **All golden records**. Each tile shows how many golden records it has. Then select **Next**.
 
-1. Choose the golden records the report covers: set a **Business domain**, enter **Search text**, or select **Add first rule** under **Conditions** to add filter conditions. See [Filters](/master/filters) for how conditions combine.
+    ![The Data step of the custom report wizard: tiles for All golden records, Customer, User and Organization with their golden record counts, Customer selected, and the preview listing 30 golden records]({{ "/assets/images/master/reports/custom-report-wizard-data.png" | relative_url }})
 
-1. In **Columns**, choose what the report shows for each golden record:
+1. **Filters.** Optionally, enter **Search text**, or select **Add first rule** under **Conditions** to add filter conditions. See [Filters](/master/filters) for how conditions combine. The preview updates its count as you type. Then select **Next**.
 
-    - Select or clear the **Golden record fields**.
-    - Select **Choose vocabulary keys**, select the keys you need, and then select **Apply**.
+    ![The Filters step with the search text example.com, and the preview showing 24 golden records]({{ "/assets/images/master/reports/custom-report-wizard-filters.png" | relative_url }})
 
-1. Optionally, in **Group by**, select a column. The report then counts the golden records per value of that column.
+1. **Fields.** Under **Available fields**, select a field to add it to **Fields in your report**:
 
-    ![The custom report builder for a report named Customers by source: the Report definition with Name, Description, Business domain and Search text, an empty Conditions builder, and the Columns section with all four golden record fields selected]({{ "/assets/images/master/reports/custom-report-builder.png" | relative_url }})
+    - **Golden record fields** are Name, Business domain, Modified and Sources.
+    - **Vocabulary keys in your data** lists the keys the golden records in the preview have, each with the share of them that has a value, for example `customer.phone 80% filled`.
+    - To add a key that isn't listed, select **Other vocabulary keys**, select the keys, and then select **Apply**.
+    - Use **Find a field** to filter the list.
 
-1. Select **Run report**.
+    Under **Fields in your report**, use the up and down arrows to change the order of the columns, and the cross to remove a field. Then select **Next**.
 
-    ![The results of a custom report: totals of 32 golden records, 32 shown and 4 columns, and a table with Name, Business domain, Sources and Modified]({{ "/assets/images/master/reports/custom-report-results.png" | relative_url }})
+    ![The Fields step: Available fields lists the golden record fields and the vocabulary keys in the data with their fill rates, and Fields in your report lists six fields in order with up, down and remove buttons]({{ "/assets/images/master/reports/custom-report-wizard-fields.png" | relative_url }})
 
-1. Select **Save** to keep the report. It appears under **Custom reports** on the **Reports** page.
+1. **Visualization.** Select how the report looks above its table: **Table**, **Bar chart**, **Donut chart** or **Single number**. For a bar or donut chart, select the field to **Break down by**. Then select **Next**.
 
-To run a saved report again, open it from **Custom reports** and select **Run report**. To change it, edit the fields, run it, and select **Save**.
+    ![The Visualization step with Donut chart selected and Break down by set to Sources, and the preview showing a donut chart of golden records by source]({{ "/assets/images/master/reports/custom-report-wizard-visualization.png" | relative_url }})
+
+1. **Name and save.** Enter a **Name**, and optionally a **Description**. Check the summary of your choices, and then select **Save report**.
+
+    ![The Name and save step with the name Customers by source, a description, and a summary of the report's data, filters, fields and visualization]({{ "/assets/images/master/reports/custom-report-wizard-save.png" | relative_url }})
+
+You can go back to any step you have completed by selecting it at the top of the wizard, or with **Back**. To stop without saving, select **Cancel**.
+
+## Open a saved report
+
+Open the report from **Custom reports** on the **Reports** page. It runs as soon as it opens and shows its totals, its chart and a table of its golden records. Select a golden record's name to open it.
+
+![A saved custom report named Customers by source: totals of 30 golden records, 30 shown and 6 columns, a donut chart of golden records by source with each value's count and share, and the table of golden records]({{ "/assets/images/master/reports/custom-report-results.png" | relative_url }})
+
+## Change a custom report
+
+1. Open the report from **Custom reports**.
+
+1. Select **Edit**. The wizard opens on the **Fields** step, with the report's current choices.
+
+1. Change what you need, in any step, and then select **Save report** in the **Name and save** step.
 
 ## Export a custom report
 
-1. Run the report.
+1. Open the report.
 
 1. Select **Export**, and then select **Excel workbook (.xlsx)**, **CSV (.csv)** or **PDF (print)**.
 
-The Excel workbook has three sheets: the report data, a **Groups** sheet with the count of golden records per value (only when **Group by** is set), and a **Parameters** sheet. The CSV file holds the report data only.
+The Excel workbook has the report data, a **Groups** sheet with the count of golden records per value of the **Break down by** field (only for a bar or donut chart), and a **Parameters** sheet. The CSV file holds the report data only.
 
 ## Delete a custom report
 
@@ -73,18 +97,25 @@ The Excel workbook has three sheets: the report data, a **Groups** sheet with th
 
 ## Verify the result
 
-- After **Run report**, the totals show how many golden records match and how many are shown. The screen shows up to the first 500; the export holds up to 10,000.
-- After **Save**, a **Report saved** message appears, and the report is listed under **Custom reports** with its number of columns and conditions and when it was last updated.
+- After **Save report**, a **Report saved** message appears and the report opens on its results.
+- The report is listed under **Custom reports** on the **Reports** page, with its description and when it was last updated.
+
+    ![The Reports page with the custom report Customers by source listed under Custom reports]({{ "/assets/images/master/reports/reports-home-with-custom.png" | relative_url }})
+
+- The report's totals show how many golden records match and how many are shown. The screen shows up to the first 500; the export holds up to 10,000.
 
 ## What this changes
 
-Saving a custom report stores its definition in **this browser**, for your user and organization only. Other users don't see it, and it isn't available in another browser or after you clear your browser's site data. Running or exporting the report only reads golden records. Deleting a report can't be undone.
+Saving a custom report stores its definition in **this browser**, for your user and organization only. Other users don't see it, and it isn't available in another browser or after you clear your browser's site data. Building, running or exporting the report only reads golden records. Deleting a report can't be undone.
 
 ## If something goes wrong
 
 | What you see | What it means | What to do |
 |---|---|---|
-| **Save** is not available | The report has no name, or a condition is incomplete. | Enter a **Name** and finish or remove the incomplete condition. |
-| **Run report** is not available | No column is selected, or a condition is incomplete. | Select at least one column, and finish or remove the incomplete condition. |
-| **No golden records match this report.** | No golden record matches all of the business domain, search text and conditions. | Remove a condition, or clear the search text. |
+| **Next** is not available on the **Filters** step | A condition is incomplete. | Finish or remove the incomplete condition. |
+| **Next** is not available on the **Fields** step | The report has no fields. | Add at least one field. |
+| **Next** is not available on the **Visualization** step | A bar or donut chart has no **Break down by** field. | Select a field, or choose **Table** or **Single number**. If no field is offered, add a field other than Name or Modified in the **Fields** step. |
+| **Save report** is not available | The report has no name, or an earlier step is incomplete. | Enter a **Name**, and complete the steps that show no check mark. |
+| **Vocabulary keys in your data** is empty | None of the golden records in the preview has a vocabulary key value. | Select **Other vocabulary keys** to choose any key. |
+| **No golden records match this report.** | No golden record matches the business domain, search text and conditions together. | Select **Edit** and remove a condition or clear the search text. |
 | A saved report is missing | It was saved in another browser, by another user, or the browser's site data was cleared. | Build the report again. To keep results, export them. |

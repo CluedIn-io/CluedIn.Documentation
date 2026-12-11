@@ -56,7 +56,7 @@ Values are compared exactly, including case.
 
 **What records are merging** (sheet **Merging records**): Golden record, Golden record ID, Business domain, Records, Sources, Source names.
 
-**Custom report**: Golden record ID, then the columns you selected. With **Group by** set, the **Groups** sheet has the column value and its number of golden records.
+**Custom report**: Golden record ID, then the fields you selected, in their order. A report with a bar or donut chart also has a **Groups** sheet with each value of its **Break down by** field and its number of golden records.
 
 Every Excel workbook also has a **Parameters** sheet with the parameters the report was run with.
 
@@ -80,6 +80,17 @@ Excel and CSV files are named after the report title and the date, for example `
 | Custom report | 10,000 |
 
 When a report has more results than this, the export holds the first ones and a message says how many of the total it holds. A custom report shows up to 500 golden records on screen.
+
+## Custom report visualizations
+
+| Visualization | Shows above the table | Needs **Break down by** |
+|---|---|---|
+| Table | Nothing: the table only. | No |
+| Bar chart | The number of golden records per value of the breakdown field, up to the 15 most common values. | Yes |
+| Donut chart | How the values of the breakdown field split the golden records: the 7 most common values, and the rest as **Other**. | Yes |
+| Single number | How many golden records match the report. | No |
+
+**Break down by** can be any field of the report except **Name** and **Modified**. When a report has more than 500 golden records, its chart counts the first 500 on screen, and the export counts them all, up to the export limit.
 
 ## Where custom reports are stored
 
