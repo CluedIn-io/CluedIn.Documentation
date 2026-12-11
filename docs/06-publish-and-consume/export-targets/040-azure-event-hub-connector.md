@@ -85,7 +85,8 @@ Make sure your downstream consumer can read this format before you turn combinin
 
 - Each change is its own record. If a golden record changes three times, the message contains three records, in the order the changes were exported.
 - Records from different streams are never combined into the same message, even when the streams use the same export target.
-- Records waiting to be combined are kept in the **StreamCache** database, in one table per stream. Rows are deleted as soon as they have been sent, and the table is dropped when the stream is removed or its export target configuration is replaced.
+- Records waiting to be combined are kept in the **StreamCache** database, in one table per stream and export target. Rows are deleted as soon as they have been sent. A table is dropped when the stream is removed, and also once it has been empty for about 10 minutes; it is created again when the next record arrives.
+- If you point a stream at a different export target, records that were already waiting are still sent to the export target they were queued for. If the Azure Event Hub can't be reached when you change a stream's export target configuration, the waiting records are kept and sent as soon as it is reachable again.
 - Only one CluedIn server sends a stream's records at a time, so running several servers doesn't send a record twice.
 
 {:.important}
