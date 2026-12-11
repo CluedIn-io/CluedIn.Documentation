@@ -87,6 +87,8 @@ Make sure your downstream consumer can read this format before you turn combinin
 - Records from different streams are never combined into the same message, even when the streams use the same export target.
 - Records waiting to be combined are kept in the **StreamCache** database, in one table per stream and export target. Rows are deleted as soon as they have been sent. A table is dropped when the stream is removed, and also once it has been empty for about 10 minutes; it is created again when the next record arrives.
 - If you point a stream at a different export target, records that were already waiting are still sent to the export target they were queued for. If the Azure Event Hub can't be reached when you change a stream's export target configuration, the waiting records are kept and sent as soon as it is reachable again.
+- If records can't be sent for a long time (for example, the Azure Event Hub is unreachable or its access key was rotated), the stream stops accepting new records once the oldest waiting record is more than 15 minutes past the flush interval. New records are then retried by the stream, as they are when combining is off, so the problem shows on the stream and the backlog doesn't keep growing. Sending resumes automatically once the Azure Event Hub can be reached.
+- If the export target that records were queued for is deleted, the records are kept for one hour in case it was a temporary lookup problem, and then discarded.
 - Only one CluedIn server sends a stream's records at a time, so running several servers doesn't send a record twice.
 
 {:.important}
