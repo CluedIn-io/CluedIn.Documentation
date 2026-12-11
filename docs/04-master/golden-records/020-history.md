@@ -128,7 +128,7 @@ At the top of the page, a summary line shows how many relationship changes match
 
 ### Relationship graph
 
-The **Relationship graph (current state)** shows the golden record in the middle and the records it is related to around it. Each related record is labelled with the relationship type, and the arrow shows the direction of the relationship. Select a related record to open it.
+The **Relationship graph (current state)** shows the golden record in the middle and the records it is related to around it. Each related record is labelled with the relationship type, and the arrow shows the direction of the relationship. Select a related record to open it. You can also [step through the history](#step-through-the-history) to see what the graph looked like after any change.
 
 A relationship that was removed and no longer exists is still drawn, with a dashed outline and a dashed line, so you can see what the golden record used to be related to. The legend explains each style and shows how many changes are added, removed and updated.
 
@@ -145,6 +145,23 @@ Below the graph, the changes are listed by day, newest first, with the number of
 Each change shows the relationship type, the related record, the source that made the change, when it happened and who made it. Select **Details** to see the edge type, the direction, the codes of both records, the data part that contains the relationship, and the relationship properties before and after the change.
 
 ![An updated Parent company relationship with its details expanded, showing the share property changing from 40% to 60%]({{ "/assets/images/golden-records/relations-history/relations-history-details.png" | relative_url }})
+
+### Step through the history
+
+You can replay the relationship history one change at a time and watch the graph change with it. Select **Replay history** above the graph to start from the oldest change, or select any change in the timeline to jump to it. Then use the keyboard:
+
+| Key | What it does |
+|--|--|
+| **→** / **←** | Step one change later or earlier in time. |
+| **↓** / **↑** | Move to the next or previous change in the list. |
+| **Home** / **End** | Jump to the first or last change in the list. |
+| **Esc** | Return to the current state. |
+
+While you step, the graph title shows the date and time of the selected change (**Relationship graph (as of …)**). The graph shows the relationships as they were right after that change, and highlights the relationship the change touched in its colour: green for added, blue for updated and red, dashed, for removed. Each related record keeps its place in the graph as others come and go. Changes that happened later are dimmed in the timeline. Select **Back to current state** or press **Esc** to stop stepping.
+
+When the page is tall enough, the graph stays at the top while the timeline scrolls under it, so you can see both as you step. The search, filters and sort still apply: you step through the changes that are listed.
+
+![Stepping through the history of Northwind Traders Ltd: change 20 of 38, an update to the Wayne Freight supplier relationship, highlighted in blue in the graph and selected in the timeline]({{ "/assets/images/golden-records/relations-history/relations-history-step.png" | relative_url }})
 
 ### Find a relationship change
 
