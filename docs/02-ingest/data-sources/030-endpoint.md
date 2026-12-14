@@ -184,7 +184,7 @@ Schema protection is not enabled by default. You must turn it on before using it
 
     ![Schema Drift feature flag card, marked Beta, with the toggle set to Enabled]({{ "/assets/images/integration/data-sources/endpoint/schema_protection_feature_flag.png" | relative_url }})
 
-1.  On the navigation pane, go to **Data sources** > **Endpoints**.
+1.  On the navigation pane, go to **Ingest** > **Endpoints**.
 
 1.  Select the needed endpoint in the list. Then, select the needed dataset.
 

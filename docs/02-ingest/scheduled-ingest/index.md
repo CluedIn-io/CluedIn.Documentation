@@ -16,7 +16,7 @@ last_modified: 2026-12-14
   <p class="audience-who">Data engineers and administrators connecting source systems.</p>
 </div>
 
-**Ingest** (under **Management** on the navigation pane) pulls data from a connected system on a schedule. You connect the system once, choose which of its objects to ingest, and CluedIn takes care of authentication, paging through the API, and reading only the records that changed since the last run.
+**Scheduled ingest** (on the navigation pane, under **Ingest**) pulls data from a connected system on a schedule. You connect the system once, choose which of its objects to ingest, and CluedIn takes care of authentication, paging through the API, and reading only the records that changed since the last run.
 
 Each connection creates:
 
@@ -25,9 +25,9 @@ Each connection creates:
 
 Objects that hold files (for example OneDrive or Google Drive documents, or files in a GitHub repository) are streamed into **Unstructured Data** instead, in a folder named after the connection and the object.
 
-![Ingest page with the connections table and the source catalog]({{ "/assets/images/integration/ingest/ingest-home.png" | relative_url }})
+![Scheduled ingest in the Ingest menu, with the connections table and the source catalog]({{ "/assets/images/integration/ingest/ingest-home.png" | relative_url }})
 
-Scheduled ingest is separate from the [connectors (crawlers)](/ingest/connectors) and from the [data sources](/ingest/data-sources) you upload or push yourself; those are on the **Data sources** item of the navigation pane.
+Scheduled ingest is separate from the [connectors (crawlers)](/ingest/connectors) and from the [data sources](/ingest/data-sources) you upload or push yourself, although all three are in the **Ingest** section of the navigation pane.
 
 ## Built-in sources
 

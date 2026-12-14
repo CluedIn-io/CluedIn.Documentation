@@ -25,7 +25,7 @@ If the system you want to ingest from isn't one of the built-in sources, you can
 
 **To add a new source**
 
-1. On the navigation pane, go to **Management** > **Ingest**, and then in **Sources**, select **Add new source**.
+1. On the navigation pane, go to **Ingest** > **Scheduled ingest**, and then in **Sources**, select **Add new source**.
 
 1. In **Describe the source**, enter:
 

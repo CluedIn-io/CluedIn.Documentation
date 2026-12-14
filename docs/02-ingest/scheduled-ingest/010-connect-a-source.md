@@ -20,7 +20,7 @@ A **connection** links CluedIn to one account of a source system, for example yo
 
 **To connect a source**
 
-1. On the navigation pane, go to **Management** > **Ingest**.
+1. On the navigation pane, go to **Ingest** > **Scheduled ingest**.
 
 1. In **Sources**, select the source you want to connect. Use the category filters, or **Custom** for the sources you added yourself.
 
