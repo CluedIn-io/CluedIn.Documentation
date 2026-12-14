@@ -110,17 +110,13 @@ The new folder appears as a row in the list.
 
 ## Set spend limits for an AI agent
 
-You can cap how much an AI agent may spend on model calls. Limits are checked against the estimated spend of the agent's jobs. The **Spend limits** pane works the same way as the organization-wide spend limits on the **AI spend & usage** page.
+You can cap how much an AI agent may spend on AI requests. Limits are checked against the estimated spend of the agent's jobs. The spend limits on the **Budget** tab work the same way as the organization-wide spend limits on the **AI spend & usage** page.
 
-The **Budget** tab of the AI agent shows the current limits, the amount spent this month, and what happens when a limit is reached.
-
-![The Budget tab of an AI agent with a daily spend limit of $5.00, a monthly spend limit of $100.00, and the Edit spend limits button]({{ "/assets/images/management/ai-agents/set-spend-limits/budget-tab.png" | relative_url }})
+![The Budget tab of an AI agent with a daily spend limit of 5, a monthly spend limit of 100, and Block AI requests until the limit resets selected]({{ "/assets/images/management/ai-agents/set-spend-limits/budget-tab.png" | relative_url }})
 
 **To set spend limits for an AI agent**
 
 1. Open the AI agent, and then go to the **Budget** tab.
-
-1. Select **Edit spend limits**.
 
 1. In **Daily spend limit**, enter the most the agent may spend per day. The daily limit resets every day at 00:00 UTC. Enter `0` for no daily limit.
 
@@ -133,9 +129,7 @@ The **Budget** tab of the AI agent shows the current limits, the amount spent th
     - Not selected (default): once a limit is reached, new runs of the agent's jobs are blocked until the limit resets. A run that is already in progress finishes.
     - Selected: a run that is already in progress is also stopped as soon as it goes over a limit.
 
-    ![The Spend limits pane for an AI agent with a daily limit of 5, a monthly limit of 100, and Block AI requests until the limit resets selected]({{ "/assets/images/management/ai-agents/set-spend-limits/spend-limits-pane.png" | relative_url }})
-
-1. Select **Save**. The limits take effect right away; you don't need to select **Save** on the AI agent page. To close the pane without saving your changes, select **Cancel**.
+1. Select **Save** at the bottom of the **Budget** tab. The limits take effect right away; you don't need to select **Save** at the top of the AI agent page. To undo your changes before saving them, select **Cancel**.
 
 {:.important}
 If the agent's jobs use model endpoints that bill in different currencies, each limit applies to each currency separately. For example, a daily limit of 5 blocks new runs once the agent has spent 5 in either currency, not once the total of both currencies reaches 5.
