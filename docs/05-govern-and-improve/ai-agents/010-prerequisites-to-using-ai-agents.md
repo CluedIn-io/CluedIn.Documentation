@@ -122,20 +122,33 @@ An endpoint is the address (URL) through which AI agents communicate with the de
 
 1. Select the **Deployment** (model) that is associated with the endpoint.
 
+1. Select the **Endpoint Type** that matches what the deployed model does. See [Endpoint types](#endpoint-types).
+
 1. If needed, open the endpoint's advanced settings and configure caching. Endpoint caching can reduce repeated model calls when CluedIn sends the same request more than once.
 
     - Use a longer cache duration when repeated requests are expected to produce the same acceptable result.
     - Use a shorter duration when the underlying data, prompt, or expected model response changes frequently.
     - Caching can reduce model usage and cost, but a long cache duration may reuse an earlier result instead of sending a fresh request to the model.
 
-    {:.important}
-    The **Endpoint Type** defines the kind of service the model endpoint should handle. Currently, only the **Chat** type is available – it supports conversational interactions with context.
-
     ![The Create pane for an AI endpoint, with Name, Deployment set to gpt-4.1, and Endpoint Type set to Chat]({{ "/assets/images/management/ai-agents/configure-an-endpoint/create_endpoint_pane.png" | relative_url }})
 
 1. Select **Create**.
 
     The model endpoint is created, and you can proceed to [create AI agents and jobs](/govern/ai-agents/create-configure-and-run-an-ai-agent).
+
+1. To check that CluedIn can reach the model, open the endpoint and select **Test connection**. CluedIn sends the endpoint a small request of its own type: a short chat message for **Chat**, the word "Hello" to embed for **Embeddings**, and a tiny image to read for **Image**.
+
+#### Endpoint types
+
+The **Endpoint Type** decides which kind of request CluedIn sends to the model, and so which features can use the endpoint. The model behind the deployment must support that kind of request.
+
+| Endpoint Type | What CluedIn sends | Where it is used | Example Azure OpenAI model |
+|--|--|--|--|
+| **Chat** | Chat completion requests: a conversation, with tools the model can call. | AI agents and AI agent jobs. | `gpt-5.1`, `gpt-4.1` |
+| **Embeddings** | Text to turn into a vector. | The **Embedding endpoint** on an AI agent's **Settings** tab, which the agent needs before you can add documents to it. The **Embedding endpoint** setting for unstructured documents. | `text-embedding-3-small` |
+| **Image** | An image, with a request to return the text visible in it (OCR). | The **Vision endpoint** on an AI agent's **Settings** tab, which the agent needs before you can add PNG or JPEG images to it. PDF and Word documents don't need it. | `gpt-4o`, `gpt-4.1` |
+
+Each endpoint points to one deployment, so to use all three types you need three endpoints. With Azure OpenAI or Azure AI Foundry, one platform can hold all of them: create a deployment in CluedIn for each model deployed in the Azure resource, and then an endpoint of the matching type for each deployment.
 
 ## Configure organization-wide settings for AI agents
 
