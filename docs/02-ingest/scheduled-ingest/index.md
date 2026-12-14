@@ -27,6 +27,8 @@ Objects that hold files (for example OneDrive or Google Drive documents, or file
 
 Each connection also [watches its source for changes](/ingest/scheduled-ingest/watch-for-changes), such as a new channel, object type or property, and notifies you so you can add it.
 
+No source has code of its own. Every source, built-in or one you add, is a [source definition](/ingest/scheduled-ingest/source-definition-reference): a JSON document that says how to call the system's API. The same ingest engine runs all of them. To see the exact requests a connection sends, open **Advanced settings** on its page; see [Manage sources](/ingest/scheduled-ingest/manage-sources#see-the-requests-a-source-sends). To add a system that isn't in the catalog, see [Build a custom source step by step](/ingest/scheduled-ingest/build-a-custom-source).
+
 ![Scheduled ingest in the Ingest menu, with the connections table and the source catalog]({{ "/assets/images/integration/ingest/ingest-home.png" | relative_url }})
 
 Scheduled ingest is separate from the [connectors (crawlers)](/ingest/connectors) and from the [data sources](/ingest/data-sources) you upload or push yourself, although all three are in the **Ingest** section of the navigation pane.

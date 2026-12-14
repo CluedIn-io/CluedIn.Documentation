@@ -1,0 +1,59 @@
+{
+  "id": "jsonplaceholder",
+  "name": "JSONPlaceholder",
+  "description": "A free fake REST API for trying out scheduled ingest: users, posts and the comments of each post.",
+  "category": "Tutorial",
+  "documentationUrl": "https://jsonplaceholder.typicode.com/guide/",
+  "baseUrl": "https://jsonplaceholder.typicode.com",
+  "headers": { "Accept": "application/json" },
+  "parameters": [
+    {
+      "key": "userId",
+      "label": "Only the posts of user",
+      "description": "Leave empty to ingest the posts of every user.",
+      "placeholder": "1"
+    }
+  ],
+  "auth": [
+    {
+      "id": "token",
+      "type": "apiKey",
+      "label": "API token",
+      "description": "JSONPlaceholder accepts any token.",
+      "fields": [{ "key": "token", "label": "Token", "secret": true }],
+      "headers": { "Authorization": "Bearer {{auth.token}}" }
+    }
+  ],
+  "test": { "path": "/users/1" },
+  "objects": [
+    {
+      "id": "users",
+      "name": "Users",
+      "default": true,
+      "request": { "path": "/users" },
+      "idPath": "id",
+      "namePath": "name",
+      "discover": true
+    },
+    {
+      "id": "posts",
+      "name": "Posts",
+      "default": true,
+      "request": {
+        "path": "/posts",
+        "query": { "userId": "{{param.userId}}", "_limit": "{{pageSize}}" }
+      },
+      "idPath": "id",
+      "namePath": "title",
+      "pagination": { "type": "offset", "param": "_start", "pageSize": 25 }
+    },
+    {
+      "id": "comments",
+      "name": "Comments of each post",
+      "request": { "path": "/posts/{{parent.id}}/comments" },
+      "idPath": "id",
+      "namePath": "name",
+      "forEach": { "object": "posts", "maxParents": 100 }
+    }
+  ]
+}
