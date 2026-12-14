@@ -8,7 +8,7 @@ permalink: /administer/ui-configuration/notifications
 content_type: reference
 redirect_from: ["/user-interface/notifications"]
 tags: ["ui", "notifications"]
-last_modified: 2026-10-12
+last_modified: 2026-12-14
 ---
 
 ## On this page
@@ -217,6 +217,24 @@ This structure is designed to make notifications useful both when you are quickl
 Notifications can also be used with CluedIn workflows. For example, a CluedIn event can trigger a workflow that sends information or an approval request to external systems such as Outlook or Microsoft Teams.
 
 For more information, see [Create and manage workflows](/govern/workflows/create-and-manage-workflows).
+
+## Steward Inbox notifications in Slack and Microsoft Teams
+
+CluedIn can post Steward Inbox notifications, such as review assignments and approval requests, to Slack channels and Microsoft Teams channels or chats. You set this up in **Administration** > **Settings** > **Advanced settings** under **Slack & Microsoft Teams connections**.
+
+1. Next to **Slack** or **Microsoft Teams**, select **Connect**, sign in, and approve the CluedIn app. The **Connect** button is available only after an administrator has configured the Slack or Teams app for your CluedIn deployment.
+1. Select **Manage notification routing** and choose where each type of notification goes.
+1. Select **Send Test Message** to confirm that CluedIn can deliver messages.
+
+Once a provider is connected, its row has these buttons:
+
+| Button | What it does |
+|--|--|
+| **Verify Connection** | Checks that CluedIn's connection to Slack or Teams still works. It does not send a message. |
+| **Send Test Message** | Posts a short test message to every channel or person that notifications are routed to. If you have not routed any notifications yet, CluedIn asks you to use **Manage notification routing** first. |
+| **Disconnect** | Removes the connection. CluedIn stops sending notifications to that provider. |
+
+To change how each type of notification looks in Slack or Teams, select **Customize** under **Notification message templates**.
 
 ## Unread count in the browser tab
 
