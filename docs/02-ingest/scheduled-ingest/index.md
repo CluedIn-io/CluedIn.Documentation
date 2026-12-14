@@ -33,19 +33,29 @@ Scheduled ingest is separate from the [connectors (crawlers)](/ingest/connectors
 
 ## Built-in sources
 
+CluedIn includes 69 sources, among them the most widely used SaaS applications. Use **Search sources** or the category filters in the catalog to find one.
+
 | Source | Category | What it ingests |
 | --- | --- | --- |
+| Google Analytics 4 | Analytics | Accounts, properties and data streams, and standard daily reports (traffic, pages, events, geography, devices, e-commerce) for one property |
 | Miro | Collaboration | Boards with their items, frames, connectors, tags and members, and Enterprise organization members and teams |
 | Slack | Collaboration | Channels, messages, people, user groups and files from a Slack workspace |
 | Zoom | Collaboration | Users, groups, meetings, webinars, cloud recordings, Zoom Rooms and Zoom Phone data |
 | Dynamics 365 Sales & Customer Service | CRM | Accounts, contacts, leads, opportunities, quotes, orders, invoices, cases, products, campaigns, activities, users and teams |
 | HubSpot | CRM | Contacts, companies, deals, tickets, commerce objects, activities, owners, pipelines and marketing assets |
+| Pipedrive | CRM | Deals, leads, persons, organizations, activities, notes, products, files' metadata, pipelines and stages, users and field definitions |
 | Salesforce | CRM | Accounts, contacts, leads, opportunities, cases, campaigns, activities, products, price books, quotes, orders, contracts, assets and users, including custom fields |
 | Veeva CRM | CRM | Accounts (HCPs and HCOs), addresses, affiliations, calls, products, samples, key messages, medical inquiries, events, territories and data change requests |
+| Zoho CRM | CRM | Leads, contacts, accounts, deals, campaigns, activities, notes, products, quotes, orders, invoices, cases, users and modules |
+| Freshdesk | Customer support | Tickets with conversations, contacts, companies, agents, groups, satisfaction ratings, time entries and configuration |
+| Intercom | Customer support | Contacts, companies, conversations with their parts, tickets, teammates, tags, segments, data attributes and help center content |
 | Zendesk | Customer support | Tickets with their comments, events, metrics and satisfaction ratings, users, organizations, groups, ticket and user fields, macros, views and help center articles |
 | Figma | Design | Team projects and files, file versions and comments, published components and styles, and Enterprise activity logs |
+| Bitbucket Cloud | Developer tools | Repositories, pull requests, commits, branches, issues, pipelines, projects, members and repository documents |
 | GitHub | Developer tools | Repositories, issues, pull requests, commits, releases, Actions, people and documents |
+| GitLab | Developer tools | Projects, issues, merge requests and comments, epics, milestones, commits, releases, pipelines, members and repository documents (gitlab.com or self-managed) |
 | Microsoft Dataverse | Developer tools | Any Dataverse environment (Power Apps, Dynamics 365): table and choice metadata, solutions, security, users, teams, accounts and contacts |
+| Shopify | E-commerce | Orders, draft orders, abandoned checkouts, customers, products and variants, inventory, locations, collections, discounts, blogs and pages |
 | DocuSign | E-signature | Envelopes, recipients, templates, users and groups, with the signed documents of completed envelopes in Unstructured Data |
 | Gmail | Email | Email, threads, labels, drafts and mailbox settings |
 | Dynamics 365 Business Central (Navision) | ERP | Customers, vendors, items, sales and purchase documents with lines, the general ledger, dimensions, journals and employees of every company |
@@ -56,24 +66,46 @@ Scheduled ingest is separate from the [connectors (crawlers)](/ingest/connectors
 | PeopleSoft | ERP | HCM or FSCM data through PeopleSoft Query Access Services: the queries you name (PeopleTools 8.55 or later) |
 | SAP ECC | ERP | ECC 6.0 data through the SAP Gateway OData V2 services your SAP team has activated or built: you name the services and entity sets |
 | SAP S/4HANA | ERP | Business partners, customers, suppliers, products, sales orders, billing documents, purchase orders, supplier invoices, journal entry items and finance master data (Cloud or on-premise) |
+| Box | File Storage | Files and folders (into Unstructured Data), collaborations, comments, tasks, users, groups, metadata templates and the enterprise event log |
+| Dropbox | File Storage | Files and folders (into Unstructured Data), shared folders and members, shared links and file requests |
 | Google Drive | File Storage | Files, folders, shared drives, sharing, comments and revisions from Google Drive, with document content streamed into Unstructured Data |
+| QuickBooks Online | Finance | Customers, vendors, employees, items, accounts, invoices, payments, estimates, bills, expenses, purchase orders, journal entries and lists |
 | SAP Concur | Finance | Expense reports, entries, itemizations and attendees, users, travel requests, Invoice payment requests and vendors, and custom lists |
 | Xero | Finance | Contacts, invoices, payments, bank transactions, journals, the chart of accounts and settings |
+| SurveyMonkey | Forms & surveys | Surveys with their questions, responses and collectors, contacts and contact lists, and workgroups |
+| Typeform | Forms & surveys | Forms with their questions and logic, responses, workspaces and themes |
+| BambooHR | HR | Employees with their job, compensation and other history tables, time off, fields and lists, users, benefits and recruiting |
 | Deel | HR | People, contracts, timesheets, invoices, payments, time off, legal entities, groups, teams and departments |
 | Greenhouse | HR | Candidates, applications, jobs, offers, interviews, scorecards, users and recruiting configuration |
+| Gusto | HR | Employees, contractors, departments, locations, pay schedules, payrolls, contractor payments, benefits and time off |
 | HiBob | HR | Employees, their work, employment and lifecycle history, pay, time off, tasks and company lists |
+| Rippling | HR | Workers, users, compensation, departments, teams, work locations, titles, leave, time entries, app users, devices and custom objects |
 | SAP SuccessFactors | HR | Users, people, employment and job information, the organization structure (companies, departments, locations, job codes, positions), recruiting and performance data |
 | Workday | HR | Workers, organizations, cost centers, jobs and job profiles, time off and absence, plus any custom report (RaaS) |
+| Google Workspace | Identity | Directory users, groups and members, organizational units, roles, resources and devices, plus the connected user's calendars, events and contacts |
+| Okta | Identity | Users and their factors, groups and members, applications and assignments, the System Log, authorization servers, policies and devices |
+| Freshservice | IT service management | Tickets, problems, changes and releases, requesters, agents, departments, assets, contracts, the service catalog and knowledge base |
+| PagerDuty | IT service management | Incidents with alerts, notes and log entries, services, escalation policies, schedules, on-calls, users, teams and audit records |
 | ServiceNow | IT service management | Incidents, problems, changes, catalog requests, CMDB configuration items, assets, users, groups, companies, locations, knowledge articles and customer service cases |
 | Adobe Marketo Engage | Marketing | Leads (by program and static list), programs, smart campaigns, lists, emails, landing pages, forms, folders and channels |
+| Klaviyo | Marketing | Profiles, lists and segments, events and metrics, campaigns, flows, templates, forms and the product catalog |
+| Mailchimp | Marketing | Audiences and members, segments, campaigns and reports, automations, templates, landing pages, files and e-commerce stores |
 | YouTube | Marketing | A YouTube channel's profile, videos, playlists, comments, activities and subscriptions |
 | Stripe | Payments | Customers, payments, invoices, subscriptions, products and prices, balance, payouts, Connect accounts and events |
 | SAP Ariba | Procurement | Suppliers, requisitions, purchase orders, invoices, receipts, contracts, and sourcing projects and events |
+| Airtable | Productivity & Collaboration | Bases, tables with their fields and views, and the records of every table in a chosen base |
+| Calendly | Productivity & Collaboration | Scheduled events, event types, members, invitations, groups, routing forms and the activity log |
+| Confluence | Productivity & Collaboration | Spaces, pages, blog posts, comments, tasks, labels, attachments (into Unstructured Data), permissions and groups |
 | Microsoft 365 | Productivity & Collaboration | SharePoint sites, lists and documents, Teams channels and chats, Outlook email, calendars and contacts, OneDrive files, Planner, To Do and the directory |
 | Notion | Productivity & Collaboration | Databases and their rows, pages with their content and comments, and users from a Notion workspace |
+| Asana | Project management | Projects with their sections and tasks, users, teams and their members, tags, custom fields, portfolios and goals |
+| ClickUp | Project management | Tasks with their comments, Spaces, Folders, Lists, custom fields, tags, goals, time entries, docs and user groups |
 | Forecast | Project management | Projects, tasks, phases, sprints, time registrations, allocations, people, clients, rate cards and invoices |
 | Jira | Project management | Projects, issues with their comments, worklogs and history, issue types, fields, statuses, users, groups, versions, components, boards and sprints |
+| Linear | Project management | Issues with comments, relations and attachments, teams, users, projects, initiatives, cycles, documents and customers |
 | monday.com | Project management | Boards, items with their column values, updates, activity logs, users, teams, workspaces and docs from monday.com |
+| Smartsheet | Project management | Sheets with rows, columns, discussions and attachments (into Unstructured Data), workspaces, reports, dashboards, users and groups |
+| Trello | Project management | Boards with their lists, cards, checklists, labels, custom fields, members, comments and activity, and Workspaces with their members |
 
 Sources such as SAP ECC, PeopleSoft and SAP Ariba have no single standard read API: when you connect them you name the OData services, queries or reporting views your administrators have made available. Each source's settings explain what it needs.
 
