@@ -45,13 +45,16 @@ Scheduled ingest is separate from the [connectors (crawlers)](/ingest/connectors
 | HiBob | Employees, employment and lifecycle history, payroll, time off, tasks and company lists |
 | Greenhouse | Candidates, applications, jobs, offers, interviews, scorecards, users and recruiting configuration |
 
-You can add any other system with a REST API yourself: see [Add a new source with AI](/ingest/scheduled-ingest/add-a-new-source).
+You can add any other system with a REST API yourself: see [Add a new source with AI](/ingest/scheduled-ingest/add-a-new-source), or import a ready-made one from the [source library](/ingest/scheduled-ingest/source-library). When an API changes, [sync the source with AI](/ingest/scheduled-ingest/manage-sources).
 
 ## In this section
 
 - [Connect a source](/ingest/scheduled-ingest/connect-a-source)
 - [Schedules, delta runs and webhooks](/ingest/scheduled-ingest/schedules-and-runs)
+- [Properties and filters](/ingest/scheduled-ingest/properties-and-filters)
 - [Add a new source with AI](/ingest/scheduled-ingest/add-a-new-source)
+- [Manage sources: sync with AI, versions, import and download](/ingest/scheduled-ingest/manage-sources)
+- [Source library](/ingest/scheduled-ingest/source-library)
 
 ## Permissions
 

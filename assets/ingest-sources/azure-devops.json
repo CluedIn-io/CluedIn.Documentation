@@ -1,0 +1,611 @@
+{
+  "id": "azure-devops",
+  "name": "Azure DevOps",
+  "description": "Work tracking, code, CI/CD pipelines, releases, users, teams, and permissions from Azure DevOps Services.",
+  "category": "Developer tools",
+  "documentationUrl": "https://learn.microsoft.com/en-us/rest/api/azure/devops/",
+  "baseUrl": "https://dev.azure.com/{{param.organization}}",
+  "headers": {
+    "Accept": "application/json"
+  },
+  "parameters": [
+    {
+      "key": "organization",
+      "label": "Organization",
+      "description": "The Azure DevOps organization name.",
+      "placeholder": "contoso",
+      "required": true
+    },
+    {
+      "key": "project",
+      "label": "Project",
+      "description": "The Azure DevOps project name (required for most objects).",
+      "placeholder": "myproject",
+      "required": true
+    }
+  ],
+  "auth": [
+    {
+      "id": "personal-access-token",
+      "type": "apiKey",
+      "label": "Personal Access Token",
+      "fields": [
+        {
+          "key": "token",
+          "label": "Token",
+          "placeholder": "azdo_pat_...",
+          "secret": true,
+          "required": true
+        }
+      ],
+      "basic": {
+        "username": "",
+        "password": "{{auth.token}}"
+      }
+    },
+    {
+      "id": "oauth-app",
+      "type": "oauth2AuthorizationCode",
+      "label": "Sign in with Azure DevOps",
+      "fields": [
+        {
+          "key": "clientId",
+          "label": "Client ID",
+          "secret": false,
+          "required": true
+        },
+        {
+          "key": "clientSecret",
+          "label": "Client secret",
+          "secret": true,
+          "required": true
+        }
+      ],
+      "authorizeUrl": "https://app.vssps.visualstudio.com/oauth2/authorize",
+      "tokenUrl": "https://app.vssps.visualstudio.com/oauth2/token",
+      "scopes": [
+        "vso.work",
+        "vso.code",
+        "vso.build",
+        "vso.release",
+        "vso.identity",
+        "vso.project"
+      ],
+      "scopeSeparator": " ",
+      "clientAuthentication": "body"
+    }
+  ],
+  "test": {
+    "method": "GET",
+    "path": "/_apis/projects",
+    "query": {
+      "api-version": "7.1",
+      "top": "1"
+    }
+  },
+  "objects": [
+    {
+      "id": "projects",
+      "name": "Projects",
+      "description": "All Azure DevOps projects in the organization.",
+      "group": "Organization",
+      "kind": "records",
+      "default": true,
+      "request": {
+        "method": "GET",
+        "path": "/_apis/projects",
+        "query": {
+          "api-version": "7.1",
+          "stateFilter": "all",
+          "top": "100"
+        }
+      },
+      "recordsPath": "value",
+      "single": false,
+      "idPath": "id",
+      "updatedAtPath": "lastUpdateTime",
+      "pagination": {
+        "type": "offset",
+        "param": "skip",
+        "pageSize": 100
+      }
+    },
+    {
+      "id": "teams",
+      "name": "Teams",
+      "description": "Teams in the specified project (each project may have multiple teams).",
+      "group": "Organization",
+      "kind": "records",
+      "default": false,
+      "request": {
+        "method": "GET",
+        "path": "/{{param.project}}/_apis/teams",
+        "query": {
+          "api-version": "7.1",
+          "top": "100"
+        }
+      },
+      "recordsPath": "value",
+      "single": false,
+      "idPath": "id",
+      "updatedAtPath": "lastUpdatedTime",
+      "pagination": {
+        "type": "offset",
+        "param": "skip",
+        "pageSize": 100
+      }
+    },
+    {
+      "id": "work-items",
+      "name": "Work Items (recently changed)",
+      "description": "Work items for the project, limited to the 20,000 most recently changed to avoid API limits. Uses WIQL for ID enumeration, then fetches batches by ID. WIQL pages with $top only.",
+      "group": "Work tracking",
+      "kind": "records",
+      "default": true,
+      "request": {
+        "method": "POST",
+        "path": "/{{param.project}}/_apis/wit/wiql",
+        "query": {
+          "api-version": "7.1"
+        },
+        "body": {
+          "query": "SELECT [System.Id], [System.ChangedDate] FROM WorkItems WHERE [System.ChangedDate] >= @today-60 ORDER BY [System.ChangedDate] DESC"
+        },
+        "bodyType": "json"
+      },
+      "recordsPath": "workItems",
+      "single": false,
+      "idPath": "id",
+      "updatedAtPath": "fields['System.ChangedDate']",
+      "pagination": {
+        "type": "none"
+      },
+      "delta": {
+        "type": "request",
+        "request": {
+          "method": "POST",
+          "path": "/{{param.project}}/_apis/wit/wiql",
+          "query": {
+            "api-version": "7.1"
+          },
+          "body": {
+            "query": "SELECT [System.Id], [System.ChangedDate] FROM WorkItems WHERE [System.ChangedDate] >= '{{since:date}}' ORDER BY [System.ChangedDate] DESC"
+          },
+          "bodyType": "json"
+        },
+        "recordsPath": "workItems",
+        "pagination": {
+          "type": "none"
+        }
+      },
+      "detail": {
+        "request": {
+          "method": "GET",
+          "path": "/_apis/wit/workitems",
+          "query": {
+            "ids": "{{record.id}}",
+            "api-version": "7.1",
+            "expand": "all"
+          }
+        },
+        "recordPath": "value[0]"
+      }
+    },
+    {
+      "id": "work-item-types",
+      "name": "Work Item Types",
+      "description": "Work item types defined in the project.",
+      "group": "Work tracking",
+      "kind": "records",
+      "default": false,
+      "request": {
+        "method": "GET",
+        "path": "/{{param.project}}/_apis/wit/workitemtypes",
+        "query": {
+          "api-version": "7.1"
+        }
+      },
+      "recordsPath": "value",
+      "single": false,
+      "idPath": "name",
+      "updatedAtPath": "lastUpdatedDate"
+    },
+    {
+      "id": "work-item-comments",
+      "name": "Work Item Comments",
+      "description": "Comments for work items (must provide Work Item ID as param).",
+      "group": "Work tracking",
+      "kind": "records",
+      "default": false,
+      "request": {
+        "method": "GET",
+        "path": "/{{param.project}}/_apis/wit/workItems/{{param.workItemId}}/comments",
+        "query": {
+          "api-version": "7.1"
+        }
+      },
+      "recordsPath": "comments",
+      "single": false,
+      "idPath": "id",
+      "updatedAtPath": "revisedDate"
+    },
+    {
+      "id": "repositories",
+      "name": "Repositories",
+      "description": "Git repositories in the project.",
+      "group": "Code",
+      "kind": "records",
+      "default": true,
+      "request": {
+        "method": "GET",
+        "path": "/{{param.project}}/_apis/git/repositories",
+        "query": {
+          "api-version": "7.1"
+        }
+      },
+      "recordsPath": "value",
+      "single": false,
+      "idPath": "id",
+      "updatedAtPath": "lastPushTime"
+    },
+    {
+      "id": "repository-commits",
+      "name": "Repository Commits",
+      "description": "Commits in each repository.",
+      "group": "Code",
+      "kind": "records",
+      "default": false,
+      "request": {
+        "method": "GET",
+        "path": "/{{param.project}}/_apis/git/repositories/{{parent.id}}/commits",
+        "query": {
+          "api-version": "7.1",
+          "$top": "100"
+        }
+      },
+      "recordsPath": "value",
+      "single": false,
+      "idPath": "commitId",
+      "updatedAtPath": "committer.date",
+      "pagination": {
+        "type": "offset",
+        "param": "$skip",
+        "pageSize": 100
+      },
+      "delta": {
+        "type": "queryParam",
+        "param": "searchCriteria.fromDate",
+        "format": "iso"
+      },
+      "forEach": {
+        "object": "repositories"
+      }
+    },
+    {
+      "id": "repository-branches",
+      "name": "Repository Branches",
+      "description": "Branches in each repository.",
+      "group": "Code",
+      "kind": "records",
+      "default": false,
+      "request": {
+        "method": "GET",
+        "path": "/{{param.project}}/_apis/git/repositories/{{parent.id}}/refs",
+        "query": {
+          "api-version": "7.1",
+          "filter": "heads/"
+        }
+      },
+      "recordsPath": "value",
+      "single": false,
+      "idPath": "name",
+      "updatedAtPath": "peeledObject.committer.date",
+      "forEach": {
+        "object": "repositories"
+      }
+    },
+    {
+      "id": "repository-tags",
+      "name": "Repository Tags",
+      "description": "Tags in each repository.",
+      "group": "Code",
+      "kind": "records",
+      "default": false,
+      "request": {
+        "method": "GET",
+        "path": "/{{param.project}}/_apis/git/repositories/{{parent.id}}/refs",
+        "query": {
+          "api-version": "7.1",
+          "filter": "tags/"
+        }
+      },
+      "recordsPath": "value",
+      "single": false,
+      "idPath": "name",
+      "updatedAtPath": "peeledObject.committer.date",
+      "forEach": {
+        "object": "repositories"
+      }
+    },
+    {
+      "id": "pull-requests",
+      "name": "Pull Requests",
+      "description": "Pull requests for each repository (open, completed, abandoned).",
+      "group": "Code",
+      "kind": "records",
+      "default": true,
+      "request": {
+        "method": "GET",
+        "path": "/{{param.project}}/_apis/git/repositories/{{parent.id}}/pullRequests",
+        "query": {
+          "api-version": "7.1",
+          "status": "all",
+          "$top": "100"
+        }
+      },
+      "recordsPath": "value",
+      "single": false,
+      "idPath": "pullRequestId",
+      "updatedAtPath": "creationDate",
+      "pagination": {
+        "type": "offset",
+        "param": "$skip",
+        "pageSize": 100
+      },
+      "forEach": {
+        "object": "repositories"
+      }
+    },
+    {
+      "id": "pull-request-threads",
+      "name": "Pull Request Threads",
+      "description": "Threads/comments for a pull request (must provide Pull Request ID and Repository ID as params).",
+      "group": "Code",
+      "kind": "records",
+      "default": false,
+      "request": {
+        "method": "GET",
+        "path": "/{{param.project}}/_apis/git/repositories/{{param.repositoryId}}/pullRequests/{{param.pullRequestId}}/threads",
+        "query": {
+          "api-version": "7.1"
+        }
+      },
+      "recordsPath": "value",
+      "single": false,
+      "idPath": "id",
+      "updatedAtPath": "lastUpdatedDate"
+    },
+    {
+      "id": "builds",
+      "name": "Builds",
+      "description": "Build history for the project.",
+      "group": "CI/CD",
+      "kind": "records",
+      "default": false,
+      "request": {
+        "method": "GET",
+        "path": "/{{param.project}}/_apis/build/builds",
+        "query": {
+          "api-version": "7.1",
+          "$top": "100"
+        }
+      },
+      "recordsPath": "value",
+      "single": false,
+      "idPath": "id",
+      "updatedAtPath": "finishTime",
+      "pagination": {
+        "type": "offset",
+        "param": "$skip",
+        "pageSize": 100
+      },
+      "delta": {
+        "type": "queryParam",
+        "param": "minFinishTime",
+        "format": "iso"
+      }
+    },
+    {
+      "id": "build-definitions",
+      "name": "Build Definitions",
+      "description": "Build definitions in the project.",
+      "group": "CI/CD",
+      "kind": "records",
+      "default": false,
+      "request": {
+        "method": "GET",
+        "path": "/{{param.project}}/_apis/build/definitions",
+        "query": {
+          "api-version": "7.1",
+          "$top": "100"
+        }
+      },
+      "recordsPath": "value",
+      "single": false,
+      "idPath": "id",
+      "updatedAtPath": "lastQueueTime",
+      "pagination": {
+        "type": "offset",
+        "param": "$skip",
+        "pageSize": 100
+      }
+    },
+    {
+      "id": "pipelines",
+      "name": "Pipelines",
+      "description": "YAML pipelines in the project.",
+      "group": "CI/CD",
+      "kind": "records",
+      "default": false,
+      "request": {
+        "method": "GET",
+        "path": "/{{param.project}}/_apis/pipelines",
+        "query": {
+          "api-version": "7.1",
+          "$top": "100"
+        }
+      },
+      "recordsPath": "value",
+      "single": false,
+      "idPath": "id",
+      "updatedAtPath": "updatedDateTime",
+      "pagination": {
+        "type": "offset",
+        "param": "$skip",
+        "pageSize": 100
+      }
+    },
+    {
+      "id": "pipeline-runs",
+      "name": "Pipeline Runs",
+      "description": "Runs executed for each pipeline.",
+      "group": "CI/CD",
+      "kind": "records",
+      "default": false,
+      "request": {
+        "method": "GET",
+        "path": "/{{param.project}}/_apis/pipelines/{{parent.id}}/runs",
+        "query": {
+          "api-version": "7.1",
+          "$top": "100"
+        }
+      },
+      "recordsPath": "value",
+      "single": false,
+      "idPath": "id",
+      "updatedAtPath": "state",
+      "pagination": {
+        "type": "offset",
+        "param": "$skip",
+        "pageSize": 100
+      },
+      "forEach": {
+        "object": "pipelines"
+      }
+    },
+    {
+      "id": "releases",
+      "name": "Releases",
+      "description": "Classic release pipelines and their runs.",
+      "group": "CI/CD",
+      "kind": "records",
+      "default": false,
+      "request": {
+        "method": "GET",
+        "path": "/{{param.project}}/_apis/release/releases",
+        "query": {
+          "api-version": "7.1",
+          "$top": "100"
+        }
+      },
+      "recordsPath": "value",
+      "single": false,
+      "idPath": "id",
+      "updatedAtPath": "modifiedOn",
+      "pagination": {
+        "type": "offset",
+        "param": "$skip",
+        "pageSize": 100
+      },
+      "delta": {
+        "type": "queryParam",
+        "param": "minModifiedTime",
+        "format": "iso"
+      }
+    },
+    {
+      "id": "release-definitions",
+      "name": "Release Definitions",
+      "description": "Release definitions for the project.",
+      "group": "CI/CD",
+      "kind": "records",
+      "default": false,
+      "request": {
+        "method": "GET",
+        "path": "/{{param.project}}/_apis/release/definitions",
+        "query": {
+          "api-version": "7.1",
+          "$top": "100"
+        }
+      },
+      "recordsPath": "value",
+      "single": false,
+      "idPath": "id",
+      "updatedAtPath": "modifiedOn",
+      "pagination": {
+        "type": "offset",
+        "param": "$skip",
+        "pageSize": 100
+      }
+    },
+    {
+      "id": "users",
+      "name": "Users",
+      "description": "Users (members) of the organization.",
+      "group": "Organization",
+      "kind": "records",
+      "default": false,
+      "request": {
+        "method": "GET",
+        "path": "/_apis/organization/users",
+        "query": {
+          "api-version": "7.1",
+          "$top": "100"
+        }
+      },
+      "recordsPath": "value",
+      "single": false,
+      "idPath": "id",
+      "updatedAtPath": "lastAccessedDate",
+      "pagination": {
+        "type": "offset",
+        "param": "$skip",
+        "pageSize": 100
+      }
+    },
+    {
+      "id": "group-memberships",
+      "name": "Group Memberships",
+      "description": "Organization groups and their members.",
+      "group": "Organization",
+      "kind": "records",
+      "default": false,
+      "request": {
+        "method": "GET",
+        "path": "/_apis/graph/groups",
+        "query": {
+          "api-version": "7.1",
+          "$top": "100"
+        }
+      },
+      "recordsPath": "value",
+      "single": false,
+      "idPath": "descriptor",
+      "updatedAtPath": "lastUpdatedTime",
+      "pagination": {
+        "type": "offset",
+        "param": "$skip",
+        "pageSize": 100
+      }
+    },
+    {
+      "id": "permissions",
+      "name": "Permissions",
+      "description": "Permissions for security namespaces.",
+      "group": "Organization",
+      "kind": "records",
+      "default": false,
+      "request": {
+        "method": "GET",
+        "path": "/_apis/securitynamespaces",
+        "query": {
+          "api-version": "7.1"
+        }
+      },
+      "recordsPath": "value",
+      "single": false,
+      "idPath": "namespaceId",
+      "updatedAtPath": "lastModifiedTimestamp"
+    }
+  ]
+}
