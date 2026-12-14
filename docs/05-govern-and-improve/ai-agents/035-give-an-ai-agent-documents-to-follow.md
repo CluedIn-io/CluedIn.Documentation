@@ -19,7 +19,7 @@ An AI agent can follow your organization's own standards and procedures, such as
 ## Prerequisites
 
 - An AI agent. See [Create, configure, and run an AI agent](/govern/ai-agents/create-configure-and-run-an-ai-agent).
-- An **embedding endpoint** set on the agent's **Settings** tab. The agent needs it to read documents. Without one, the **Documents** tab shows a warning with a **Go to Settings** link, and **Add document** is not available.
+- Optional: an **embedding endpoint** set on the agent's **Settings** tab. Jobs can follow documents without one, but the agent can search its documents for relevant passages only with one. Without one, the **Documents** tab shows a note with a **Go to Settings** link. When you set or change it, the agent reads its documents again with it.
 - To add images, a **vision endpoint** (OCR) set on the agent's **Settings** tab. Without one, images can't be added.
 
 ## Inputs
@@ -40,7 +40,7 @@ An AI agent can follow your organization's own standards and procedures, such as
     Each file uploads straight away and shows its progress. A file that can't be added shows the reason instead: **This file type isn't supported**, **This file is larger than 50 MB**, or **A document with this name already exists**. An image added to an agent with no vision endpoint shows **This agent has no OCR (vision) endpoint configured, so images cannot be processed**. To leave a file out, select **X** next to it.
 
 1. To reuse documents you already have, select them in the **Existing documents** list on the same pane. It lists two kinds of document, and each row says which it is:
-   - **AI agent: *name***: a document another AI agent has read. The agent gets its own copy of the file and reads it again with its own embedding endpoint, so deleting or replacing the original later doesn't change the copy.
+   - **AI agent: *name***: a document another AI agent has read. The agent gets its own copy of the file and reads it again itself, with its own embedding endpoint if it has one, so deleting or replacing the original later doesn't change the copy.
    - **Unstructured Documents**: a document uploaded to the **Unstructured Documents** section of **Ingest**.
 
    You can search by file name, agent name, classification or business domain. Only documents that have finished processing are listed. A document the agent already has is marked **Already added**, and once you select a document, others with the same file name are marked **Same name already selected**.
@@ -94,7 +94,6 @@ To preview a document from the job, select its tag in the instructions or its na
 
 ## If something goes wrong
 
-- **Add document is not available.** The agent has no embedding endpoint. Set one on the agent's **Settings** tab.
 - **A document has the Couldn't read status.** The file may be password protected or damaged. Replace it with an unlocked copy. Legacy Word (.doc) and Excel (.xls) files can't be read; save them as .docx or .xlsx and replace the file.
 - **An image can't be added.** The agent has no vision endpoint to read text in images. Set one on the agent's **Settings** tab, and then add the image again.
 - **A document can't be selected on the Add documents to job pane.** The agent couldn't read it. Replace the file on the **Documents** tab.
