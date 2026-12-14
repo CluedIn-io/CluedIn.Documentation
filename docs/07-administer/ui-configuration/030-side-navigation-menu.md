@@ -42,6 +42,8 @@ The new side menu layout consists of the following elements.
 
 1. Home page.
 
+    Right below **Home** is the [Feed]({{ "/get-started/feed" | relative_url }}), a timeline of what happened since your last visit.
+
 1. Frequently used modules – contain direct links to most frequently used modules of ClueIn.
 
     Hovering over a frequently used module displays brief information about the module, as well as statistics about the number of items in that module (total number of items, as well as the items with the largest count).
