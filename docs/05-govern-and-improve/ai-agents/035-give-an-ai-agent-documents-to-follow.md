@@ -57,6 +57,7 @@ The **Documents** tab lists each document with its type, length and size under i
 - **Preview a document**: select its name. Word and PDF documents show their pages, Excel workbooks show a table for each sheet, CSV files show a table, and text files and images show their content. The pane also shows which jobs use the document.
 - **See which jobs use a document**: select the job count (for example, **1 job**) in the **Used in jobs** column. The pane lists each job and whether it is enabled.
 - **Download a document**: select **Download**.
+- **Export documents**: select **Export** > **All documents** for every document the list shows (with its search and filters), or **Selected documents** for the ones you selected. You can also select documents and then select **Export** on the selection bar. One document downloads as it is; more download as a .zip of their original files.
 - **Replace a document**: select the actions menu (**⋮**) > **Replace file**, and then choose the new file. The agent reads the new file, and the jobs that use the document follow the new version. For a document the agent couldn't read, **Replace** is shown instead of **Download**.
 - **Delete documents**: select the actions menu (**⋮**) > **Delete**. To delete several at once, select their check boxes, and then select **Delete** in the bar that shows how many items are selected. **Clear selection** clears the check boxes.
 
