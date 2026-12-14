@@ -30,6 +30,7 @@ A **connection** links CluedIn to one account of a source system, for example yo
 
     - **API key or token**: paste a personal access token, private app token or API key.
     - **Username and password**: basic authentication.
+    - **Login session (username and password)**: CluedIn logs in to the source first (for example to the SAP Business One Service Layer), keeps the session it gets back, and logs in again when the session expires. The session is never stored.
     - **Client ID and secret**: CluedIn requests a token from the source with your app's credentials (OAuth 2.0 client credentials).
     - **OAuth sign-in**: register the redirect URL shown on the page in the app you create at the source, enter the app's client ID and secret, and then sign in to the source after saving the connection (see below).
 
