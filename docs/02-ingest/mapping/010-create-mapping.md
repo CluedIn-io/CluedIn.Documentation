@@ -244,7 +244,7 @@ To include a new field in the mapping (and have this field processed), first dis
 
 **To ignore unmapped fields for an ingestion endpoint**
 
-1. On the navigation pane, go to **Ingest** > **Endpoints**.
+1. On the navigation pane, go to **Data sources** > **Endpoints**.
 
 1. Navigate to the needed endpoint and dataset.
 
