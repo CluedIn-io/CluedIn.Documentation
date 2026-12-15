@@ -51,6 +51,10 @@ The following video explains each action available in the golden record rules.
 <iframe src="https://player.vimeo.com/video/995011124?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" title="Golden record rules"></iframe>
 </div>
 
+## Approval rules
+
+The purpose of **approval rules** is to make sure that edits to important golden record fields are reviewed before they are applied. A change that an approval rule covers is held until approvers approve it. For more information, see [Approval rules](/govern/rules/approval-rules).
+
 ## Example of using rules
 
 Let's take a look at the example of using different rule types in the lifecycle of a golden record in CluedIn. Suppose you are receiving data about a company from various systems such as Salesforce, SAP, and MS SQL Server. Among other properties, the records from these systems include the countryCode property, which is used in the company golden record. However, the countryCode property contains inconsistent values—some country codes are in lower case and others in title case. To normalize these values, you can create a data part rule.
