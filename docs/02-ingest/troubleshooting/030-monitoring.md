@@ -9,7 +9,7 @@ content_type: how-to
 redirect_from: ["/integration/additional-operations-on-records/monitoring"]
 source_path: docs/040-integration/additional-operations-on-records/070-monitoring.md
 tags: ["integration", "monitoring"]
-last_modified: 2025-02-04
+last_modified: 2026-12-07
 ---
 
 ## On this page
@@ -73,7 +73,7 @@ The **Overview** area contains general statistics about the records and queues d
 
 ### Ingestion reports
 
-The **Ingestion reposts** area contains information about each request sent to the specific ingestion endpoint in CluedIn. This information is presented in a table that consists of the following columns:
+The **Ingestion reports** area contains information about each request sent to the specific ingestion endpoint in CluedIn. This information is presented in a table that consists of the following columns:
 
 - **ReceiptID** – unique identifier of a request. Each request you send to an ingestion endpoint in CluedIn, whether successful or not, has a unique receipt ID.
 
@@ -108,6 +108,32 @@ The **Ingestion reposts** area contains information about each request sent to t
 - **Produced golden records** – the golden records generated from a specific request or those to which records from the request were aggregated as data parts. To view a list of golden records produced from a specific request, select **View ingested records**. As a result, the golden records appear in the **Produced golden records** pane.
 
     ![Produced golden records pane listing the golden records generated from a request, with search and Column Options]({{ "/assets/images/integration/additional-operations/monitoring-receipt-id-produced-golden-records.png" | relative_url }})
+
+- **Processing report** – what processing did with the records from a specific request. To open the report, select **View report**. The report updates automatically while the records are being processed and contains the following:
+
+    - **Status** – whether the records have not been processed yet, are being processed, or have finished processing. If the data set was processed again after the request, the status is **Processed more than once**. In this case, the counts add up every processing run.
+
+    - **Statistics** – the number of input records, records sent to processing, golden records created, golden records updated, records ignored or skipped, and records sent to quarantine.
+
+    - **Summary** – a plain-language description of the results, including one sentence for each reason records were ignored. For example, _30 records were ignored due to identical persist hashes_.
+
+    - **Breakdown by outcome** – the number and percentage of records for each outcome, with a description of what it means. Records can be ignored or skipped for the following reasons:
+
+        - **Identical persist hash** – the golden record already contains a record with exactly the same data. This happens when the same records are ingested more than once, or when a request contains duplicate rows.
+
+        - **Identical record** – the golden record already contains an identical record from the same origin.
+
+        - **No resulting changes** – merging the record left the golden record unchanged.
+
+        - **Insignificant changes** – the changes in the record were too insignificant to apply.
+
+        - **Removed by compaction** – the changed data was removed when the golden record was compacted.
+
+        - **Ignored by a merge pre-processor**, **Filtered out**, or **Not allowed** – a merge pre-processor, a processing filter, or the processing settings stopped the record from being processed.
+
+    ![Processing report pane for a request of 60 records: 20 golden records created, 10 updated and 30 ignored due to identical persist hashes, with a summary and a breakdown by outcome]({{ "/assets/images/integration/additional-operations/monitoring-processing-report.png" | relative_url }})
+
+    Records that fail processing are not included in the report. The counts may lag a few seconds behind processing.
 
 - **Actions** – currently, this column provides the possibility to remove records—golden records or data parts that were aggregated to the existing golden records—produced from a specific request. If you want to remove the records produced from a specific request, select **Remove records**. In the confirmation dialog, you can select the checkbox to remove the source records from the temporary storage on the **Preview** tab. To confirm your choice, enter _DELETE_, and then start the removal process.
 
