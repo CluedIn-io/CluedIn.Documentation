@@ -210,6 +210,20 @@ Manual changes become part of the current golden-record state and can be used al
 {:.important}
 Before deleting a tag that is also applied by an active rule or another automated process, review how that tag is produced. The automation can apply the tag again when the record is reprocessed if its conditions are still met.
 
+### See where a property value came from
+
+On the **Properties** tab, the **Source** column shows where each property's current value came from:
+
+- **A golden record rule** – if a golden record rule set or changed the value, the Source is that rule. Select its name to open the rule.
+- **A data part rule** – if a data part rule set or changed the value on the data part the value came from, the Source is that rule, together with the record ID of the data part.
+- **A survivorship rule's choice** – if a [survivorship rule](/govern/rules/rule-types#survivorship-rules) chose the value, the Source is the data part it took the value from, even when other data parts hold the same value.
+- **Otherwise** – the most recent data part that holds the current value.
+
+![Properties tab Source column showing a data part chosen by a survivorship rule, a data part rule with its record ID, and a golden record rule]({{ "/assets/images/key-terms-and-features/golden-record-property-source.png" | relative_url }})
+
+{:.important}
+The Source is recorded when the golden record is processed. Records that were last processed before this was introduced show the most recent data part holding the value until they are reprocessed.
+
 ### Set favourite properties
 
 Golden records can contain a large number of entity properties and vocabulary-key values. To make the most important values easier to find, you can mark properties as **favourites**.
