@@ -32,7 +32,18 @@ To change it, select **Change schedule** on the endpoint. Use **Enabled** to pau
 
 ## Run now
 
-Select **Run now** on an endpoint to start a run immediately, whatever its schedule.
+Select **Run now** on an endpoint to start a run immediately, whatever its schedule. The run is queued: it starts when the job server picks it up, usually within a minute. Endpoints of the same connection can run at the same time.
+
+## Follow a run's progress
+
+While an endpoint runs, the **Last run** column shows a progress bar:
+
+- **Waiting to start…** after **Run now**, until the job server starts the run.
+- Then the pages and records (or files) read so far, updated every few seconds. When the endpoint has a previous full run that succeeded, a full run also shows how far it's got compared with that one, for example *About 25% of the last full run*. A delta run, or a first run, has no such estimate, and its bar keeps moving instead of filling up.
+
+Above the table, a summary bar shows how many endpoints of the connection are running or waiting to start, and how many records they've read so far. On the **Ingest** page, the **Last run** column of a connection that's running shows how many of its endpoints are running, for example *1 of 9 running*.
+
+![The endpoints of a connection while one runs: the Vulnerabilities row shows a progress bar with 3 pages and 300 records read, about 25% of the last full run, and a summary bar above the table]({{ "/assets/images/integration/ingest/run-progress.png" | relative_url }})
 
 ## Delta runs and the watermark
 

@@ -71,7 +71,7 @@ Each method in `auth` has an `id`, a `type`, a `label` and an optional `descript
 | `basic` | An `Authorization: Basic` header. | `basic` (`username`, `password` templates). Without it, the first two `fields` are used. |
 | `oauth2ClientCredentials` | Gets a token with the client ID and secret, and sends it as `Authorization: Bearer`. | `tokenUrl`, `scopes`, `scopeSeparator`, `clientAuthentication` (`body` or `basic`), `tokenHeaders`, `tokenParameters` |
 | `oauth2AuthorizationCode` | A person signs in once with **Connect**. The token is refreshed when it expires. | The keys above, plus `authorizeUrl` and `authorizeParameters` |
-| `session` | Logs in with a request of its own, and sends what the answer returns with every request. Logs in again after a `401`. The session is never saved. | `login` (a [request](#request)), `sessionCookies` (cookies to keep; all when left out), `sessionTokenPath` (a token in the answer, used as `{{auth.sessionToken}}`) |
+| `session` | Logs in with a request of its own, and sends what the answer returns with every request. Logs in again after a `401`. The session is never saved. Runs with the same credentials share one session, and log in again only once after a `401`. | `login` (a [request](#request)), `sessionCookies` (cookies to keep; all when left out), `sessionTokenPath` (a token in the answer, used as `{{auth.sessionToken}}`) |
 
 OAuth2 methods ask for **Client ID** and **Client secret** even when `fields` doesn't list them.
 
