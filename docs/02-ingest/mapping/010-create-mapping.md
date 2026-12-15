@@ -166,9 +166,15 @@ Manual mapping gives you full control over how each field for your data set will
 
 Auto mapping tries to detect unique codes and map original columns to the most appropriate vocabulary keys.
 
+When you open auto mapping, CluedIn pre-fills suggestions, the same way AI mapping does. Each pre-filled field is marked **Suggested** until you change it:
+
+- **Business domain** and **Vocabulary** are suggested from the data set name. For example, `customers.csv` suggests the **Customer** business domain and the `customer` vocabulary. If a business domain or vocabulary with that name already exists, it's reused.
+
+- **Primary Identifier** is set to the column that looks most like an identifier, such as `id`, `code` or `customerNumber` with unique values.
+
 **To configure auto mapping**
 
-1. Choose the existing business domain or create a new one. If you create a new business domain, select an icon to visually represent the business domain.
+1. Choose the existing business domain or create a new one, or keep the suggestion. If you create a new business domain, select an icon to visually represent the business domain.
 
 1. Choose the existing vocabulary or create a new one.
 
@@ -210,6 +216,19 @@ AI mapping analyzes your data set and suggests the following details for your ma
 - Mapping of original fields to the vocabulary keys. For more details, see [Mapping preview](#mapping-preview).
 
 You need to review AI suggestions and make changes if needed.
+
+If you create a new vocabulary while choosing the AI mapping target, its key prefix is generated in lowerCamelCase (for example, **Dynamics Member** becomes `dynamicsMember`), because AI mapping requires that format.
+
+### Review AI mapping suggestions
+
+When you select **Map with AI** while [uploading files](/ingest/data-sources/file), CluedIn runs AI mapping for each file in the background and only suggests a mapping. Nothing is created until you approve it.
+
+- While AI mapping runs, the data set shows an **AI mapping** status pill.
+- When it finishes, a notification appears. It stays until you dismiss it. The data set then shows the **AI mapping ready to review** pill.
+- Select **Review** in the notification, or select the pill, to open the **Review AI mappings** panel.
+- For each data set, the panel shows the suggested business domain, vocabulary, identifiers and how each column maps to a vocabulary key. Select **Approve** to create the mapping, or **Discard** to drop the suggestion. To create all the suggested mappings at once, select **Approve all**.
+
+After a mapping is created, the data set shows a green **Mapped by AI** pill (or **Mapped** for other mapping types), so you can see at a glance which data sets need no further action.
 
 ## Mapping preview
 
