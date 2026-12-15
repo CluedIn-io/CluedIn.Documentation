@@ -39,6 +39,8 @@ See the full list of public implementations of CluedIn Export Targets [here](htt
 
 In this article, you will learn how to configure and manage an export target that can receive records sent from CluedIn.
 
+The **Export Targets** page and each export target's details page also have a short built-in guide to the same steps. See [In-app guides](/get-started/in-app-guides).
+
 ## Configure an export target
 
 You can configure a predefined export target provided with CluedIn (such as SQL Server Connector or Azure Event Hub Connector). You can also write a custom connector using the CluedIn NuGet package; however, it requires C# knowledge and the actual external service.
@@ -84,3 +86,9 @@ On the export target details page, you can do the following:
     If the export target is **Unhealthy**, you cannot select it in the export target configuration for a stream. Additionally, if you have already configured the stream and the export target becomes **Unhealthy**, you cannot start such stream.
 
 - Edit the connection details.
+
+- See what happens when the export target is active. On the **Settings** tab, the panel next to the connection details shows how records flow: golden records, then the streams that use this export target, then the export target, then the destination. A solid line means records can flow along that step. A dashed line means they can't yet, for example because the export target is inactive or no stream uses it. When no stream uses the export target, the panel says that activating it sends nothing until you add one, and links to create a stream.
+
+    The panel uses the export target's current status and the number of streams that use it. It only shows information: it doesn't change any settings. To hide it, select **X**. It is replaced by **Show what happens when this export target is active**, which brings it back. CluedIn remembers this in your browser.
+
+    ![The Settings tab of an export target, with the connection details on the left and, on the right, the panel showing the flow from golden records through streams and the export target to the destination]({{ "/assets/images/consume/export-targets/export-target-activation-preview.png" | relative_url }})

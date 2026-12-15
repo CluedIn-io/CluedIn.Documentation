@@ -56,6 +56,8 @@ When the OneLake Catalog integration is available in your CluedIn deployment:
 3. Save the settings and use the integration's connection or validation action, if available.
 4. Select the catalog synchronization options that match your use case. Start with read-only discovery and metadata synchronization; enable write-back only when your CluedIn version explicitly supports it and the business owner has approved it.
 
+The OneLake catalog connections page in CluedIn has a short built-in guide to these steps. See [In-app guides](/get-started/in-app-guides).
+
 The exact fields, endpoint, synchronization features, and minimum Fabric role can vary by CluedIn release. Use the fields displayed in your deployment as authoritative.
 
 ## Validate the connection
