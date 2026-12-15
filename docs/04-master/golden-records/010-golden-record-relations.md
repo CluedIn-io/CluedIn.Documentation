@@ -131,6 +131,10 @@ Once a golden record is processed, you can view its relations with other golden 
 
         ![Business domains and Relationship types filter lists with some items cleared, so the graph shows only the selected domains and relation types]({{ "/assets/images/golden-records/relations/view-relations/Images/select_domains_and_relation_types_sp.png" | relative_url }})
 
+1. Review lookup references. When the record has a property of the [Lookup data type](/model/data-catalog/lookup-data-type), the graph draws a dashed edge, labelled with the vocabulary key, from the record to the record the lookup points to, as the Global Data Model does for lookup vocabulary keys. Select the dashed edge to open the referenced record in the details panel.
+
+    ![Relations graph of Alice Example with a dashed customer.country lookup edge to the Denmark record, beside solid /WorksFor relations]({{ "/assets/images/golden-records/relations/lookup-references.png" | relative_url }})
+
 1. Configure **Graph Display Settings**:
 
     - **Include all directions** – when this option is enabled, the graph will expand all direct relations of the neighbouring records.
