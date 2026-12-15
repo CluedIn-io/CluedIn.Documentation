@@ -20,5 +20,6 @@ For what a golden record is, see [Core concepts](https://documentation.cluedin.n
 - [Delete individual data parts](https://documentation.cluedin.net/master/golden-records/delete-data-parts-from-golden-records.md) (how-to): In this article, you will learn how to delete specific data parts (also referred to as records) from a golden record.
 - [How to roll back or undo changes](https://documentation.cluedin.net/master/golden-records/how-to-rollback-or-undo.md) (how-to): Mistakes happen — whether it’s applying a transformation you didn’t mean to, merging the wrong records, or running a cleaning project with unintended results.
 - [Bulk actions on the search results page](https://documentation.cluedin.net/master/golden-records/bulk-actions-on-search-results.md) (how-to): In this article, you will learn how to select multiple golden records on the search results page and perform a bulk action on them: delete, merge, reprocess, split, or add a tag.
+- [Enrichment logs](https://documentation.cluedin.net/master/golden-records/enricher-logs.md) (how-to): When an enricher fails to add data to a golden record, you can see the errors for that one record from its golden record page, without searching the enricher's own Logs tab.
 
 Up: [Master](https://documentation.cluedin.net/master.md)

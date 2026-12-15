@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <title>CluedIn Documentation</title>
     <link href="https://documentation.cluedin.net"/>
-    <updated>2026-12-08T22:14:56+00:00</updated>
+    <updated>2026-12-15T06:09:32+00:00</updated>
     <author>
         <name>CluedIn</name>
     </author>
@@ -2287,6 +2287,20 @@
         <summary>
         
         Power Fx advanced reference.
+        
+        
+        
+        </summary>
+    </entry>
+    
+    <entry>
+        <title>Enrichment logs</title>
+        <link href="https://documentation.cluedin.net/master/golden-records/enricher-logs" />
+        <id>https://documentation.cluedin.net/master/golden-records/enricher-logs</id>
+        <updated>2026-12-08T00:00:00+00:00</updated>
+        <summary>
+        
+        Enrichment logs.
         
         
         
