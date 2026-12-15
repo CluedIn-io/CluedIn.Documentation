@@ -8,8 +8,8 @@ permalink: /govern/tags/tag-monitoring
 content_type: concept
 redirect_from: ["/governance/tag-monitoring"]
 source_path: docs/070-governance/010-tag-monitoring.md
-tags: ["governance", "tag monitoring", "tags"]
-last_modified: 2026-09-23
+tags: ["governance", "tag monitoring", "tags", "tag severity", "tag alerts"]
+last_modified: 2026-12-07
 ---
 
 ## On this page
@@ -32,6 +32,10 @@ In addition to providing insight, the Tag Monitoring module also allows you to a
 - [Create new tags](#add-new-tags).
 
 - [Organize tags with folders and colours](#organize-tags-with-folders-and-colours).
+
+- [Prioritize tags by severity](#prioritize-tags-by-severity), and sort and filter the tag list by it.
+
+- [Get alerted when tag usage changes](#set-up-tag-alerts).
 
 - [Fix tagged records using AI agents](#fix-tagged-records-with-ai).
 
@@ -83,7 +87,9 @@ This article explains how to monitor both types of information.
 
 **To monitor all tags used**
 
-1. On the navigation pane, go to **Governance** > **Tag Monitoring**.
+1. On the navigation pane, select **Tag monitoring** (just below **Business domains**). You can also go to **Governance** > **Tag Monitoring**.
+
+    ![The navigation pane with the Tag monitoring item selected below Business domains, and the Tag Monitoring page open]({{ "/assets/images/governance/tag-monitoring/severity-and-alerts/tag_monitoring_main_menu.png" | relative_url }})
 
     {:.important}
     If the **Tag Monitoring** module is not available, this may mean that the tag monitoring functionality is not [enabled](#enable-the-tag-monitoring-functionality).
@@ -219,13 +225,16 @@ Folders and colours solve slightly different problems:
 
 For larger implementations, using both provides the clearest result.
 
-For example, you could create a **Customer Data Quality** folder and use colours within that folder to distinguish severity:
+For example, you could create a **Customer Data Quality** folder and use colours within that folder to distinguish categories of issue:
 
 - Red – critical issues that block downstream use.
 - Amber – issues that require steward review.
 - Green – informational or resolved-state tags.
 
-Alternatively, you could use colours to represent ownership instead of severity. The important thing is to use a consistent convention across your organization.
+Alternatively, you could use colours to represent ownership. The important thing is to use a consistent convention across your organization.
+
+{:.important}
+To rank tags by how serious they are, use [tag severity](#prioritize-tags-by-severity) rather than colours. Unlike a colour, a severity can be sorted, filtered, and used to scope [tag alerts](#set-up-tag-alerts).
 
 ### Recommended practices
 
@@ -234,10 +243,100 @@ When designing your tag categories:
 - Keep folder names broad enough that they remain useful as the number of tags grows.
 - Avoid creating a separate folder for every individual tag.
 - Use colours consistently. A colour should have the same meaning wherever possible.
-- Choose either **severity**, **ownership**, or **business category** as the primary meaning for colours rather than mixing several conventions.
+- Choose either **ownership** or **business category** as the primary meaning for colours rather than mixing several conventions. Use [severity](#prioritize-tags-by-severity) for how serious a tag is.
 - Review your folder structure periodically and consolidate categories that are no longer useful.
 
 A well-organized Tag Monitoring structure makes it easier for data stewards to understand which issues exist, who owns them, and which group of tags should be investigated first.
+
+## Prioritize tags by severity
+
+You can give each tag a **severity** to show how serious the issues it flags are. There are four severities, from most to least severe:
+
+| Severity | Typical use |
+|--|--|
+| **Critical** | Issues that block downstream use or breach a policy, such as exposed personal data. |
+| **High** | Issues that must be fixed soon, such as missing mandatory values. |
+| **Medium** | Issues that should be reviewed, such as suspected duplicates. |
+| **Low** | Minor or informational issues, such as stale but still usable values. |
+
+A tag can also have no severity. The severity appears as a badge in the **Severity** column of the tags panel.
+
+{:.important}
+Like folders and colours, severity is for prioritization only. It does not change the rule that applies the tag, the records that are tagged, or the Tag Monitoring metrics.
+
+**To set the severity of a tag**
+
+1. In **Tag Monitoring**, on the tags panel, open the three-dot menu of the tag, and then select **Edit tag**.
+
+1. In **Severity**, select **Critical**, **High**, **Medium**, or **Low**. To remove the severity, select **None**.
+
+    ![The Edit tag panel with the Severity options Critical, High, Medium, Low and None, with Medium selected]({{ "/assets/images/governance/tag-monitoring/severity-and-alerts/edit_tag_severity.png" | relative_url }})
+
+1. Select **Save**.
+
+To set the severity of several tags at once, select their checkboxes on the tags panel, and then select **Set severity for N tags** from the bulk actions.
+
+**To sort and filter tags by severity**
+
+- To sort the tags by severity, use the sort arrows in the **Severity** column header. Sorting ascending lists the most severe tags first. Tags with no severity are always listed last.
+
+- To show only tags of some severities, above the tags panel, open the **All severities** dropdown, and then select one or more severities. Tags in folders are filtered too.
+
+    ![The Tag Monitoring page filtered to Critical and High severities, showing a High tag and the Compliance folder]({{ "/assets/images/governance/tag-monitoring/severity-and-alerts/severity_filter.png" | relative_url }})
+
+The severity filter is kept in the page address, so you can bookmark or share a filtered view. **Export CSV** exports the filtered tags and includes their severity.
+
+## Set up tag alerts
+
+Tag alerts notify you when the number of tagged records crosses a threshold or changes quickly, so that you don't have to watch the Tag Monitoring page. When an alert triggers, organization administrators get a notification in CluedIn and a task in their Steward Inbox.
+
+**To view tag alerts**
+
+- In **Tag Monitoring**, in the upper-left corner of the page, select **Alerts**.
+
+    The **Tag alerts** panel lists your alerts. Each alert shows the following:
+
+    - Its status: **Monitoring** (the condition is not met), **Triggered** (the condition is met), or **Disabled**.
+
+    - A summary of what it watches and when it alerts.
+
+    - Its severity filter, notification options, and when it last triggered.
+
+    ![The Tag alerts panel listing three alerts with their status, toggle, summary, severity badges and notification options]({{ "/assets/images/governance/tag-monitoring/severity-and-alerts/alerts_list.png" | relative_url }})
+
+    Use the toggle on an alert to enable or disable it. To edit or delete an alert, open its three-dot menu.
+
+**To create a tag alert**
+
+1. On the **Tag alerts** panel, select **New alert**.
+
+1. Enter a **Name** for the alert.
+
+1. In **What to watch**, choose which tags the alert counts records for:
+
+    - **All tags** – the total number of tagged records.
+
+    - **Tags by severity or folder** – only the tags of the selected **Severity** values, in the selected **Folder**, or both. For example, select **Critical** and **High** to watch only your most serious issues. If you select no severity, tags of every severity are counted.
+
+    - **A single tag** – one specific tag.
+
+1. In **When to alert**, choose the condition:
+
+    - **Number of tagged records** – alert when the number of records **reaches or exceeds**, or **drops to or below**, the given number. For example, choose **Drops to or below** with **0** to be alerted when no records are tagged with a Critical tag any more.
+
+    - **Change within a time window** – alert when the number of records **increases by at least** or **decreases by at least** the given number within the given number of minutes.
+
+1. In **Notifications**, choose the following:
+
+    - **Also notify when the alert resolves** – send a second notification when the condition is no longer met.
+
+    - **Keep reminding while the alert stays triggered** – repeat the notification every given number of minutes until the alert resolves.
+
+1. Review the summary at the bottom of the form, which describes the alert in plain words, and then select **Save**.
+
+    ![The tag alert form, watching Critical and High tags in the Compliance folder, alerting when they increase by at least 25 within 30 minutes, with resolve and reminder notifications on]({{ "/assets/images/governance/tag-monitoring/severity-and-alerts/alert_form.png" | relative_url }})
+
+Alerts are evaluated every minute. An alert that watches a change within a time window compares the current number of records with the number recorded at the start of the window. Changing what the alert watches, or whether it watches for an increase or a decrease, restarts this history.
 
 ## Fix tagged records with AI
 
