@@ -222,8 +222,8 @@ For more information, see [Create and manage workflows](/govern/workflows/create
 
 CluedIn can post Steward Inbox notifications, such as review assignments and approval requests, to Slack channels and Microsoft Teams channels or chats. You set this up in **Administration** > **Settings** > **Advanced settings** under **Slack & Microsoft Teams connections**.
 
-1. Next to **Slack** or **Microsoft Teams**, select **Connect**, sign in, and approve the CluedIn app. The **Connect** button is available only after an administrator has configured the Slack or Teams app for your CluedIn deployment.
-1. Select **Manage notification routing** and choose where each type of notification goes.
+1. Next to **Slack** or **Microsoft Teams**, select **Connect**, sign in, and approve the CluedIn app. The **Connect** button is available only after an administrator has configured the Slack or Teams app for your CluedIn deployment. When you approve, CluedIn brings you back to the same settings page and opens **Manage notification routing** for you.
+1. In **Manage notification routing**, choose where each type of notification goes. The first time you route notifications to a channel or person, CluedIn posts a short "CluedIn is connected" message there, so you can see straight away that it works. If CluedIn can't post to a private channel, invite the CluedIn app to that channel and save again.
 1. Select **Send Test Message** to confirm that CluedIn can deliver messages.
 
 Once a provider is connected, its row has these buttons:
