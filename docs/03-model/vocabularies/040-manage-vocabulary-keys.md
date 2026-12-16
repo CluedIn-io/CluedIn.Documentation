@@ -110,6 +110,32 @@ Throughout the system, the following guidelines are applied to mapped vocabulary
 
 - When you make changes to the current vocabulary key mapping or to the vocabulary key it is mapped to, the system will evaluate whether these changes are compatible with the vocabulary key configuration.
 
+## Map many vocabularies with AI
+
+When several source vocabularies hold the same fields—for example, contact vocabularies from Salesforce, HubSpot, and Dynamics—you can map all their keys onto one or more target vocabularies in one go. AI suggests, for each key that is not mapped yet, the key in the target vocabularies that holds the same field. You review the suggestions and map only the ones you keep.
+
+This option is available when an AI endpoint is set for Copilot in your organization, and you need permission to edit the data catalog.
+
+**To map many vocabularies with AI**
+
+1. On the navigation pane, go to **Management** > **Data Catalog**. Then, select **View All Vocabularies**.
+
+1. Select the checkboxes next to the vocabularies whose keys you want to map. Then, in the bar above the list, select **Map with AI**.
+
+1. In **Target vocabularies**, find and select one or more vocabularies to map the keys to. Any vocabulary can be a target, not only a core vocabulary.
+
+1. Select **Generate**.
+
+    AI compares the keys, which can take up to a minute for many vocabularies. The suggestions are grouped by source vocabulary. Each suggestion shows the source key, the target key and its vocabulary, why AI suggested it, and how confident AI is. A badge such as **Text → Email** warns you that the two keys have different data types.
+
+1. Review the suggestions. Suggestions with a confidence of 70% or more are selected for you. Clear the checkbox of any suggestion you don't want, or use the checkbox next to a source vocabulary to select or clear all of its suggestions.
+
+1. Select **Map _N_ keys**.
+
+    Each selected key is mapped to its target key, in the same way as when you [map one vocabulary key to another](#map-one-vocabulary-key-to-another). If a key cannot be mapped, the other keys are still mapped, and a message tells you which keys failed and why.
+
+Only keys that are not mapped yet are suggested. Keys of core vocabularies cannot be mapped, and keys that are obsolete or already map to another key are never suggested as targets. If a target vocabulary has no keys left to map to, a message tells you so.
+
 ## Delete a vocabulary key
 
 If you no longer need a vocabulary key, you can delete it. The process of deleting a vocabulary key is different depending on whether the vocabulary key is used anywhere in the system. If a vocabulary key is used somewhere in the system (for example, in a data set mapping, in a golden record, in a rule, and so on), you need to remap the vocabulary key first, and only then you can delete it.
