@@ -321,6 +321,7 @@ This claim covers the following actions:
 - Testing if CluedIn can connect to the export target.
 - Managing permissions to of the export target: adding or removing users or roles.
 - Managing export target owners: adding or removing users or roles.
+- Viewing, connecting and changing [scheduled writeback](/publish/scheduled-writeback) targets, connections and writebacks, and running writebacks. Viewing needs Informed access; everything else needs Consulted access.
 
 **Graph QL**
 
