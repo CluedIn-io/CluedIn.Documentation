@@ -9,7 +9,7 @@ content_type: how-to
 redirect_from: ["/consume/streams/manage-streams"]
 source_path: docs/150-consume/streams/020-manage-streams.md
 tags: ["consume", "data export", "streams"]
-last_modified: 2026-10-12
+last_modified: 2026-12-07
 ---
 
 ## On this page
@@ -135,6 +135,10 @@ If a mapping is missing a source field or an export field name, CluedIn blocks s
 ## View stream details
 
 On the stream details page, there are several tabs where you can view stream-related information:
+
+- **Export Target Configuration** – you can view the export target, target name, streaming mode, export edges, and properties to export. On wider screens, a panel on the right walks through what happens when the stream runs: CluedIn picks up the records that match the stream filters, prepares the properties you chose for export, creates or validates the target in the export target, starts streaming, and delivers changes according to the streaming mode. Until you start the stream, the steps light up in turn as a preview. While the stream is running, the panel shows records moving through the steps. On narrower screens, the panel appears below the configuration.
+
+    ![The Export Target Configuration tab of a stopped stream, with the configuration on the left and a panel on the right that describes what happens when you start the stream]({{ "/assets/images/consume/streams/stream-export-target-enablement-flow.png" | relative_url }})
 
 - **Preview Condition** – you can view the records that match the filters from the **Configuration** tab.
 
