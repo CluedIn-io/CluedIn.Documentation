@@ -8,7 +8,7 @@ content_type: concept
 redirect_from: ["/governance/data-quality-dashboard"]
 source_path: docs/070-governance/030-data-quality-dashboard.md
 tags: ["governance", "data quality", "metrics", "accuracy", "completeness", "connectivity", "relevance", "consistency", "currentness", "iso 25012", "business domains", "ai agents", "trust center", "provenance", "explainability", "human accountability", "thresholds"]
-last_modified: 2026-10-15
+last_modified: 2026-12-09
 ---
 
 ## On this page
@@ -136,6 +136,24 @@ The **Governance Maturity** radar chart shows how much your organization actuall
 A score of 0% on any axis means that practice hasn't been set up yet for your organization, not that data is missing — the chart always shows all five axes.
 
 ![The Governance Maturity radar chart, showing Cleaning, Matching & Merging, Agent Coverage, Rule Coverage, and Data Sharing as percentages]({{ "/assets/images/governance/data-quality-dashboard/governance-maturity.png" | relative_url }})
+
+### Trusted Sources
+
+The **Trusted Sources** panel lists the integrations and enrichers configured in your organization, in two groups:
+
+- **Integrations** – the data sources (for example, file uploads, ingestion endpoints, and databases) and other connectors you have configured.
+- **Enrichers** – the enrichers you have added in **Preparation** > **Enrich**.
+
+Turn on the **Trusted** toggle next to an integration or enricher to mark it as a trusted source. The setting is saved straight away and recorded in the audit log.
+
+When the **Best Quality** golden record rule picks a value for a property, a value that comes from a trusted source always wins over a value from a source that isn't trusted, even if the trusted source has a lower source quality score. If several trusted sources provide a value, the usual source quality ordering decides between them.
+
+Marking an enricher as trusted is useful when the enricher validates your data against an authoritative reference, such as a company registry. Its values then take priority over the values from your own systems.
+
+{:.note}
+Marking a source as trusted only affects golden records that are processed after the change. Reprocess the affected golden records to apply it to existing data.
+
+![The Trusted Sources panel in the Trust Center, showing an Integrations group and an Enrichers group, each with a Trusted toggle per source]({{ "/assets/images/governance/data-quality-dashboard/trusted-sources.png" | relative_url }})
 
 ### How to improve your score
 
