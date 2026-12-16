@@ -196,12 +196,14 @@ The `.json` settings file has the [settings file format](#settings-file-format):
 If you don't select **Include secrets**, the following settings are left out of `authInfo`:
 
 - The enricher's password fields, such as **API Key** or **API Secret**.
-- Any other setting whose name ends in `token`, `secret`, `password`, `credential`, `connectionstring`, `clientid` or `accounts`, including settings nested inside other settings, such as `apiToken` in a list of request headers.
+- Any other text setting whose name ends in `token`, `secret`, `password`, `credential`, `connectionstring`, `clientid` or `accounts`, including settings nested inside other settings, such as `apiToken` in a list of request headers. On/off settings and numbers are kept whatever their name, such as `useDefaultCredential`.
+
+All other settings are exported as they are, even if they contain a secret that you typed into them, such as the value of an `Authorization` header, a key in a URL, or a script. Check these settings before you share the file.
 
 The secrets are left out of the file, not set to empty values. As a result:
 
 - **When the file updates an existing enricher** (**Keep enricher ID**), the enricher keeps its current secrets.
-- **When the file creates a new enricher**, the **Add Enricher** panel asks for the password fields that the file leaves out. **Add** stays disabled until you fill in the ones the enricher requires.
+- **When the file creates a new enricher**, the **Add Enricher** panel asks for the password fields that the file leaves out. **Add** stays disabled until you fill in the ones the enricher requires. Other settings left out by their name, such as a client ID, aren't asked for: enter them on the enricher's **Settings** page after you add it.
 
     ![The Add Enricher panel for an exported REST API file: the summary of the new enricher, a warning that the file does not include all secrets, and an API Key field to fill in]({{ "/assets/images/preparation/enricher/export/add-from-file-missing-secrets.png" | relative_url }})
     {: .documentation-screenshot}
