@@ -20,7 +20,7 @@ Scheduled writeback sends golden records to a system through that system's own A
 
 | Part | What it is |
 |--|--|
-| **Target** | A system CluedIn can write to, and how: its address, how to sign in to it, and for each of its **objects** (contacts, accounts, deals and so on) the request that creates, updates and deletes one record. CluedIn comes with Salesforce, HubSpot, Dynamics 365 Sales & Customer Service, Microsoft Dataverse and Pipedrive. You can [build a custom target](/publish/scheduled-writeback/build-a-custom-target) for any other REST API, or change a copy of a built-in one. |
+| **Target** | A system CluedIn can write to, and how: its address, how to sign in to it, and for each of its **objects** (contacts, accounts, deals and so on) the request that creates, updates and deletes one record. CluedIn comes with [built-in targets](/publish/scheduled-writeback/connect-a-target#built-in-targets) for 24 systems, including Salesforce, HubSpot, Dynamics 365, Business Central, NetSuite, SAP Business One, ServiceNow, Zendesk and Okta. You can [build a custom target](/publish/scheduled-writeback/build-a-custom-target) for any other REST API, yourself or with AI, or change a built-in one. |
 | **Connection** | One signed-in account of a target: its name, its credentials and the target's settings (for example, the Salesforce instance URL). A connection holds one or more writebacks. |
 | **Writeback** | One object of the target, the golden records written to it, what happens to them, how their values map to the object's fields, and when it runs. |
 

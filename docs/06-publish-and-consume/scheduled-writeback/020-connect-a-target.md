@@ -69,3 +69,43 @@ Deleting a connection deletes its writebacks and their schedules. It does not de
 |--|--|
 | The test fails with an HTTP status such as 401 or 403 | The credentials are wrong or lack a permission (scope) the target needs. Check them in the target system and test again. |
 | **Connect** returns to the connection page with an error | The OAuth app's redirect URI must be the one the sign-in method shows. Add it to the app in the target system. |
+
+## Built-in targets
+
+Each built-in target signs in the same way as the scheduled ingest source for that system and asks for the same settings, plus any listed below. Its sign-in methods ask for write access (scopes) instead of read access. The requests follow each system's published API; use **Test connection** and a writeback's **Preview** to check them against your account before you run a writeback.
+
+| Target | Objects (operations) | Settings it adds |
+|--|--|--|
+| Airtable | Records (Create, Update, Delete) | Table |
+| BambooHR | Employees (Create, Update) | — |
+| Business Central | Customers (Create, Update, Delete); Vendors (Create, Update, Delete); Contacts (Create, Update, Delete); Items (Create, Update, Delete); Employees (Create, Update, Delete) | Company ID |
+| Dynamics 365 Sales & Customer Service | Accounts (Create, Update, Delete); Contacts (Create, Update, Delete) | — |
+| Freshdesk | Contacts (Create, Update, Delete); Companies (Create, Update, Delete) | — |
+| Freshservice | Requesters (Create, Update, Delete); Departments (Create, Update, Delete) | — |
+| HubSpot | Contacts (Create, Update, Delete); Companies (Create, Update, Delete); Deals (Create, Update, Delete) | — |
+| Intercom | Contacts (Create, Update, Delete); Companies (Create, Update, Delete) | — |
+| Klaviyo | Profiles (Create, Update) | — |
+| Mailchimp | Audience members (Update, Delete) | Audience ID, Status of new members |
+| Microsoft 365 | Users (Update); Groups (Update) | — |
+| Microsoft Dataverse | Accounts (Create, Update, Delete); Contacts (Create, Update, Delete) | — |
+| NetSuite | Customers (Create, Update, Delete); Vendors (Create, Update, Delete); Contacts (Create, Update, Delete) | — |
+| Okta | Users (Create, Update, Delete); Groups (Create, Update, Delete) | — |
+| Pipedrive | People (Create, Update, Delete); Organizations (Create, Update, Delete) | — |
+| Salesforce | Accounts (Create, Update, Delete); Contacts (Create, Update, Delete); Leads (Create, Update, Delete) | — |
+| SAP Business One | Business partners (Create, Update, Delete); Items (Create, Update, Delete) | — |
+| ServiceNow | Users (Create, Update, Delete); Companies (Create, Update, Delete); Locations (Create, Update, Delete); Departments (Create, Update, Delete); Configuration items (Create, Update, Delete) | — |
+| Shopify | Customers (Create, Update, Delete); Products (Create, Update, Delete) | — |
+| Stripe | Customers (Create, Update, Delete); Products (Create, Update, Delete) | — |
+| Veeva CRM | Accounts (Create, Update, Delete); Addresses (Create, Update, Delete) | — |
+| Xero | Contacts (Create, Update); Items (Create, Update, Delete) | — |
+| Zendesk | Users (Create, Update, Delete); Organizations (Create, Update, Delete) | — |
+| Zoho CRM | Accounts (Create, Update, Delete); Contacts (Create, Update, Delete); Leads (Create, Update, Delete); Vendors (Create, Update, Delete); Products (Create, Update, Delete) | — |
+
+Some systems have their own rules:
+
+- **Mailchimp**: use the golden record's email address as the target ID. **Update** adds a member who is not in the audience yet, so the object has no **Create**. The fields are the audience's merge tags, and **Delete** archives the member.
+- **Microsoft 365**: updates existing users and groups only. Use the user's object ID or user principal name as the target ID.
+- **Xero**: contacts cannot be deleted. Map **Status** to `ARCHIVED` to archive one.
+- **Okta**: new users are created staged, without an activation email. **Delete** deactivates an active user, and deletes a deactivated one.
+- **Freshservice**: **Delete** deactivates a requester.
+- **Klaviyo** and **BambooHR**: their APIs do not delete records, so these targets have no **Delete**.

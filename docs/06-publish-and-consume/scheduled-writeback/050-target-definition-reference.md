@@ -51,7 +51,7 @@ Each method has an `id`, a `type`, a `label`, and optionally a `description` sho
 | `description`, `group` | Optional | Shown when choosing the object. |
 | `idField` | Optional | The name of the record ID in the target, such as `hs_object_id`. Shown when choosing where a golden record keeps it. |
 | `fields` | Optional | Known fields, offered when mapping: `key`, `label`, and `required: true` for a field the target needs to create a record. Any other field can be mapped too. |
-| `create` | Optional | The create request, and `idPath`: where the new record's ID is in the response, such as `id`. Without `idPath`, records the writeback creates are not remembered. |
+| `create` | Optional | The create request, and `idPath`: where the new record's ID is in the response, such as `id` or `Contacts[0].ContactID`. For an API that answers a create without a body, use `idHeader` instead: the response header with the new record's URL or ID, such as `Location`. CluedIn uses the URL's last segment, or the key of an OData entity URL such as `accounts(…)`. Without `idPath` or `idHeader`, records the writeback creates are not remembered. |
 | `update`, `delete` | Optional | The update and delete requests. They must contain `{{record.id}}` in the path, query or body. |
 
 An object needs at least one of `create`, `update` and `delete`.
