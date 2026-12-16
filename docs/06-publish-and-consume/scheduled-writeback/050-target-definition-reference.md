@@ -50,13 +50,32 @@ Each method has an `id`, a `type`, a `label`, and optionally a `description` sho
 | `id`, `name` | Required | The object's ID and name, such as `contacts` and `Contacts`. |
 | `description`, `group` | Optional | Shown when choosing the object. |
 | `idField` | Optional | The name of the record ID in the target, such as `hs_object_id`. Shown when choosing where a golden record keeps it. |
-| `fields` | Optional | Known fields, offered when mapping: `key`, `label`, and `required: true` for a field the target needs to create a record. Any other field can be mapped too. |
+| `fields` | Optional | Known fields, offered when mapping: `key`, `label`, and `required: true` for a field the target needs to create a record. Optionally `type`, and `options` (`value`, `label`) for a field that only accepts those values. Any other field can be mapped too. |
+| `discoverFields` | Optional | How to read the object's fields from the target, so they can be picked when mapping and values are checked before sending. See [Field discovery](#field-discovery). |
 | `create` | Optional | The create request, and `idPath`: where the new record's ID is in the response, such as `id` or `Contacts[0].ContactID`. For an API that answers a create without a body, use `idHeader` instead: the response header with the new record's URL or ID, such as `Location`. CluedIn uses the URL's last segment, or the key of an OData entity URL such as `accounts(…)`. Without `idPath` or `idHeader`, records the writeback creates are not remembered. |
 | `update`, `delete` | Optional | The update and delete requests. They must contain `{{record.id}}` in the path, query or body. |
 
 An object needs at least one of `create`, `update` and `delete`.
 
 An operation an object does not define cannot be turned on in its writebacks.
+
+## Field discovery
+
+`discoverFields` reads the object's fields from a metadata endpoint of the target with the connection's credentials. The fields listed in `fields` come first, filled in with what the target says about them; the target's other fields follow, by label.
+
+| Property | Required | Description |
+|--|--|--|
+| `request` | Required | A `GET` request, such as `{ "method": "GET", "path": "/crm/v3/properties/contacts" }`. |
+| `recordsPath` | Optional | Where the fields are in the response, in [JSONPath](https://www.newtonsoft.com/json/help/html/SelectToken.htm) as Newtonsoft reads it, such as `results`. Placeholders are allowed, such as `tables[?(@.name == '{{param.table}}')].fields`. Empty means the whole response. |
+| `keyPath` | Optional | The field's name in a request body. Default `name`. |
+| `labelPath`, `typePath`, `requiredPath` | Optional | The field's label, type and whether creating a record needs it. |
+| `skipWhen` | Optional | Paths that, when true, leave a field out, such as `hidden` or `modificationMetadata.readOnlyValue`. |
+| `skipUnless` | Optional | Paths that must be true for a field to be listed, such as `updateable`. |
+| `skipTypes` | Optional | Types to leave out, such as `formula` or `lookup` fields that do not take a plain value. |
+| `optionsPath` | Optional | The values a field accepts, such as `options` or `picklistValues[?(@.active == true)]`. A plain string is both value and label. |
+| `optionValuePath`, `optionLabelPath` | Optional | Where an accepted value's value and label are. Defaults `value` and `label`. |
+
+Only list fields that go directly where `{{record.fields}}` is placed in the request body. The built-in HubSpot, Salesforce, Veeva CRM, Dynamics 365, Dataverse, Pipedrive, Zoho CRM, Mailchimp, Airtable and ServiceNow targets use `discoverFields`.
 
 ## Requests
 

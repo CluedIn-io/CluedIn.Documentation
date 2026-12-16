@@ -41,6 +41,10 @@ A record is skipped, with the reason shown in the preview and the run history, w
 
 A field whose golden record value is empty is left out of the request, so an update never clears a value in the target.
 
+Before sending a create or update, CluedIn checks the values of fields that only accept certain values, such as picklist, select and lookup fields, against the values the target lists. A value given as an accepted value's label, or in another case, is sent as the accepted value. A record with a value the field does not accept is **rejected** and not sent. So is a record the target refuses. A rejected record does not hold the writeback back; it is listed with the reason and written again once it changes or someone selects **Try again**. See [Handle rejected records](/publish/scheduled-writeback/add-a-writeback#handle-rejected-records).
+
+A writeback can **require approval**: runs then hold their changes until someone approves them, for targets without an approval workflow of their own. See [Approve changes before they are sent](/publish/scheduled-writeback/add-a-writeback#approve-changes-before-they-are-sent).
+
 ## The target record ID
 
 Update and Delete are sent to one record in the target, so CluedIn has to know that record's ID. A writeback takes it from:

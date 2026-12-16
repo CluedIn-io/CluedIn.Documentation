@@ -74,6 +74,8 @@ Deleting a connection deletes its writebacks and their schedules. It does not de
 
 Each built-in target signs in the same way as the scheduled ingest source for that system and asks for the same settings, plus any listed below. Its sign-in methods ask for write access (scopes) instead of read access. The requests follow each system's published API; use **Test connection** and a writeback's **Preview** to check them against your account before you run a writeback.
 
+The HubSpot, Salesforce, Veeva CRM, Dynamics 365, Dataverse, Pipedrive, Zoho CRM, Mailchimp, Airtable and ServiceNow targets read each object's fields from the system itself, including custom fields and the values picklist and select fields accept, so they can be picked when mapping. This needs the connection to be allowed to read the system's field metadata.
+
 | Target | Objects (operations) | Settings it adds |
 |--|--|--|
 | Airtable | Records (Create, Update, Delete) | Table |
