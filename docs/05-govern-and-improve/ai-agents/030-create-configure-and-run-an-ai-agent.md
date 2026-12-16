@@ -108,6 +108,38 @@ The new folder appears as a row in the list.
 
 - While viewing the folder's contents, drag the AI agent row and drop it onto **Root** in the breadcrumb. The AI agent returns to the root list. You can also remove the AI agent from the folder from its **Settings** tab by clearing the **Folder** field and selecting **Save**.
 
+## Add collaborators to an AI agent
+
+Collaborators are other AI agents that this AI agent can delegate part of a task to. When the agent meets a task outside its own scope, it hands that part to a collaborator. It decides when to do this by reading each collaborator's description, so give every AI agent a clear description of what it does. For example, a Data Steward agent finds a merge that needs sign off and asks a Data Steward Manager agent to approve it.
+
+You manage collaborators on the **Collaborators** tab of the AI agent. The list shows each collaborator's name, description, and when it was added. Use the search box to filter the list by name or description, and **Export CSV** to download it.
+
+![The Collaborators tab of an AI agent, with the Add collaborator button, the search box and the list of collaborators]({{ "/assets/images/management/ai-agents/collaborators/collaborators-list.png" | relative_url }})
+
+**To add collaborators**
+
+1. On the AI agent's **Collaborators** tab, select **Add collaborator**.
+
+1. In the **Add collaborator** pane, select the AI agents that you want to add. You can search the AI agents by name or description. AI agents that are already collaborators are marked **Already added**.
+
+    ![The Add collaborator pane with one AI agent selected and two marked Already added]({{ "/assets/images/management/ai-agents/collaborators/add-collaborator-pane.png" | relative_url }})
+
+1. Select **Add collaborator** (or **Add *N* collaborators** if you selected more than one).
+
+The new collaborators appear at the top of the list.
+
+**To remove collaborators**
+
+1. On the **Collaborators** tab, do one of the following:
+
+    - To remove one collaborator, select the delete icon in its row.
+
+    - To remove several collaborators, select the checkboxes of their rows, and then select **Remove** in the toolbar. The checkbox in the list header selects all collaborators that match the current search.
+
+1. In the confirmation dialog, select **Remove**.
+
+The removed AI agents no longer receive delegated tasks from this AI agent.
+
 ## Configure an AI agent job
 
 To enable an AI agent to perform a specific task, you must create and configure one or more **AI agent jobs**. A job defines a specific task assigned to the agent—such as detecting duplicates, identifying and resolving data quality issues, or generating rules—based on a specific set of golden records.
