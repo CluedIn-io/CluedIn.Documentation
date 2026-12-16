@@ -50,6 +50,20 @@ Bulk management is useful when:
 
 The selected feature flags are updated together.
 
+### Follow the progress of a change
+
+When you confirm that you want to enable or disable one or more feature flags, a dialog shows the progress of the change as a checklist:
+
+- One row for each feature flag that is changed. If a feature depends on other features that are turned off, those features are enabled first and are shown with **Required by** followed by the features that need them. Features that are already in the requested state are skipped.
+- A final **Reload CluedIn** row. CluedIn reloads after the changes are saved, because menus and pages pick up feature changes on reload.
+
+Each row shows its status: **Waiting**, **In progress**, **Done**, or **Failed**. A progress bar and a line such as _Enabling features: 2 of 3 done_ show how many changes have been saved. You cannot close the dialog while the changes are being saved.
+
+If a feature cannot be changed, the process stops and the dialog shows the error and how many features were saved before it. You can then select:
+
+- **Retry** to try again. Only the changes that were not saved are sent again.
+- **Reload now** to reload CluedIn with the changes that were saved, or **Close** if nothing was changed.
+
 {:.important}
 Before enabling or disabling multiple feature flags, review the status and purpose of each selected feature. Some features can be intended only for test environments or specific use cases.
 

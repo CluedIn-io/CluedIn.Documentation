@@ -34,6 +34,15 @@ If you are working with a data set created from an ingestion endpoint, you can s
 
 ![Preview tab with a request ID pasted in the search box, showing only the records sent in that request to the ingestion endpoint]({{ "/assets/images/integration/additional-operations/search-request-id.png" | relative_url }})
 
+## Sort source records
+
+By default, source records are listed in the order they were ingested. Use the sorting dropdown list (for example, **Sort by oldest**) to change that order.
+
+To sort the records by the values in a specific column, select the sort arrows in the column header. Select them again to switch between ascending and descending order. Sorting applies to all records in the data set, not just the records on the current page, and the page goes back to the first page when you change the sort. Records with an empty value in the column are listed last, and records with the same value keep the order selected in the sorting dropdown list.
+
+{:.important}
+Column values are sorted as text, so numeric-looking values are ordered character by character. For example, _10_ comes before _9_. Computed columns cannot be sorted.
+
 ## Analyze source records
 
 Profiling allows you to analyze the uploaded records, identify issues and anomalies, and ensure data quality. By detecting inconsistencies and errors early, you can take corrective actions to improve the accuracy and reliability of your data.
