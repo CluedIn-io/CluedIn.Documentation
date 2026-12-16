@@ -149,7 +149,7 @@ To see the version of each enricher when you add one manually, go to **Administr
 
 You can export an enricher's configuration to a file, and then add the file with **Add enricher** > **Add from file**. Use this to copy an enricher to another environment, keep its configuration in source control, or create a similar enricher. You can export one enricher at a time.
 
-To export an enricher, you need at least **Consulted** access to the **Enrichment** claim.
+To export an enricher, you need **Accountable** access to the **Enrichment** claim, because the exported file can contain the enricher's secrets. The default **OrganizationAdmin** role has **Consulted** access to this claim, so an administrator might need to raise it first. See [Roles](/administer/users-and-roles/roles).
 
 **To export an enricher**
 
@@ -324,7 +324,7 @@ According to the [data life cycle](/get-started/core-concepts/data-life-cycle), 
 - **Deleted enrichment data comes back.** Inactivate the enricher, and then delete the data part again.
 - **Add is disabled after you select a settings file.** The panel shows why. For example, the `.zip` file has no `.json` settings file or more than one, `providerId` or `authInfo` is missing, `providerId` doesn't match an enricher available in your organization, or a JSON file in the `.zip` file is not valid JSON. When the file updates an existing enricher (`enricherId`), its `providerId` must also be for the same type of enricher; a file for a REST API enricher can't update a Web enricher. If CluedIn can't check whether the enricher with that `enricherId` exists, for example because of a network error, select the file again to retry. Fix the file, select **Reset File**, and select it again.
 - **The file is not supported or is too large.** Only `.json` and `.zip` files of up to 1000 KB are accepted.
-- **Export fails for an enricher with Enable Mapping on.** The landing zone settings are read from the data set of the enricher. If they can't be read, nothing is downloaded, so that you don't get a file that can't be added. Try again later.
-- **Export is not in the More actions menu.** You need at least **Consulted** access to the **Enrichment** claim.
+- **Export fails for an enricher with Enable Mapping on.** The landing zone settings are read from the data set of the enricher. If they can't be read, or the enricher has no data set, nothing is downloaded, so that you don't get a file that can't be added. Try again later; if the enricher's data set was deleted, the enricher can't be exported.
+- **Export is not in the More actions menu.** You need **Accountable** access to the **Enrichment** claim.
 - **Suggest settings is disabled.** Select a **Business domain** first; AI needs it to find vocabulary key candidates.
 - **AI could not suggest a configuration.** This can happen when no AI endpoint is configured, or when the AI request fails. Expand **Advanced** to check or change the AI endpoint, and try **Suggest settings** again. You can still fill in the **Configure** tab yourself.
