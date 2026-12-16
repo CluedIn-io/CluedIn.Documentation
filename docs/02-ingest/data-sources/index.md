@@ -40,3 +40,24 @@ To ingest, map, and process the data, you need to have access to different modul
 | Management | Data Catalog | at least Informed |
 | Management | Annotation | at least Informed |
 | Consume | Export Targets | at least Informed |
+## View and describe a data set
+
+Each data set has a **Metadata** tab that shows information about the data set and lets you record your own facts about it. The tab is available as soon as the data set is created, so you can describe an ingestion endpoint before any data arrives.
+
+The **Metadata** tab contains the following sections:
+
+- **Details** – the name, type (**File upload**, **Ingestion endpoint**, or **Database**), data source, group, author, created and modified dates, number of records, and ID of the data set.
+
+- **File** – for data sets created from a file only: the original file name, MIME type, file size, and who uploaded the file and when.
+
+- **Properties** – key/value pairs that describe the data set, such as its owner, source system, contact, or SLA.
+
+**To edit the properties of a data set**
+
+1. On the **Metadata** tab of the data set, select **Edit properties**.
+
+1. To add a property, select **Add property**, and then enter the key (for example, _Owner_) and the value. To remove a property, select the remove icon next to it.
+
+1. Select **Save**. To discard your changes, select **Cancel**.
+
+Each key is required and must be unique, ignoring case. A data set can have up to 50 properties, each key can have up to 100 characters, and each value can have up to 2,000 characters. If you do not have permission to edit the data set, **Edit properties** is unavailable.

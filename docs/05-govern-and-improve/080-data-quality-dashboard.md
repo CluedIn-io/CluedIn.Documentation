@@ -35,6 +35,8 @@ The dashboard is organized into five tabs:
 - **AI Agent** – the [Quality by AI Agent](#quality-by-ai-agent) summary.
 - **Trust Center** – the [Trust Center](#trust-center) overview, trust dimensions, freshness chart, governance maturity diagram, and improvement guides.
 
+The selected tab is part of the page address, so you can bookmark or share a link that opens a specific tab. For example, the **Open the Trust Center** link in the **Workspace health** information on the Home page opens the dashboard directly on the **Trust Center** tab.
+
 ## Recalculating metrics manually
 
 The scores on this dashboard are only as current as the last time the jobs that compute them ran:
