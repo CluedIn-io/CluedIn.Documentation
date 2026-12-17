@@ -52,3 +52,7 @@ A report shows at most its first golden records on screen, and says so above its
 ## Reports built with AI
 
 **Build a custom report with AI** on the Reports page can choose any of these visualizations, including a heatmap and a location map, and fills in the fields each one needs. It only chooses a location map when your data has vocabulary keys holding a latitude and a longitude. You review the result in the wizard before saving it.
+
+## Reports on a dashboard
+
+To see the charts of several custom reports on one page, put them on a dashboard. See [Build a report dashboard]({{ "/publish/report-dashboards" | relative_url }}).
