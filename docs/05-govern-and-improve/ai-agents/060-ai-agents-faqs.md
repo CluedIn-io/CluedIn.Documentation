@@ -539,6 +539,41 @@ The rule is simply:
 
 ---
 
+# Data trust metadata in retrieved data
+
+When an AI assistant retrieves golden records through the CluedIn MCP server, each record comes with data trust metadata so the assistant—and you—can judge how far to rely on it. This applies to every MCP operation that returns records:
+
+* **SimpleSearch** – keyword search across all fields.
+* **AdvancedSearch** – search with a rule on a business domain.
+* **DescribeEntity** – a single record in detail.
+
+Each record carries the following signals:
+
+| Signal | What it tells you | Where it comes from |
+|---|---|---|
+| **Owner** | Who is responsible for the record's business domain. | The [RACI matrix](/administer/users-and-roles/raci-matrix): every user and role responsible for any function on that business domain. Roles are marked `(role)`. |
+| **Certification** | Whether the record has been reviewed and vouched for, for example `golden`. `none` means the record has no certification. | Trust Center certifications applied to the record. |
+| **Trust score** | A single score from 0 to 100. | The unweighted average of the record's own data quality scores below—the same calculation as the [Overall Trust Score](/govern/data-quality-dashboard#overall-trust-score) on the Data Quality Dashboard, applied to one record. Human Accountability is organization-wide, not per record, so it isn't included. |
+| **Trust level** | `good` (80 or higher), `fair` (50–79), or `poor` (below 50). | The same bands as the Data Quality Dashboard. |
+| **Data quality** | The record's own score for each data quality metric, such as accuracy, completeness and currentness. | The data quality metrics CluedIn calculates for each record when it is processed. |
+| **Last updated** | When the record last changed (freshness). | The record's modification date. |
+
+A signal that isn't available for a record is returned as `unknown` rather than left out. For example, the owner is `unknown` when no one in the RACI matrix is responsible for the record's business domain, and a data quality score is `unknown` when that metric hasn't been calculated for the record yet. This lets the assistant tell "not available" apart from "not returned," and it is told to say so rather than guess.
+
+**DescribeEntity** also returns who certified the record, when, and the notes they left, and whether any [trusted source](/govern/data-quality-dashboard#trust-center) contributed to the record.
+
+For example, you can ask:
+
+```text
+Using CluedIn, find our Contoso organizations and tell me which of them I can trust.
+```
+
+The assistant can then answer with each record's owner, certification and trust score, and explain which data quality dimensions bring the score down.
+
+The same metadata appears when [CluedIn Copilot](/solutions/copilot) uses these operations.
+
+---
+
 # Security and Permissions
 
 Connections to the CluedIn MCP server are authenticated using OAuth.
