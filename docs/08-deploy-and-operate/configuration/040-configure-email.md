@@ -83,3 +83,22 @@ email:
 ```
 
 Passing a secret in this way will override the use of explicit user/password properties.
+## Password reset emails
+
+When a user selects **I forgot my password** on the sign-in page, CluedIn sends the password reset link to their email address only. Without a working SMTP server, users can't reset their own password.
+
+To prevent CluedIn accounts from being discovered or taken over, the password reset request behaves as follows:
+
+- The sign-in page always shows the same confirmation message, whether or not an account exists for the email address.
+- Users who sign in only through single sign-on (SSO) and have no CluedIn password don't receive a password reset email.
+- Requests are rate limited: by default, each account receives at most 3 password reset emails, and each client IP address can make at most 10 password reset requests, every 15 minutes. Further requests from that IP address are rejected with HTTP `429 Too Many Requests`.
+
+You can change this behavior with the following server settings. As with other server settings, you can set them through environment variables on the CluedIn server, for example `CLUEDIN_appSettings__Authentication_ForgotPassword_MaxEmailsPerAccount: "5"`.
+
+| Setting | Default value | Description |
+| --- | --- | --- |
+| `Authentication.ForgotPassword.MaxEmailsPerAccount` | `3` | The maximum number of password reset emails sent to one account per window. Set to `0` to remove the limit. |
+| `Authentication.ForgotPassword.PermitsPerClient` | `10` | The maximum number of password reset requests accepted from one client IP address per window. Set to `0` to remove the limit. |
+| `Authentication.ForgotPassword.RateLimitWindowInMinutes` | `15` | The length of the rate-limiting window, in minutes. |
+| `Authentication.ForgotPassword.AllowSsoOnlyUsers` | `false` | Send password reset emails to users who sign in only through SSO. |
+| `Authentication.ForgotPassword.ReturnResetCodeInResponse` | `false` | Also return the password reset code in the response to the password reset request. Use only on an isolated test instance with no email server: when enabled, anyone who knows a user's email address can reset that user's password. |
