@@ -8,7 +8,7 @@ permalink: /ingest/manual-data-entry/add-records-in-a-manual-data-entry-project
 content_type: how-to
 redirect_from: ["/integration/manual-data-entry/add-records-in-a-manual-data-entry-project"]
 source_path: docs/040-integration/manual-data-entry/020-add-records-in-a-manual-data-entry-project.md
-last_modified: 2025-04-01
+last_modified: 2026-12-17
 ---
 
 ## On this page
@@ -23,6 +23,8 @@ Once you have created a manual data entry project and added all the form fields 
 - Adding single records – use this option if you want to add the records individually one by one. Right after you fill out all the required fields for a record, you can generate the record and publish it to CluedIn.
 
 - Adding multiple records – use this option if you want to add the records in one session in a tabular view. You can add as many records as you need in one session, and then generate all records and publish them to CluedIn simultaneously. 
+
+You can also let people outside CluedIn add records by [sharing a remote link](#share-a-remote-link).
 
 ## Add single record
 
@@ -102,3 +104,31 @@ Go to **Administration** > **Feature Flags**, and then enable the **Manual d
     1. Select **Confirm**.
 
     Once processed, the records appear on the **Data** tab of the manual data entry project.
+
+## Share a remote link
+
+A remote link lets people without a CluedIn login add records to the project through its form (one record at a time) or its table (several records at once). Every record sent through a remote link waits for approval on the **Approval** tab before it is processed.
+
+**To share a remote link**
+
+1. In the upper-right corner of the manual data entry project page, select **Share remote link**.
+
+1. In **Share**, select **Form** or **Table**. Optionally, enter a **Name** for the link (for example, who it is for) and an **Expires on** date.
+
+1. (Optional) To limit what this link's form asks for, expand **Advanced options**. These options apply to this link only; the project's form fields do not change.
+
+    - **Show** – clear the checkbox for the fields that this link's form must not show. People who use the link cannot fill in those fields, and CluedIn rejects any value sent for them.
+
+    - **Required** – select the checkbox for the fields that must be filled in on this link, even if they are not required in the project's form. CluedIn rejects a record sent through the link without them.
+
+    Fields that are required in the project's form are always shown and required. Calculated fields, identifier seeds, and toggles cannot be made required.
+
+    ![Advanced options with Show and Required checkboxes per field: Name is always shown as it is required by the form, Email is shown and required, Country is shown, Notes and Phone are not shown]({{ "/assets/images/integration/manual-data-entry/manual-data-entry-remote-link-advanced-options.png" | relative_url }})
+
+1. Select **Create link**, and then copy the link. For security, the link is shown only once.
+
+    The link appears in the **Links** list, with how many fields it shows and how many fields it makes required. To stop a link from working, select **Revoke**.
+
+People who open the link see only the fields that the link shows, with the link's required fields marked as required.
+
+![Remote form showing only the Name, Email and Country fields, with Name and Email marked as required]({{ "/assets/images/integration/manual-data-entry/manual-data-entry-remote-link-restricted-form.png" | relative_url }})
