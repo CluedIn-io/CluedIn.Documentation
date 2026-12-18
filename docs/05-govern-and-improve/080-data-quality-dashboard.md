@@ -8,7 +8,7 @@ content_type: concept
 redirect_from: ["/governance/data-quality-dashboard"]
 source_path: docs/070-governance/030-data-quality-dashboard.md
 tags: ["governance", "data quality", "metrics", "accuracy", "completeness", "connectivity", "relevance", "consistency", "currentness", "iso 25012", "business domains", "ai agents", "trust center", "provenance", "explainability", "human accountability", "thresholds"]
-last_modified: 2026-10-15
+last_modified: 2026-12-18
 ---
 
 ## On this page
@@ -62,6 +62,35 @@ Every metric tile, on the Overview tab and in the Trust Center, lets you set a t
 
 {:.note}
 A threshold of 0, or no threshold set, means the metric has no target configured — no badge is shown and it's never flagged as below target.
+
+## Scoped thresholds
+
+A single threshold applies the same target to every golden record. When different parts of your data need different targets, for example Currentness of at least 90% for EU customers but only 50% for US customers, add **scoped thresholds**. Each one has its own target and a [Rules Builder](/govern/rules) filter that picks the records it applies to.
+
+**To add scoped thresholds to a metric**
+
+1. On a metric tile, select **Advanced thresholds** (or **N scoped thresholds**, once some exist).
+1. Select **Add scoped threshold**, then enter a **Name**, a **Threshold** percentage, and the filter conditions for the records it applies to. Add as many as you need.
+1. Enter a **Default threshold**. It applies to every record that none of the filters match, and is the same value as the metric's regular threshold.
+1. Select **Save thresholds**.
+
+    ![The Currentness thresholds panel, showing the current score of each subset of records and two scoped thresholds with their filters]({{ "/assets/images/governance/data-quality-dashboard/scoped-thresholds-panel.png" | relative_url }})
+
+How records are matched:
+
+- **Order matters.** A record counts toward the first scoped threshold, from the top, whose filter it matches, so overlapping filters never score the same record twice. Use the up and down arrows on a threshold to change its priority. For example, to give Danish customers a stricter target than other EU customers, put the "Danish customers" threshold above "EU customers".
+- **Records that match no filter use the default threshold.** A default threshold is required as soon as a metric has any scoped threshold.
+
+The **Current scores** section at the top of the panel shows, for each scoped threshold and for the default, the metric's average score across the records it covers, how many records that is, and whether the target is met. The scores are as current as the last [Global metrics run](#recalculating-metrics-manually).
+
+When a subset's score drops below its threshold, the scheduled metrics run sends the same notification as for a regular threshold, naming the subset, for example "Currentness (US customers)". The metric tile then shows how many scoped thresholds are below target.
+
+![A Currentness tile showing its default target, the number of scoped thresholds, and a badge saying one of them is below target]({{ "/assets/images/governance/data-quality-dashboard/scoped-thresholds-tile.png" | relative_url }})
+
+The panel won't save until every scoped threshold has a unique name, a threshold between 1 and 100, and a complete filter, and a default threshold is set.
+
+{:.note}
+Scoped thresholds are available for the metrics scored per record: Accuracy, Completeness, Connectivity, Consistency, Currentness, Relevance, Provenance, and Explainability. Human Accountability and the Trust Score are organization-wide, and custom metrics keep a single threshold.
 
 ## Quality by Business Domain
 
