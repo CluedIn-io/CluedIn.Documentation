@@ -115,6 +115,32 @@ To process all candidates for one enriched record, select the **More** menu next
 ![Animation: opening the More menu next to one enriched record and processing all of its candidates at once]({{ "/assets/images/preparation/enricher/multi-match/multi-match-process-by-record.gif" | relative_url }})
 {: .documentation-screenshot}
 
+## Purge matches
+
+Purging permanently deletes matches from the **Matches** tab, so they no longer wait for review. Use it to clear the review queue, for example after an enrichment run returned unsuitable candidates.
+
+1. Select the **More** menu next to **Enriched records**, and then select **Purge matches**.
+
+   ![More menu next to Enriched records with Approve all, Reject all, Revoke all and Purge matches]({{ "/assets/images/preparation/enricher/multi-match/multi-match-purge-menu.png" | relative_url }})
+   {: .documentation-screenshot}
+
+1. Review what will be purged, and then select **Confirm**.
+
+   - If no status filter is selected, the matches of every enriched record are purged.
+   - If you [filter enriched records](#filter-enriched-records) by status, only the matches of the enriched records with the selected statuses are purged. The text in **Search enriched record** is not applied.
+
+   ![Purge confirmation: Are you sure you want to purge all matches?]({{ "/assets/images/preparation/enricher/multi-match/multi-match-purge-confirm.png" | relative_url }})
+   {: .documentation-screenshot}
+
+   A message shows how many matches and enriched records were purged, and the purged records disappear from the **Enriched records** list.
+
+Purging deletes only the matches. Data that approved or auto-selected matches already added to golden records is kept; to remove it, [revoke](#review-matches) those matches before purging. Purged matches cannot be restored, but enriching the records again can produce new matches. Each purge is recorded in the enricher's audit log.
+
+You can't purge matches while matches of the enricher are being approved, rejected, or revoked for all enriched records; wait for that process to finish.
+
+{:.note}
+**Purge matches** is available only to users who can edit the enricher, that is, users with at least the Consulted access level for the **Enrichment** claim. See [Claims](/administer/users-and-roles/claims).
+
 ## Configure multi-match settings
 
 To configure multi-match behavior, open the enricher and select the settings icon on the **Matches** tab.
