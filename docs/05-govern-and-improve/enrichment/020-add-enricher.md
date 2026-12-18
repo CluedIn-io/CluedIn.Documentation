@@ -205,7 +205,7 @@ If you process the data and then add an enricher, the enrichment won't start aut
 
     While CluedIn fetches data for the enricher's golden records, a progress bar labeled **Fetching data** appears in the page header.
 
-1. Wait until processing finishes. When fetching data finishes, the results still go through the enricher's data set before the golden records are created or updated. While this happens, the page header shows **Processing results**. Point to it to see an explanation.
+1. Wait until processing finishes. When fetching data finishes, the results still go through the enricher's data set before the golden records are created or updated. While this happens, the page header shows **Processing results**. Point to it, or move focus to it, to see an explanation.
 
     ![Enricher details page header showing Processing results with its tooltip]({{ "/assets/images/preparation/enricher/enricher-processing-results.png" | relative_url }})
 
