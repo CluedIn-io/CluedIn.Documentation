@@ -191,9 +191,25 @@ Instead of filling in the **Configure** tab yourself, you can have AI suggest th
 
 If you process the data and then add an enricher, the enrichment won't start automatically. To enrich the existing golden records, you can trigger enrichment in one of the following ways:
 
+- From the enricher details page.
+
 - Using the GraphQL tool.
 
 - Manually trigger enrichment for each golden record.
+
+**To trigger enrichment from the enricher details page**
+
+1. On the navigation pane, go to **Preparation** > **Enrich**, and then open the enricher. The enricher must be active.
+
+1. In the upper-right corner of the enricher details page, select **Trigger enricher**, and then confirm.
+
+    While CluedIn fetches data for the enricher's golden records, a progress bar labeled **Fetching data** appears in the page header.
+
+1. Wait until processing finishes. When fetching data finishes, the results still go through the enricher's data set before the golden records are created or updated. While this happens, the page header shows **Processing results**. Point to it, or move focus to it, to see an explanation.
+
+    ![Enricher details page header showing Processing results with its tooltip]({{ "/assets/images/preparation/enricher/enricher-processing-results.png" | relative_url }})
+
+    **Processing results** disappears on its own when the enricher's data set has no more results to process.
 
 **To trigger enrichment using the GraphQL tool**
 
@@ -247,6 +263,7 @@ According to the [data life cycle](/get-started/core-concepts/data-life-cycle), 
 
 - **Adding an enricher saves its configuration and makes it active.** From then on, golden records are enriched when data is [processed](/ingest/processing/process-data). Golden records that were processed before you added the enricher are not enriched until you [trigger enrichment](#trigger-enrichment).
 - **Enrichment changes golden records.** Information from the enricher arrives as a clue with the same primary identifier as the golden record. During processing, CluedIn turns it into a data part and merges it into the existing golden record by identifiers, so the golden record gains new properties and a new data part in its history. See [Concept of enricher](/govern/enrichment/concept-of-enricher).
+- **Processing results on the enricher details page only tracks the enricher's own data set.** After it disappears, CluedIn may still be processing some results in shared processing stages, so the last golden record updates can appear shortly afterward.
 - **Triggering enrichment with GraphQL** acts on every golden record that the search query returns, for example all golden records of a business domain.
 - **To remove enriched data**, [delete the enricher's data part](/master/golden-records/delete-data-parts-from-golden-records) from the golden record. A data part from an enricher may appear again, so inactivate the enricher before you delete it.
 - **Adding from a file with an `enricherId` of an existing enricher overwrites that enricher's configuration** with the `authInfo` in the file. The enricher's other settings, such as its data set mapping, are not changed.
