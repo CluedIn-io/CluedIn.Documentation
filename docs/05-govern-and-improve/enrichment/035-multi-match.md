@@ -57,11 +57,13 @@ Only enrichers with **Allow Select Multiple Matches** enabled in their settings 
 When an enrichment run leaves new candidates for review, CluedIn adds a notification to the notification center so that you do not need to check the **Matches** tab to find out.
 
 - There is one notification per enricher. When more candidates arrive for the same enricher, CluedIn updates that notification instead of adding a new one.
-- The notification shows the name of the enricher and how many enriched records need review, which is the same number that **Needs review** and **Conflicted** show together in the [status filter](#filter-enriched-records). The count is updated about 30 seconds after new candidates arrive.
+- The notification shows the name of the enricher and how many enriched records need review, which is the same number that **Needs review** and **Conflicted** show together in the [status filter](#filter-enriched-records).
+- The count also goes down as you approve, reject, or revoke matches. When no records are left to review, the notification shows the **All reviewed** status instead of **Needs review**.
+- The count is updated about 30 seconds after the last change. While an enrichment run keeps adding candidates, it is updated at least every 2 minutes.
 - Select **Review matches** in the notification to open the **Matches** tab of the enricher.
 - Only users who can process the enricher's matches receive the notification: users with the **Integration** > **Enrichment** claim at the **Consulted** access level or higher. For more information, see [Claims](/administer/users-and-roles/claims).
 
-Candidates that CluedIn auto-selects, and the decisions that you make in the **Matches** tab, do not create a notification. The notification is shown only in CluedIn; it is not sent by email.
+Candidates that CluedIn auto-selects do not create a notification. The notification is shown in the notification center; it is not sent by email.
 
 For more information about the notification center, see [Notifications](/administer/ui-configuration/notifications).
 
