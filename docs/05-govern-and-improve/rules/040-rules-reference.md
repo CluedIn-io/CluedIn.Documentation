@@ -151,21 +151,23 @@ The action only deletes data parts that can also be deleted manually. It never d
 
 ### When the data part is deleted
 
-The data part is not deleted while the rule runs. The action starts a job named **Delete data part by rule** for the golden record, and the job deletes the data part as soon as CluedIn has finished processing the golden record. This means the deletion also works for the record that brought the flag in: it is first added to the golden record, then deleted together with the other data parts of the same record. Rule previews never delete anything.
+The data part is not deleted while the rule runs. Once CluedIn has saved the golden record that the rule matched, it starts a job named **Delete data part by rule** for that golden record, and the job deletes the data part. This means the deletion also works for the record that brought the flag in: it is first added to the golden record, then deleted together with the other data parts of the same record. If that record is not part of any other golden record, it becomes a golden record of its own, and its only data part cannot be deleted, so the audit log shows `NotAllowed`.
+
+Only processing that saves the golden record deletes anything. Rule previews, the explain log, and the checks that CluedIn runs before reprocessing a golden record never delete a data part or write to the audit log.
 
 ### Data part deletion audit log
 
-Each time the action runs, CluedIn writes an entry to the data part deletion audit log. The deletion is recorded there and not in the golden record's **History**, so the entry remains after the data part is gone. Each entry contains:
+Each time the job runs, CluedIn writes an entry to the data part deletion audit log for every data part that it deleted or could not delete. The deletion is recorded there and not in the golden record's **History**, so the entry remains after the data part is gone. Each entry contains:
 
 | Field | Description |
 |--|--|
 | `CreatedAt` | When the outcome was recorded. |
-| `EntityId` | The golden record. Empty if the record that matched the rule was not part of a golden record yet. |
+| `EntityId` | The golden record. Empty if no golden record contained the record that matched the rule when the job was started. |
 | `DataPartIdentifier` | The data part ID or origin entity code that the action resolved, after tokens are replaced. |
 | `DataPartId` and `DataPartOriginEntityCode` | The data part that the outcome is about, when a data part matched. |
 | `RuleId` and `RuleName` | The rule that triggered the action. |
 | `RuleActionName` | The action, `Delete Data Part`. |
-| `Status` | `Succeeded`: the data part was deleted. `Failed`: the golden record could not be saved without the data part. `NotFound`: no data part matched, and nothing was deleted. `NotAllowed`: the data part cannot be deleted, for one of the reasons above, and nothing was deleted. |
+| `Status` | `Succeeded`: the data part was deleted. `Failed`: the golden record could not be saved without the data part. `NotFound`: no data part matched, or the golden record no longer existed, for example because it was merged into another golden record, and nothing was deleted. `NotAllowed`: the data part cannot be deleted, for one of the reasons above, and nothing was deleted. |
 | `Message` | Why the data part was not deleted, or confirmation that it was. |
 
 To read the audit log, call `GET /api/datapartdeletionauditlog` as a user that has access to the rule builder. The newest entries come first. You can filter the entries with the `entityId`, `ruleId` and `status` query parameters, and page through them with `page` (zero-based) and `take` (at most 500 entries).
