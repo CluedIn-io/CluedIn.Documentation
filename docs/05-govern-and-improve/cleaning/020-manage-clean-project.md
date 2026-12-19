@@ -122,7 +122,15 @@ In both cases, rules will be generated only if you made significant changes in t
 
 ![The Rules tab of a clean project with the Generate rules button and a generated rule for trainingcontact.jobTitle that is inactive]({{ "/assets/images/preparation/clean/manage-clean-project-6.png" | relative_url }})
 
-The rules from the clean projects are also stored in **Management** > **Rule Builder** > **Data Part Rules**. Note that the rule is initially inactive. To apply the rule to the records that will be loaded to CluedIn in future, activate the rule. This way, the values that correspond to the configuration parameters from the rule will be automatically fixed when the records are processed.
+The rules from the clean projects are also stored in **Management** > **Rule Builder** > **Data Part Rules**. Instead of being added to the root of the rules list, generated rules are placed in a folder for the clean project they came from:
+
+- The first time a clean project generates rules, CluedIn creates a folder named **Clean project - _project name_** (for example, **Clean project - Customer job titles**) and places the rules in it. If a folder with that name already contains other rules, for example because another clean project has the same name, the clean project's ID is added to the end of the folder name to keep the rules separate.
+
+- Rules that the same clean project generates later go into the folder that holds most of its earlier generated rules. If you renamed that folder, the new rules go into the renamed folder.
+
+You can move generated rules to another folder or rename the folder as you would for any other rule. Rules that you create manually are not affected.
+
+Note that the rule is initially inactive. To apply the rule to the records that will be loaded to CluedIn in future, activate the rule. This way, the values that correspond to the configuration parameters from the rule will be automatically fixed when the records are processed.
 
 ![Diagram: after enabling rule generation and activating the rules, the same data issues in incoming data are fixed automatically during processing]({{ "/assets/images/preparation/clean/manage-clean-project-7.png" | relative_url }})
 
