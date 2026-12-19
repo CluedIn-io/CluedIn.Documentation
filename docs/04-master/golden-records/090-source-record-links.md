@@ -13,7 +13,7 @@ When a golden record gets its data through **Scheduled Ingest**, its **Overview*
 
 ## Prerequisites
 
-- The golden record must contain data that a Scheduled Ingest connection pulled into CluedIn. For golden records with no such data, the **Source Records** widget is not shown.
+- The golden record must contain data that a Scheduled Ingest connection pulled into CluedIn. For golden records with no such data, the **Source system records** widget is not shown.
 - The source's object must have a record URL. Salesforce objects, and HubSpot contacts, companies, deals, and tickets, have one. A custom source can define one with `recordUrl` on an object (see [Record URLs in custom sources](#record-urls-in-custom-sources)).
 - The ingestion endpoint's mapping must map the object's id column to a vocabulary key. A mapping created with the default settings does this.
 - For HubSpot, enter the account's **Hub ID** on the connection. You can find it in HubSpot's account menu, or in the URL of any HubSpot record. Without it, HubSpot records are listed but not linked.
@@ -22,9 +22,9 @@ When a golden record gets its data through **Scheduled Ingest**, its **Overview*
 
 1. Open the golden record. The **Overview** tab opens.
 
-1. In the **Source Records** widget, find the source record you want. Each entry shows the connection, the object, and the record's id in the source.
+1. In the **Source system records** widget, below **External references**, find the source record you want. Each entry shows the connection, the object, and the record's id in the source.
 
-    ![The Source Records widget of a golden record merged from HubSpot and Salesforce, with a link for the HubSpot company and one for the Salesforce account]({{ "/assets/images/golden-records/source-records-widget.png" | relative_url }})
+    ![The Source system records widget of a golden record merged from HubSpot and Salesforce, with a link for the HubSpot company and one for the Salesforce account]({{ "/assets/images/golden-records/source-records-widget.png" | relative_url }})
 
 1. Select the entry. The record opens in its source system in a new browser tab. You must be signed in to that system to see the record.
 
@@ -38,10 +38,13 @@ Nothing. The widget only displays links built from the record ids that Scheduled
     - the source's object has no record URL
     - a connection setting the link needs is empty, such as HubSpot's **Hub ID**
     - the ingestion endpoint's mapping doesn't map the object's id column
+    - an access policy hides the record's id from you, in which case the id is not shown either
 
-    ![The Source Records widget with the HubSpot entry showing No link available for this source, and a working Salesforce link]({{ "/assets/images/golden-records/source-records-widget-no-link.png" | relative_url }})
+    ![The Source system records widget with the HubSpot entry showing No link available for this source, and a working Salesforce link]({{ "/assets/images/golden-records/source-records-widget-no-link.png" | relative_url }})
 
-- **The Source Records widget isn't shown** – no Scheduled Ingest connection contributed data to this golden record. Data from other sources, such as files or ingestion endpoints you post to yourself, is not linked.
+- **Source system records could not be loaded** – CluedIn couldn't get the links. Reload the page; if the message stays, contact your administrator.
+
+- **The Source system records widget isn't shown** – no Scheduled Ingest connection contributed data to this golden record. Data from other sources, such as files or ingestion endpoints you post to yourself, is not linked.
 
 ## Record URLs in custom sources
 
