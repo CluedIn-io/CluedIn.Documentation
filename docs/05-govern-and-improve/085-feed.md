@@ -44,14 +44,14 @@ Use **Everything**, **Data arriving** and **Activity** to choose which items to 
 Rather than listing every record that was added or changed, the feed sums them up around the golden record they belong to. For example, when three people joined Microsoft and sent four emails, the feed shows one item:
 
 > 7 related records added or changed around **Microsoft**
-> - 4 new Mail records — through records associated to Microsoft
-> - 3 new Person records — associated to Microsoft
+> - 4 new Mail records — through records associated with Microsoft
+> - 3 new Person records — associated with Microsoft
 
 ![The feed, with a related records item for Contoso and one for Microsoft]({{ "/assets/images/governance/feed/feed-related-records.png" | relative_url }})
 
 A related records item:
 
-- **Counts the records below the golden record, two levels down.** These are the records that are related to it (its children, such as the people who work for an organization) and the records related to those (their children, such as the emails those people sent). The item says whether the records are associated to the golden record directly, through its related records, or both.
+- **Counts the records below the golden record, two levels down.** These are the records that are related to it (its children, such as the people who work for an organization) and the records related to those (their children, such as the emails those people sent). The item says whether the records are associated with the golden record directly, through its related records, or both.
 - **Counts per business domain.** Each business domain gets its own line, saying how many records are new that day and how many already existed and were updated.
 - **Lists the records behind each count.** Select **Show** to see the most recent records of a business domain, each linked to its golden record.
 - **Covers one day.** A golden record gets at most one item a day.
@@ -72,10 +72,8 @@ On a busy day, the feed reads at most the 2,000 most recently processed records.
 
 Select a person, a data source, a project, or a golden record on an item to show only what concerns them. A banner says what the feed shows. Select **Show everything** to see the whole feed again.
 
-To see only what happened around a golden record, select **Show only what happened around** *name* on its related records item. The feed then shows that golden record's related records items, day by day. Here, every record below the golden record counts, even on a day with only one.
+To see only what happened around a golden record, select **Show only what happened around** *name*, or the icon, on its related records item. The feed then shows that golden record's related records items, day by day. Here, every record below the golden record counts, even on a day with only one.
 
 ![The feed narrowed down to the records added and changed around Microsoft]({{ "/assets/images/governance/feed/feed-narrowed-to-golden-record.png" | relative_url }})
-
-You can also link to the feed narrowed down to a golden record: add `?entityId=` and the golden record's ID to the feed's address, for example `/me/feed?entityId=8c67298b-8e10-51c1-96ab-00e0e06cc414&entityName=Microsoft`. The `entityName` part is optional.
 
 When nothing happened around a golden record that has no related records, the feed says there's nothing to show for it.
