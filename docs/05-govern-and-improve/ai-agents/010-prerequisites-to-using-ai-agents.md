@@ -108,6 +108,42 @@ A deployment is a specific instance or configuration of an AI model hosted on a 
 
     The deployment is created, and you can proceed to configure the model endpoint.
 
+### Let Azure AI Foundry choose the model (Auto)
+
+Instead of picking one model for everything, you can let the [Azure AI Foundry model router](https://learn.microsoft.com/azure/foundry/openai/concepts/model-router) choose the model for each request. CluedIn tells the router what job each request is for, and the router picks a model that suits it.
+
+**To use Auto**
+
+1. Create a deployment as described in [Configure a deployment](#configure-a-deployment), and select an **Azure Open AI** platform.
+
+1. In the hint that appears below **Platform**, select **Use Auto**. This sets **Name** to `auto` and, if it is empty, **Display Name** to **Auto**.
+
+    You can also type the name yourself: `auto`, or the name of your own model router deployment in Azure AI Foundry. That name must start with `model-router`.
+
+    ![The Create pane for an AI deployment with an Azure OpenAI platform selected and the Let Azure AI Foundry choose the model hint with a Use Auto button]({{ "/assets/images/management/ai-agents/configure-a-deployment/create_deployment_auto_hint.png" | relative_url }})
+
+1. Enter the **Cost Per Input Token** and **Cost Per Output Token** as an average blended price. The model chosen, and so its price, changes from request to request, and CluedIn uses these values for AI spend.
+
+1. Select **Create**, and then [configure a model endpoint](#configure-a-model-endpoint) of type **Chat** for the deployment.
+
+**How CluedIn routes each job**
+
+| Router mode | Used for |
+|---|---|
+| `quality` | AI rules (including AI auto-approval of duplicates), audits, and the AI builders for rule formulas, reports, ingest sources and writeback targets. Their output is saved or executed. |
+| `cost` | External search and Rule Inspector explanations. These requests are short and frequent. |
+| `balanced` | Copilot, AI agents and everything else. |
+
+To override this for one endpoint, add these options to the endpoint's default options:
+
+- `routingMode` – `balanced`, `quality` or `cost`. This applies to every request through that endpoint.
+- `routingModels` – a list of model names, or a comma-separated string, that the router may choose from. For example, use it to allow only models approved by your organization.
+
+CluedIn's server log records the model that answered each request, for example `Azure AI Foundry model router auto routed AiRules (quality) to gpt-5.5-2026-04-24`.
+
+{:.important}
+Model router routing controls are a preview feature of Azure AI Foundry. The router uses Global Standard processing. It may drop optional parameters, such as temperature, that the chosen model does not support. The usable context window is that of the smallest model it can choose from. Azure charges a routing fee on top of the chosen model's price.
+
 ### Configure a model endpoint
 
 An endpoint is the address (URL) through which AI agents communicate with the deployed AI model. It serves as the access point for sending requests and receiving responses from the AI service. Typically, each deployment is associated with a unique endpoint, establishing a one-to-one mapping between them.
