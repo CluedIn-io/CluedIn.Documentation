@@ -124,7 +124,7 @@ In both cases, rules will be generated only if you made significant changes in t
 
 The rules from the clean projects are also stored in **Management** > **Rule Builder** > **Data Part Rules**. Instead of being added to the root of the rules list, generated rules are placed in a folder for the clean project they came from:
 
-- The first time a clean project generates rules, CluedIn creates a folder named **Clean project - _project name_** (for example, **Clean project - Customer job titles**) and places the rules in it.
+- The first time a clean project generates rules, CluedIn creates a folder named **Clean project - _project name_** (for example, **Clean project - Customer job titles**) and places the rules in it. If a folder with that name already exists, for example because another clean project has the same name, the clean project's ID is added to the end of the folder name to keep the folders separate.
 
 - Rules that the same clean project generates later go into the folder that holds its earlier generated rules. If you renamed that folder, the new rules go into the renamed folder.
 
