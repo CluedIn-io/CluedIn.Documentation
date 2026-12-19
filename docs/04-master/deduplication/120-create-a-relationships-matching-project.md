@@ -37,11 +37,11 @@ The project:
 | **Source business domain** | Required | One or more business domains whose records the project evaluates. | `/Person` |
 | **Target business domain** | Required | The business domain of the records to link to. | `/House` |
 | **Matching mode** | Required | **Pairwise** or **Householding**. | **Householding** |
-| **Minimum group size** | Householding only | The smallest number of records that share the same values to form a group. Groups with fewer records get no relationship. The minimum is 2. | `2` |
-| **Create the target record when none exists** | Householding only | When no existing target record matches a group, create one from the group's values. | On |
-| **Matching strategy** | Required | **Deterministic** (exact matches only), **Probabilistic** (matches above a confidence threshold), or **AI-assisted**. | **Deterministic** |
+| **Minimum group size** | Householding only | The smallest number of records that share the same values to form a group, from 1 to 1000. Groups with fewer records get no relationship. The default, 2, links only records that share their values with another record; 1 links every record. | `2` |
+| **Create the target record when none exists** | Householding only | When no existing target record matches a group, create one from the group's values. Off by default. | On |
+| **Matching strategy** | Required | **Deterministic** (exact matches only), **Probabilistic** (matches above a confidence threshold), or **AI-assisted** (Pairwise only). In Householding mode, the strategy only decides how a group is matched to an existing target record, and defaults to **Deterministic**. | **Deterministic** |
 | **Relationship edge type** | Required | The type of the relationship to create. | `/LivesAt` |
-| **Create relationships automatically** | Optional | Create the relationship as soon as a run finds an unambiguous match, instead of waiting for someone to approve it. | On |
+| **Create relationships automatically** | Optional | Create the relationship as soon as a run finds an unambiguous match, instead of waiting for someone to approve it. See [Verify the result](#verify-the-result) for which matches count as unambiguous. | On |
 
 Each rule:
 
@@ -57,14 +57,16 @@ Each rule:
 
 In Householding mode, each run:
 
-1. Reads the rule's source fields from every record in the source business domain. It applies the rule's normalization functions, trims the values, collapses repeated spaces, and ignores letter case. For example, `1 Main St`, `1 main st` and `1  MAIN ST` (with extra spaces) all belong to the same group.
+1. Reads the rule's source fields from every record in the source business domain. It applies the rule's normalization functions, trims the values, collapses repeated spaces, and ignores letter case. For example, `1 Main St`, `1 main st` and `1  MAIN ST` (with extra spaces) all belong to the same group. Records are grouped only when these values are equal: the rule's comparison function isn't used for grouping, only for finding an existing target record.
 1. Keeps only the groups that have at least the **minimum group size** records. A record that is missing a value the rule needs doesn't join any group under that rule.
-1. Finds the group's target record. The project first looks for an existing record in the target business domain that matches the rule, and then for a target record it created for the same values on an earlier run. If neither exists and **Create the target record when none exists** is on, it creates one, named after the group's values and with the values copied to the rule's target fields.
-1. Flags every record in the group as a match against that target record.
+1. Finds the group's target record. The project first looks for existing records in the target business domain that match the rule, using the rule's comparison function and the matching strategy. If more than one matches, the group is ambiguous: every record in it is flagged against each of them, and the matches wait for review. If none matches, the project looks for a target record it created for the same values on an earlier run. If neither exists and **Create the target record when none exists** is on, it creates one, named after the group's values and with the values copied to the rule's target fields.
+1. Flags every record in the group as a match against its target record.
 
 When a project has more than one rule, the rules are applied in order. A record joins at most one group: the first rule that puts it in a large enough group wins.
 
 Running the project again reuses the target records it created earlier, so it never creates a second House for the same address. A record that is alone with its values, or a run where no group is large enough, creates no relationships.
+
+If linking one group fails, for example because its target record can't be created, the run leaves that group's records unlinked and carries on with the other groups. If you cancel a run, it stops before its next group.
 
 ## Create a Relationships matching project
 
@@ -99,4 +101,4 @@ After a run completes, the **Review** tab shows how many records the run evaluat
 ![The matches a Householding run found and approved automatically](/assets/images/management/deduplication/relationships-matching/householding-review.png)
 
 {:.note}
-**Create relationships automatically** only approves unambiguous matches. In Householding mode, every record in a group counts as unambiguous. In Pairwise mode, a match is unambiguous when it is the only target record that qualifies for the source record, or the one the AI picked when several qualified. Every other match waits on the **Review** tab for someone to approve it.
+**Create relationships automatically** only approves unambiguous matches: the record has exactly one target record that qualifies. A Householding group that matches more than one existing target record, and a Pairwise match the AI picked among several, still wait for review. So does any match for a pair of records that was already approved, rejected or reverted in an earlier run, so a run never undoes a reviewer's decision. Every match that isn't approved automatically waits on the **Review** tab for someone to approve it.
