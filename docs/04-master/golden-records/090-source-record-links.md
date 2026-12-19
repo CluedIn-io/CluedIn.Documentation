@@ -22,7 +22,7 @@ When a golden record gets its data through **Scheduled Ingest**, its **Overview*
 
 1. Open the golden record. The **Overview** tab opens.
 
-1. In the **Source system records** widget, below **External references**, find the source record you want. Each entry shows the connection, the object, and the record's id in the source.
+1. In the **Source system records** widget, below **External references**, find the source record you want. Each entry shows the logo of the connection's ingestion endpoint, the connection, the object, and the record's id in the source. The logo is the one set on the endpoint's data source in **Ingestion** > **Sources**. When none is set, the source's own logo is shown.
 
     ![The Source system records widget of a golden record merged from HubSpot and Salesforce, with a link for the HubSpot company and one for the Salesforce account]({{ "/assets/images/golden-records/source-records-widget.png" | relative_url }})
 
