@@ -8,7 +8,7 @@ content_type: concept
 redirect_from: ["/governance/data-quality-dashboard"]
 source_path: docs/070-governance/030-data-quality-dashboard.md
 tags: ["governance", "data quality", "metrics", "accuracy", "completeness", "connectivity", "relevance", "consistency", "currentness", "iso 25012", "business domains", "ai agents", "trust center", "provenance", "explainability", "human accountability", "thresholds"]
-last_modified: 2026-10-15
+last_modified: 2026-12-19
 ---
 
 ## On this page
@@ -62,6 +62,55 @@ Every metric tile, on the Overview tab and in the Trust Center, lets you set a t
 
 {:.note}
 A threshold of 0, or no threshold set, means the metric has no target configured — no badge is shown and it's never flagged as below target.
+
+## Fixing the records behind a metric
+
+Select a metric tile to open its detail page. Below the trend chart, **Entities used for calculation** lists the golden records the metric was calculated over, **lowest score first**, so the records pulling the metric down are always at the top.
+
+The **Why it is below 100%** column explains, in the metric's own terms, what is holding each record back. Hover over it to see every affected key or property.
+
+| Metric | What the explanation shows |
+|---|---|
+| Completeness | The vocabulary keys that have no value, or that none of the record's properties are mapped to a vocabulary |
+| Accuracy | The properties whose values differ between versions of the record |
+| Consistency | The keys on which sources disagree, and how many of them agree |
+| Relevance | The untrusted vocabularies the record's properties are mapped to |
+| Explainability | The properties that aren't mapped to a vocabulary key |
+| Currentness | How many days ago the record last changed, against the expected refresh interval |
+| Connectivity | That the record has no relationships to other records |
+| Provenance | How many of the record's data parts have no known source |
+| Approval | How many of the record's data parts took effect without approval |
+
+![The Completeness records list, lowest score first, with the missing vocabulary keys for each record and the bulk fix toolbar]({{ "/assets/images/governance/data-quality-dashboard/metric-records-list.png" | relative_url }})
+
+**To fix records in bulk**
+
+1. Select the records you want to fix, or select **Select all below 100%**.
+2. Select the fix for that metric:
+
+    - **Completeness** – **Fill missing values in Clean** opens the **Create clean project** panel already filled in: a project name, a filter matching exactly the selected records, and the missing vocabulary keys as the columns to edit. Review it, then create the project and fill in the values. To fill the values from an external source instead, select **Add an enricher**.
+    - **Accuracy** – **Review differing values in Clean** does the same for the properties whose versions disagree.
+    - **Consistency** – **Resolve disagreements in Clean** does the same for the keys the sources disagree on.
+    - **Explainability** – **Map properties with AI** starts an AI session that maps the unmapped properties to vocabulary keys.
+
+    The count on the button is the number of selected records the fix can actually change. Records with nothing of that kind to fix are left out. A Clean project can be created for up to 100 records at a time.
+
+    ![The Create clean project panel, pre-filled with a project name and one filter rule per selected record]({{ "/assets/images/governance/data-quality-dashboard/metric-records-clean-panel.png" | relative_url }})
+
+3. For every metric, **Recalculate** reprocesses the selected records so their scores are recalculated straight away.
+
+Connectivity, Currentness, Relevance, Provenance, and Approval can't be fixed by editing values, so for these metrics the fix button is disabled. Hover over it to see what to do instead, for example adding a relationship in the source mapping or with a rule.
+
+![The Connectivity records list with the fix button disabled and a tooltip explaining how to fix connectivity instead]({{ "/assets/images/governance/data-quality-dashboard/metric-records-no-fix.png" | relative_url }})
+
+**While a fix is being processed**
+
+After you start a fix, a banner shows how many of the records have been updated so far, and each affected record shows a **Recalculation pending** badge. A record counts as updated once it has been reprocessed since the fix started, even if its score didn't change. Select **Refresh** to check again, or close the banner to stop tracking the fix. The banner is kept for that metric and business domain or source while you leave the page, for example to work in the Clean project. It disappears by itself once every record has been updated.
+
+![The records list showing the Recalculating banner with Refresh and a close button, and Recalculation pending badges on each record]({{ "/assets/images/governance/data-quality-dashboard/metric-records-pending.png" | relative_url }})
+
+{:.note}
+A record's own score updates as soon as it has been reprocessed. The metric's overall score on the dashboard updates the next time the metrics jobs run. To update it straight away, see [Recalculating metrics manually](#recalculating-metrics-manually).
 
 ## Quality by Business Domain
 
