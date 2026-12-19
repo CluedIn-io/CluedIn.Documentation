@@ -24,7 +24,7 @@ A target system often refuses a value that means the right thing but is in the w
 ## Prerequisites
 
 - An **AI chat endpoint** in your organization, under **AI endpoints**. The same endpoint can serve other AI features.
-- Permission to edit Scheduled Writeback (Consume export targets, Consultant or above).
+- Permission to edit Scheduled Writeback (Consume export targets, Consultant or above). Previewing a writeback that resolves values with AI needs the same permission, because the preview calls the AI endpoint.
 - A Scheduled Writeback connection and a writeback whose field mapping sends the value, for example **Country** from `organization.address.countryName`.
 
 ## Turn on Resolve with AI for a field
@@ -67,7 +67,9 @@ Correct the golden record or add a value mapping, then select **Try again**. The
 
 ### The AI endpoint can't be reached
 
-The records fail rather than being rejected, and show under **Records that failed** in the run history. The next run tries them again. After 20 records fail in a row, the run stops.
+This includes the endpoint timing out. The records fail rather than being rejected, and show under **Records that failed** in the run history. The next run tries them again, including records you asked to try again. After 20 records fail in a row, the run stops.
+
+A preview still shows the records, with their values as they are, and says why the values weren't resolved.
 
 ### A run reaches its limit of values resolved with AI
 
@@ -75,7 +77,7 @@ A run resolves at most 500 distinct values with AI. When it reaches that limit, 
 
 ### The AI endpoint was deleted
 
-The run fails with "The AI endpoint that resolves values no longer exists. Choose another one." Edit the writeback: the builder asks you to choose the AI endpoint again, and **Preview** and **Save** stay unavailable until you do.
+Approved changes, deletes, and records that need no AI are still sent. The run fails when it reaches a record whose values need resolving, with "The AI endpoint that resolves values no longer exists. Choose another one." Edit the writeback: the builder asks you to choose the AI endpoint again, and **Preview** and **Save** stay unavailable until you do.
 
 ## What this changes
 
