@@ -93,7 +93,7 @@ The **Why it is below 100%** column explains, in the metric's own terms, what is
     - **Consistency** – **Resolve disagreements in Clean** does the same for the keys the sources disagree on.
     - **Explainability** – **Map properties with AI** starts an AI session that maps the unmapped properties to vocabulary keys.
 
-    The count on the button is the number of selected records the fix can actually change. Records with nothing of that kind to fix are left out.
+    The count on the button is the number of selected records the fix can actually change. Records with nothing of that kind to fix are left out. A Clean project can be created for up to 100 records at a time.
 
     ![The Create clean project panel, pre-filled with a project name and one filter rule per selected record]({{ "/assets/images/governance/data-quality-dashboard/metric-records-clean-panel.png" | relative_url }})
 
@@ -105,9 +105,9 @@ Connectivity, Currentness, Relevance, Provenance, and Approval can't be fixed by
 
 **While a fix is being processed**
 
-After you start a fix, a banner shows how many of the records have been updated so far, and each affected record shows a **Recalculation pending** badge. A record counts as updated once it has been reprocessed since the fix started, even if its score didn't change. Select **Refresh** to check again, or **Dismiss** to hide the banner. The banner is kept while you leave the page, for example to work in the Clean project, and disappears by itself once every record has been updated.
+After you start a fix, a banner shows how many of the records have been updated so far, and each affected record shows a **Recalculation pending** badge. A record counts as updated once it has been reprocessed since the fix started, even if its score didn't change. Select **Refresh** to check again, or close the banner to stop tracking the fix. The banner is kept for that metric and business domain or source while you leave the page, for example to work in the Clean project. It disappears by itself once every record has been updated.
 
-![The records list showing the Recalculating banner with Refresh and Dismiss, and Recalculation pending badges on each record]({{ "/assets/images/governance/data-quality-dashboard/metric-records-pending.png" | relative_url }})
+![The records list showing the Recalculating banner with Refresh and a close button, and Recalculation pending badges on each record]({{ "/assets/images/governance/data-quality-dashboard/metric-records-pending.png" | relative_url }})
 
 {:.note}
 A record's own score updates as soon as it has been reprocessed. The metric's overall score on the dashboard updates the next time the metrics jobs run. To update it straight away, see [Recalculating metrics manually](#recalculating-metrics-manually).
