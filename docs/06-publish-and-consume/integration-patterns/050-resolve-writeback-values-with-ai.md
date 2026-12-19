@@ -50,10 +50,10 @@ Select **Preview** to run the writeback as a dry run on the first matching golde
 
 Each run records what the AI did. Open the writeback's run history:
 
-- The run's result counts the records with values resolved by AI, for example *5 created, 1 rejected, 3 with values resolved by AI*.
-- **Values resolved with AI** lists each value once per run: the target field, the golden record value, what was sent (or **Not resolved**), how many records had it, and the AI's reason.
+- The run's result says how many of its records had values resolved by AI, after what happened to them, for example *5 created, 1 rejected (3 with values resolved by AI)*. Those records are already counted as created, updated, waiting for approval or rejected, so the number in brackets isn't added to the others.
+- **Values resolved with AI** lists each value once per run: the target field, the golden record value, what it was **Resolved to** (or **Not resolved**), how many records had it, and the AI's reason. When the writeback requires approval, a resolved value waits for approval rather than being sent straight away.
 
-![Runs of a writeback: the run created 5 records, rejected 1 and resolved values of 3, and the Values resolved with AI table lists United Kingdom to GB, Atlantis not resolved, Denmark to DK and Sweden to SE, each with the reason](/assets/images/publish/writeback-ai/run-history-resolutions.png)
+![Runs of a writeback: the run created 5 records and rejected 1, 3 of them with values resolved by AI, and the Values resolved with AI table lists United Kingdom resolved to GB, Atlantis not resolved, Denmark to DK and Sweden to SE, each with the reason](/assets/images/publish/writeback-ai/run-history-resolutions.png)
 
 ## If something goes wrong
 
@@ -69,9 +69,13 @@ Correct the golden record or add a value mapping, then select **Try again**. The
 
 The records fail rather than being rejected, and show under **Records that failed** in the run history. The next run tries them again. After 20 records fail in a row, the run stops.
 
+### A run reaches its limit of values resolved with AI
+
+A run resolves at most 500 distinct values with AI. When it reaches that limit, it stops at the next record that needs new values, and the run reports "Resolved 500 values with AI, the most one run does; the next run carries on from there." Records aren't rejected for this, and nothing is skipped: the next run starts from that record.
+
 ### The AI endpoint was deleted
 
-The run fails with "The AI endpoint that resolves values no longer exists. Choose another one." Edit the writeback and choose another endpoint.
+The run fails with "The AI endpoint that resolves values no longer exists. Choose another one." Edit the writeback: the builder asks you to choose the AI endpoint again, and **Preview** and **Save** stay unavailable until you do.
 
 ## What this changes
 
