@@ -63,10 +63,12 @@ To keep the feed readable:
 - When a golden record's related records are already counted in a bigger item the same day, they are left out as a separate item. For example, the emails Satya Nadella sent are counted in the Microsoft item, so Satya Nadella doesn't get an item of their own.
 - At most 20 related records items are shown a day, the biggest first.
 
-Related records only count relations between golden records. They don't include the relations CluedIn keeps for its own bookkeeping, such as the location a record was created at, or shadow records, or infrastructure and provider records.
+Related records only count relations between golden records. They don't include the relations CluedIn keeps for its own bookkeeping, such as the location a record was created at, or deleted, shadow, infrastructure or provider records, also when one sits between the golden record and the record.
+
+You only see the records you have access to. A record two levels down only counts when you can also see a record in between it and the golden record.
 
 {:.note}
-On a busy day, the feed reads at most the 2,000 most recently processed records. When there are more, the item says that its counts only cover the most recent records.
+On a busy day, the feed reads at most the 2,000 most recently processed records, and at most 100,000 relations below a golden record. When there are more, the item says that its counts only cover part of the records.
 
 ## Narrowing the feed down
 
