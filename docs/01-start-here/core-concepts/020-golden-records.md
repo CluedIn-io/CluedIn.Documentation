@@ -172,7 +172,7 @@ In CluedIn, you can find a golden record using [search](/master/search). The gol
 
 The available tabs include:
 
-- **Overview** – view general information about the golden record, including important properties, vocabularies, sources, tags, aliases, and other summary information.
+- **Overview** – view general information about the golden record, including important properties, vocabularies, sources, tags, aliases, and other summary information. For data pulled in by Scheduled Ingest, it also links to the records in the source systems. For more information, see [Source record links](/master/golden-records/source-record-links).
 
 - **Properties** – view and edit the properties of the golden record. You can also mark important properties as favourites, set a preview image, and edit multiple properties in one transaction.
 
