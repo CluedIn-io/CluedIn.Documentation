@@ -29,3 +29,15 @@ This section covers the following areas:
 
 - [Reference information about rule's actions](/govern/rules/rules-reference) – find information about the actions associated with each type of rule.
 
+- [Setting deadlines for approval requests](/govern/rules/approval-deadlines) – make held changes overdue, remind and escalate to approvers, and expire requests nobody decides.
+
+- [Reviewing the approval report](/govern/rules/approval-report) – see how fast approval requests are decided, and where they wait.
+
+- [Approval for record operations](/govern/rules/approval-for-record-operations) – require approval to create, delete or merge records, or to change their relationships, not only to edit field values.
+
+- [Configuring approval levels and combining approval rules](/govern/rules/approval-levels-and-combined-rules) – require any, all or a number of approvers on a level, run levels in parallel, and combine the levels of several matching rules.
+
+- [Deciding, returning and withdrawing approval requests](/govern/rules/approval-decisions) – approve some fields and reject others, ask the requester for changes, send a request back a level, withdraw a request, and decide many requests at once.
+
+- [Delegating approvals while you are out of office](/govern/rules/approval-delegation) – let a colleague decide your approval requests for a period.
+
