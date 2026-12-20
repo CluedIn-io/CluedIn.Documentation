@@ -83,6 +83,16 @@ The **Why it is below 100%** column explains, in the metric's own terms, what is
 
 ![The Completeness records list, lowest score first, with the missing vocabulary keys for each record and the bulk fix toolbar]({{ "/assets/images/governance/data-quality-dashboard/metric-records-list.png" | relative_url }})
 
+Above the list, three cards help you decide what to fix first:
+
+- **Score distribution** – how many records fall in each 10% score range. Select a bar to list only the records in that range. Select it again to clear the filter.
+- **Top gaps** – the most common reasons records lose score, such as a vocabulary key that is missing on many records, with the number of records affected. They are worked out from up to 100 of the lowest-scoring records. Select a reason to list only its records and select them all, ready for a bulk fix.
+- **Impact of fixing the selection** – the metric's current value and how high it could go if the selected records were fixed to 100%. This is an upper bound, because a fix may not close every gap.
+
+To narrow the list, search by record name, or use the **Business domain or source**, **Score**, and **Reason** filters above it. Choosing a business domain or source also updates the three cards for it.
+
+![The Completeness records list filtered to the records missing dqdemo.employees, with the score distribution, top gaps, and an impact estimate of 62.5% to 78.8% for the 6 selected records]({{ "/assets/images/governance/data-quality-dashboard/metric-records-insights.png" | relative_url }})
+
 **To fix records in bulk**
 
 1. Select the records you want to fix, or select **Select all below 100%**.
