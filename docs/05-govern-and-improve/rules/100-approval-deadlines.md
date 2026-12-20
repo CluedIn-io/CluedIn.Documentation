@@ -22,6 +22,8 @@ An approval rule's **Require Approval** action holds a change to a golden record
 - **escalate** a request that waits too long to extra approvers;
 - **expire** a request nobody decides, either rejecting it or leaving it open.
 
+The deadlines apply to every request the action holds: field changes, and new records, deletions, merges and relationship changes alike.
+
 Every clock runs **per approval level**. It starts when a request reaches a level, and starts again from zero when the request moves to its next level. Reminders and escalation always go to the approvers of the level the request is waiting on.
 
 ## Set the deadlines of a Require Approval action
@@ -34,7 +36,7 @@ Every clock runs **per approval level**. It starts when a request reaches a leve
     |---|---|
     | **Due after (hours)** | The request shows an **Overdue** badge once its current level has waited this long. Until then it shows when it is due. |
     | **Remind every (hours)** | The approvers of the current level get a reminder, in CluedIn and by email, at this interval until they decide. The first reminder is sent one interval after the level started. |
-    | **Escalate after (hours)** | Once the current level has waited this long, the **Escalation approvers** are added as extra approvers of that level and notified, in CluedIn and by email. They can then approve or reject the request like any other approver of the level. A request is escalated at most once per level, and the escalation approvers are not carried over to the next level. |
+    | **Escalate after (hours)** | Once the current level has waited this long, the **Escalation approvers** are added as extra approvers of that level and notified, in CluedIn and by email. They can then approve or reject the request. On a level that needs all or a number of its approvers, an escalation approver's approval completes the level by itself. A request is escalated at most once per level, and the escalation approvers are not carried over to the next level. |
     | **Escalation approvers** | The users and roles to escalate to, chosen with the same picker as the approvers of a level. The requester is never added, even when they are one of them. |
     | **Expire after (hours)** and **On expiry** | What happens once the current level has waited this long without a decision. **Reject the request** rejects it with the reason *Expired after N hours*, exactly as if an approver had rejected it, and tells the requester. **Do nothing** leaves it open. |
 
