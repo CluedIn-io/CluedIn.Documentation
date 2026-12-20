@@ -29,3 +29,7 @@ This section covers the following areas:
 
 - [Reference information about rule's actions](/govern/rules/rules-reference) – find information about the actions associated with each type of rule.
 
+- [Setting deadlines for approval requests](/govern/rules/approval-deadlines) – make held changes overdue, remind and escalate to approvers, and expire requests nobody decides.
+
+- [Reviewing the approval report](/govern/rules/approval-report) – see how fast approval requests are decided, and where they wait.
+
