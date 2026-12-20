@@ -99,6 +99,19 @@ The **Why it is below 100%** column explains, in the metric's own terms, what is
 
 3. For every metric, **Recalculate** reprocesses the selected records so their scores are recalculated straight away.
 
+**To fill missing values with AI**
+
+For Completeness, AI can propose the missing values for you, inferred from each record's other values. For example, it can propose a website from an email address, or a country from a city. This uses the AI provider configured for Copilot in your organization.
+
+1. Select up to 50 records, or select **Select all below 100%**.
+2. Select **Fill with AI**. A banner shows that AI is working on the records. You can keep working on the page while it does.
+3. When the proposals are ready, **Review AI proposals** opens. It lists each record, the vocabulary key, and the proposed value. AI leaves out a value it can't infer with reasonable confidence.
+4. Every proposal is selected to start with. Select **Approve all** to save them all, or clear the ones you don't want and select **Approve selected**. Select **Discard** to save nothing.
+
+Approved values are saved the same way as editing a golden record's properties, so the change is recorded in the record's history and can be reverted. If changes to golden records go through an approval workflow in your organization, the values are sent for approval instead. You need the Consultant role or higher for Metrics to ask AI for proposals, and permission to edit the records to save them.
+
+![The Review AI proposals window, listing each record, the vocabulary key, and the proposed value, with Approve all and Discard]({{ "/assets/images/governance/data-quality-dashboard/metric-records-ai-review.png" | relative_url }})
+
 Connectivity, Currentness, Relevance, Provenance, and Approval can't be fixed by editing values, so for these metrics the fix button is disabled. Hover over it to see what to do instead, for example adding a relationship in the source mapping or with a rule.
 
 ![The Connectivity records list with the fix button disabled and a tooltip explaining how to fix connectivity instead]({{ "/assets/images/governance/data-quality-dashboard/metric-records-no-fix.png" | relative_url }})
