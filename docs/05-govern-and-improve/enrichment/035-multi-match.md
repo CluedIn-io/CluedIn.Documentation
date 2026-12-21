@@ -103,7 +103,7 @@ When AI comparison is enabled for the enricher, the matches table also shows a *
 
 ## Process all matches
 
-To process matches for all enriched records, select the More menu next to Enriched records. If you apply a filter, the action affects only the enriched records that match that filter.
+To process matches for all enriched records, select the More menu next to Enriched records. If you [filter enriched records](#filter-enriched-records) by status or enter text in **Search enriched record**, the action affects only the enriched records that the list shows, including those on other pages.
 
 ![Animation: opening the More menu next to Enriched records and processing all matches, after which the records and candidates show Rejected]({{ "/assets/images/preparation/enricher/multi-match/multi-match-bulk-process.gif" | relative_url }})
 {: .documentation-screenshot}
@@ -126,8 +126,8 @@ Purging permanently deletes matches from the **Matches** tab, so they no longer 
 
 1. Review what will be purged, and then select **Confirm**.
 
-   - If no status filter is selected, the matches of every enriched record are purged, including the records that the text in **Search enriched record** hides.
-   - If you [filter enriched records](#filter-enriched-records) by status, only the matches of the enriched records with the selected statuses are purged. The text in **Search enriched record** is not applied.
+   - If no status filter is selected and **Search enriched record** is empty, the matches of every enriched record are purged.
+   - If you [filter enriched records](#filter-enriched-records) by status or enter text in **Search enriched record**, only the matches of the enriched records that the list shows are purged, including those on other pages.
    - In both cases, enriched records that have records in **Preview** are skipped.
 
    ![Purge confirmation: Are you sure you want to purge all matches? It says that enriched records with records in Preview are skipped]({{ "/assets/images/preparation/enricher/multi-match/multi-match-purge-confirm.png" | relative_url }})
