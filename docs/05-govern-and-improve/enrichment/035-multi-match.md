@@ -136,9 +136,11 @@ Purging permanently deletes matches from the **Matches** tab, so they no longer 
 
 To purge the matches of a single enriched record, select the **More** menu next to that record in the **Enriched records** list, select **Purge matches**, and then select **Confirm**. Only that record's matches are purged, whatever status filter is selected.
 
-Purging deletes only the matches. Data that approved or auto-selected matches already added to golden records is kept; to remove it, [revoke](#review-matches) those matches before purging. Purged matches cannot be restored, but enriching the records again can produce new matches. Each purge that deletes matches is recorded in the enricher's audit log.
+Purging deletes only the matches. Purged matches cannot be restored, but enriching the records again can produce new matches. Each purge that deletes matches is recorded in the enricher's audit log.
 
-You can't purge matches while matches of the enricher are being approved, rejected, or revoked for all enriched records; wait for that process to finish.
+You can purge matches only when the enricher's **Preview** tab has no records. Approved and auto-selected matches send their records to **Preview**, so once any match has been approved, **Purge matches** is unavailable until those records are removed from **Preview**. This prevents purging the matches behind data that is already in your golden records.
+
+You also can't purge matches while matches of the enricher are being approved, rejected, or revoked for all enriched records; wait for that process to finish.
 
 {:.note}
 **Purge matches** is available only to users who can edit the enricher, that is, users with at least the Consulted access level for the **Enrichment** claim. See [Claims](/administer/users-and-roles/claims).
