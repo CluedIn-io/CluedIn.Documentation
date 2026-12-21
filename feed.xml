@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <title>CluedIn Documentation</title>
     <link href="https://documentation.cluedin.net"/>
-    <updated>2026-12-15T06:09:32+00:00</updated>
+    <updated>2026-12-21T10:35:45+00:00</updated>
     <author>
         <name>CluedIn</name>
     </author>
@@ -474,24 +474,6 @@
     </entry>
     
     <entry>
-        <title>Data sources</title>
-        <link href="https://documentation.cluedin.net/ingest/data-sources" />
-        <id>https://documentation.cluedin.net/ingest/data-sources</id>
-        <updated>2023-11-07T00:00:00+00:00</updated>
-        <summary>
-        
-        Data sources.
-        
-        
-        A data source is where records come from.
-        
-        
-        Tags: integration, data sources.
-        
-        </summary>
-    </entry>
-    
-    <entry>
         <title>Connectors</title>
         <link href="https://documentation.cluedin.net/ingest/connectors" />
         <id>https://documentation.cluedin.net/ingest/connectors</id>
@@ -505,6 +487,24 @@
         
         
         Tags: integration, crawlers.
+        
+        </summary>
+    </entry>
+    
+    <entry>
+        <title>Data sources</title>
+        <link href="https://documentation.cluedin.net/ingest/data-sources" />
+        <id>https://documentation.cluedin.net/ingest/data-sources</id>
+        <updated>2023-11-07T00:00:00+00:00</updated>
+        <summary>
+        
+        Data sources.
+        
+        
+        A data source is where records come from.
+        
+        
+        Tags: integration, data sources.
         
         </summary>
     </entry>
