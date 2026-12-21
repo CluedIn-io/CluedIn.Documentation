@@ -130,16 +130,27 @@ Purging permanently deletes matches from the **Matches** tab, so they no longer 
    - If you [filter enriched records](#filter-enriched-records) by status, only the matches of the enriched records with the selected statuses are purged. The text in **Search enriched record** is not applied.
    - In both cases, enriched records that have records in **Preview** are skipped.
 
-   ![Purge confirmation: Are you sure you want to purge all matches?]({{ "/assets/images/preparation/enricher/multi-match/multi-match-purge-confirm.png" | relative_url }})
+   ![Purge confirmation: Are you sure you want to purge all matches? It says that enriched records with records in Preview are skipped]({{ "/assets/images/preparation/enricher/multi-match/multi-match-purge-confirm.png" | relative_url }})
    {: .documentation-screenshot}
 
-   The purge runs in the background, and a progress bar next to **Enriched records** shows how it is going. You can keep working on the page while it runs. When it finishes, a message tells you that the purge is done and that enriched records with records in **Preview** were skipped, and the purged records disappear from the **Enriched records** list.
+   The purge runs in the background, and a progress bar next to **Enriched records** shows how it is going. You can keep working on the page while it runs.
+
+   ![Progress bar next to Enriched records showing Purging matches 0%]({{ "/assets/images/preparation/enricher/multi-match/multi-match-purge-progress.png" | relative_url }})
+   {: .documentation-screenshot}
+
+   When it finishes, a message tells you that the purge is done and that enriched records with records in **Preview** were skipped, and the purged records disappear from the **Enriched records** list.
+
+   ![Message: Purge finished. Enriched records that have records in Preview were skipped.]({{ "/assets/images/preparation/enricher/multi-match/multi-match-purge-finished.png" | relative_url }})
+   {: .documentation-screenshot}
 
 To purge the matches of a single enriched record, select the **More** menu next to that record in the **Enriched records** list, select **Purge matches**, and then select **Confirm**. Only that record's matches are purged, whatever status filter is selected. This purge runs immediately, and a message shows how many matches were purged.
 
 Purging deletes only the matches. Purged matches cannot be restored, but enriching the records again can produce new matches. Each purge that deletes matches is recorded in the enricher's audit log.
 
-Enriched records that have records in the enricher's **Preview** tab are skipped. Approved and auto-selected matches send their records to **Preview**, and purging those matches would leave the data in your golden records without the matches that brought it. A purge of all or filtered matches purges the other enriched records and skips those ones. For a single enriched record, **Purge matches** is unavailable until its records are deleted from **Preview**. To purge the matches of a skipped record, delete its records from **Preview**, and then purge again.
+Enriched records that have records in the enricher's **Preview** tab are skipped. Approved and auto-selected matches send their records to **Preview**, and purging those matches would leave the data in your golden records without the matches that brought it. A purge of all or filtered matches purges the other enriched records and skips those ones. For a single enriched record, **Purge matches** is unavailable until its records are deleted from **Preview**; point to it to see why. To purge the matches of a skipped record, delete its records from **Preview**, and then purge again.
+
+![More menu of an enriched record with Purge matches unavailable, and the tooltip: This enriched record has records in Preview. Delete them from Preview to purge its matches.]({{ "/assets/images/preparation/enricher/multi-match/multi-match-purge-record-preview.png" | relative_url }})
+{: .documentation-screenshot}
 
 You also can't purge matches while matches of the enricher are being approved, rejected, revoked, or purged for all enriched records, and you can't approve, reject, or revoke all matches while they are being purged; wait for that process to finish.
 
