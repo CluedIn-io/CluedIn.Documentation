@@ -25,7 +25,7 @@ Nothing changes until you apply a suggestion. Use this to find rules and placeme
 ## Prerequisites
 
 - The **Recommendations** feature flag is turned on for your organization in **Administration** > **Feature Flags** ([Feature flags](/administer/feature-flags)). It is an Alpha feature and is off by default. While it is off, the workload shows none of the buttons on this page.
-- An AI model is set up. The check uses the model deployment chosen in the Copilot settings, or else the first chat model endpoint. See [Configure AI settings](/govern/ai-agents/prerequisites-to-using-ai-agents#configure-ai-settings).
+- An AI model is set up. The check uses the AI endpoint chosen in the Copilot settings. See [Configure AI settings](/govern/ai-agents/prerequisites-to-using-ai-agents#configure-ai-settings).
 - Your instance uses the SQL search store. With the Elasticsearch search store, the check fails with "Check with AI needs the SQL search store."
 - Your access to the claim of the area that a suggestion changes ([Claims](/administer/users-and-roles/claims)): **Rule Builder** for rule suggestions, **Hierarchies** for placements.
 
@@ -92,8 +92,8 @@ The suggestions belong to the business domain, not to one record: every golden r
 
 | Message | What it means | What to do |
 |--|--|--|
-| No AI model is set up. Add one before checking with AI. | No model endpoint is configured. | Set up a model, then check again. See [Configure AI settings](/govern/ai-agents/prerequisites-to-using-ai-agents#configure-ai-settings). |
-| The AI model chosen in the Copilot settings can't be found. Choose another one. | The chosen model endpoint was deleted. | Choose another one in the Copilot settings. |
+| No AI model is set up. Add one before checking with AI. | No AI endpoint is chosen in the Copilot settings. | Choose one, then check again. See [Configure AI settings](/govern/ai-agents/prerequisites-to-using-ai-agents#configure-ai-settings). |
+| The AI model chosen in the Copilot settings can't be found. Choose another one. | The chosen AI endpoint was deleted. | Choose another one in the Copilot settings. |
 | Check with AI needs the SQL search store. | The instance uses the Elasticsearch search store. | Check with AI isn't available on this instance. |
 | This record has no values that AI may look at. | The golden record's keys are all empty or restricted by an access policy. | Check another golden record of the business domain. |
 | The record's business domain changed. Check it again. | The record moved to another business domain while the check was waiting. | Select **Check with AI** again. |
