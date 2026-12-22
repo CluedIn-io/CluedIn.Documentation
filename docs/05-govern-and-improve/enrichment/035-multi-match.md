@@ -162,7 +162,7 @@ To purge the matches of a skipped record, [revoke](#review-matches) its approved
 {:.important}
 Enrichment that is already running when you purge can still add matches after the purge finishes. If matches come back right after a purge, wait for the enrichment to finish and purge again.
 
-You also can't purge matches while matches of the enricher are being approved, rejected, revoked, or purged for all enriched records, and you can't approve, reject, or revoke all matches while they are being purged; wait for that process to finish.
+You also can't purge matches while matches of the enricher are being approved, rejected, revoked, or purged for all enriched records, and you can't approve, reject, or revoke matches, whether all of them or only some, while they are being purged; wait for that process to finish.
 
 {:.note}
 **Purge all** is available only to users who can edit the enricher, that is, users with at least the Consulted access level for the **Enrichment** claim. See [Claims](/administer/users-and-roles/claims).
