@@ -50,7 +50,7 @@ Nothing changes until you apply a suggestion. Use this to find rules and placeme
 
     ![The Turn on the rule? dialog, with Not now and Turn on and reprocess, over the golden record page]({{ "/assets/images/microsoft-integration/fabric/ai-suggestions/golden-record-turn-on.png" | relative_url }})
 
-The suggestions belong to the business domain, not to one record: every golden record of the domain shows the same ones.
+The suggestions belong to the business domain, not to one record: every golden record of the domain shows the same ones. Each check looks at one record's values, so checking another record can add suggestions. The ones already waiting stay until you apply or dismiss them.
 
 ## Get placement suggestions for a hierarchy
 
@@ -69,7 +69,8 @@ The suggestions belong to the business domain, not to one record: every golden r
 
 - **Rule suggestions**: the golden record's values, how the values of each key are shaped across up to 500 records of the business domain, and the domain's existing rules. It suggests only actions that trim spaces, change case, change date formats or use a regular expression. A rule that an existing rule already covers is not suggested.
 - **Placement suggestions**: up to 40 records of the hierarchy's business domain that aren't in it, with their names, addresses and relations, and the hierarchy's top levels.
-- Keys that have an access policy are never sent to the model.
+- Keys restricted by an access policy that can apply to the business domain are not sent to the model. An existing rule that uses such a key is left out too.
+- You only see placement suggestions for records that your access lets you see.
 - If nothing it would look at has changed since the last check, **Check with AI** doesn't ask the model again, and the suggestions stay as they are.
 
 ## Verify the result
@@ -82,9 +83,9 @@ The suggestions belong to the business domain, not to one record: every golden r
 
 ## What this changes
 
-- **Check with AI** only stores suggestions. A suggestion from an earlier check that the new check doesn't repeat is removed.
+- **Check with AI** only stores suggestions. On a golden record, a new check adds to the suggestions already waiting. On a hierarchy, it replaces them: an earlier suggestion that the new check doesn't repeat is removed.
 - **Create rule** creates a processing rule, turned off, so it changes no golden records until it is turned on. **Update rule** changes an existing rule, which applies to records from its next processing onwards. Undo either in **Rule builder**.
-- **Accept** places the record in the hierarchy's draft, like adding it by hand: **Undo** takes it out until you publish.
+- **Accept** places the record in the hierarchy's draft, like adding it by hand: until you publish, **Undo** takes it out and brings the suggestion back to the list, and **Redo** places it again.
 - **Dismiss** is permanent for that suggestion. A check never suggests it again.
 
 ## If something goes wrong
@@ -92,8 +93,12 @@ The suggestions belong to the business domain, not to one record: every golden r
 | Message | What it means | What to do |
 |--|--|--|
 | No AI model is set up. Add one before checking with AI. | No model endpoint is configured. | Set up a model, then check again. See [Configure AI settings](/govern/ai-agents/prerequisites-to-using-ai-agents#configure-ai-settings). |
+| The AI model chosen in the Copilot settings can't be found. Choose another one. | The chosen model endpoint was deleted. | Choose another one in the Copilot settings. |
 | Check with AI needs the SQL search store. | The instance uses the Elasticsearch search store. | Check with AI isn't available on this instance. |
+| This record has no values that AI may look at. | The golden record's keys are all empty or restricted by an access policy. | Check another golden record of the business domain. |
+| The record's business domain changed. Check it again. | The record moved to another business domain while the check was waiting. | Select **Check with AI** again. |
 | The AI model couldn't suggest anything this time. Try again. | The model's answer failed or couldn't be read. | Select **Check with AI** again. |
 | The check stopped before it finished. Try again. | A check ran for more than 10 minutes without finishing, for example because the server restarted. | Select **Check with AI** again. |
 | This suggestion no longer fits what it would change. | The rule or the data changed after the suggestion was made, so it was removed. | Select **Check with AI** for fresh suggestions. |
+| The rule changed after this was suggested. Check with AI again. | Someone edited the rule that the suggestion would update, so the suggestion was removed. | Select **Check with AI** for fresh suggestions. |
 | Someone else decided this recommendation first. | Another user applied or dismissed it at the same time. | No action needed. |
