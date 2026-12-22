@@ -49,6 +49,8 @@ If an enricher returns only one match for a golden record, that match does not a
 
    Rejecting or revoking a candidate also removes that candidate's data from the **Preview** tab.
 
+   Removing that data doesn't start a new enrichment of the golden record, so the same candidates don't come straight back for review. To look for new candidates for the record, [trigger enrichment](/govern/enrichment/add-enricher#trigger-enrichment).
+
 {:.note}
 Only enrichers with **Allow Select Multiple Matches** enabled in their settings allow multiple candidates for the same golden record to be selected.
 
@@ -128,9 +130,9 @@ Purging permanently deletes matches from the **Matches** tab, so they no longer 
 
    - If no status filter is selected and **Search enriched record** is empty, the matches of every enriched record are purged.
    - If you [filter enriched records](#filter-enriched-records) by status or enter text in **Search enriched record**, only the matches of the enriched records that the list shows are purged, including those on other pages.
-   - In both cases, enriched records that have records in **Preview** are skipped.
+   - In both cases, enriched records that have approved matches or records in **Preview** are skipped.
 
-   ![Purge confirmation: Are you sure you want to purge all matches? It says that enriched records with records in Preview are skipped]({{ "/assets/images/preparation/enricher/multi-match/multi-match-purge-confirm.png" | relative_url }})
+   ![Purge confirmation: Are you sure you want to purge all matches? It says that enriched records with approved matches or records in Preview are skipped]({{ "/assets/images/preparation/enricher/multi-match/multi-match-purge-confirm.png" | relative_url }})
    {: .documentation-screenshot}
 
    The purge runs in the background, and a progress bar next to **Enriched records** shows how it is going. You can keep working on the page while it runs.
@@ -138,19 +140,24 @@ Purging permanently deletes matches from the **Matches** tab, so they no longer 
    ![Progress bar next to Enriched records showing Purging matches 0%]({{ "/assets/images/preparation/enricher/multi-match/multi-match-purge-progress.png" | relative_url }})
    {: .documentation-screenshot}
 
-   When it finishes, a message tells you that the purge is done and that enriched records with records in **Preview** were skipped, and the purged records disappear from the **Enriched records** list.
+   When it finishes, a message tells you that the purge is done and that enriched records with approved matches or records in **Preview** were skipped, and the purged records disappear from the **Enriched records** list.
 
-   ![Message: Purge finished. Enriched records that have records in Preview were skipped.]({{ "/assets/images/preparation/enricher/multi-match/multi-match-purge-finished.png" | relative_url }})
+   ![Message: Purge finished. Enriched records that have approved matches or records in Preview were skipped.]({{ "/assets/images/preparation/enricher/multi-match/multi-match-purge-finished.png" | relative_url }})
    {: .documentation-screenshot}
 
 To purge the matches of a single enriched record, select the **More** menu next to that record in the **Enriched records** list, select **Purge all**, and then select **Confirm**. Only that record's matches are purged, whatever status filter is selected. This purge runs immediately, and a message shows how many matches were purged.
 
-Purging deletes only the matches. Purged matches cannot be restored, but enriching the records again can produce new matches. Each purge that deletes matches is recorded in the enricher's audit log.
+Purging deletes only the matches; it doesn't change golden records. Purged matches cannot be restored. They don't come back on their own: only a new enrichment of the records can produce matches again, for example when you [trigger enrichment](/govern/enrichment/add-enricher#trigger-enrichment) or when a golden record changes. Each purge that deletes matches is recorded in the enricher's audit log.
 
-Enriched records that have records in the enricher's **Preview** tab are skipped. Approved and auto-selected matches send their records to **Preview**, and purging those matches would leave the data in your golden records without the matches that brought it. A purge of all or filtered matches purges the other enriched records and skips those ones. For a single enriched record, **Purge all** is unavailable until its records are deleted from **Preview**; point to it to see why. To purge the matches of a skipped record, delete its records from **Preview**, and then purge again.
+Enriched records that have approved or auto-selected matches, or records in the enricher's **Preview** tab, are skipped. The data of an approved match is in **Preview** and in your golden records, and purging the match would leave that data there without the match that brought it. A purge of all or filtered matches purges the other enriched records and skips those ones. For a single enriched record, **Purge all** is unavailable while it has approved matches or records in **Preview**; point to it to see why.
 
-![More menu of an enriched record with Purge all unavailable, and the tooltip: This enriched record has records in Preview. Delete them from Preview to purge its matches.]({{ "/assets/images/preparation/enricher/multi-match/multi-match-purge-record-preview.png" | relative_url }})
+To purge the matches of a skipped record, [revoke](#review-matches) its approved matches first. Revoking removes their data from **Preview** and from the golden record without starting a new enrichment, so the matches don't come back. Once the records are gone from **Preview**, purge again. Deleting the records from **Preview** yourself isn't enough: it doesn't remove their data from the golden record.
+
+![More menu of an enriched record with Purge all unavailable, and the tooltip: This enriched record has approved matches. Revoke them first to purge its matches.]({{ "/assets/images/preparation/enricher/multi-match/multi-match-purge-record-approved.png" | relative_url }})
 {: .documentation-screenshot}
+
+{:.important}
+Enrichment that is already running when you purge can still add matches after the purge finishes. If matches come back right after a purge, wait for the enrichment to finish and purge again.
 
 You also can't purge matches while matches of the enricher are being approved, rejected, revoked, or purged for all enriched records, and you can't approve, reject, or revoke all matches while they are being purged; wait for that process to finish.
 
