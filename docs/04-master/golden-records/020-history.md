@@ -9,7 +9,7 @@ content_type: concept
 redirect_from: ["/key-terms-and-features/golden-records/history", "/user-interface/history"]
 source_path: docs/110-key-terms-and-features/golden-records/020-history.md
 tags: ["golden record history"]
-last_modified: 2026-11-26
+last_modified: 2026-12-23
 ---
 
 ## On this page
@@ -170,12 +170,14 @@ When you point to a node or a row in the expanded lineage, that source's line, n
 
 The version details panel shows:
 
-- **Versions from source** – that source's versions as numbered steps, with the current one filled in. For more than nine versions, the steps in between are collapsed, and you can use **Jump to version** to open any version. Under the steps, a status line tells you how long after the previous version this one arrived, and whether it still supplies current values or has been superseded.
+- **Versions from source** – that source's versions as numbered steps, with the current one filled in. Select the source name to open the source's details page in a new tab. If you don't have permission to view the source, the name is locked instead. Versions made by hand have no source to open. For more than nine versions, the steps in between are collapsed, and you can use **Jump to version** to open any version. Under the steps, a status line tells you how long after the previous version this one arrived, and whether it still supplies current values or has been superseded.
 - **Changes** – a table of each field, its action (**Added**, **Updated**, or **Removed**), and the value before and after. Switch **Previous version** to **Golden record now** to compare this version's values with the current golden record instead.
 - **Joined sources** – for merges only, the records that were merged. **Undo merge** opens the deduplication project the merge came from, where you can undo it.
 - **Metadata** and **Technical details** – collapsed by default.
 
 ![The version details panel: numbered versions from the source, the status line, and the Changes table]({{ "/assets/images/golden-records/history-v2/version-details.png" | relative_url }})
+
+![The version details panel with the source name HiBob Employees shown as a link after Versions from]({{ "/assets/images/golden-records/history-v2/version-source-link.png" | relative_url }})
 
 From the panel, select **Copy link to this version** to share a link that opens this version directly, or **Open source record** to see the data part's properties.
 
