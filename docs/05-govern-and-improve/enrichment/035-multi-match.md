@@ -64,7 +64,9 @@ When an enrichment run leaves new candidates for review, CluedIn adds a notifica
 - Select **Review matches** in the notification to open the **Matches** tab of the enricher.
 - Only users who can process the enricher's matches receive the notification: users with the **Integration** > **Enrichment** claim at the **Consulted** access level or higher. For more information, see [Claims](/administer/users-and-roles/claims).
 
-Auto-selected candidates do not create a notification by themselves: when an enrichment run auto-selects all candidates, there is nothing to review and no notification is added. The notification is shown in the notification center; it is not sent by email.
+When an enrichment run auto-selects all candidates and no enriched records need review, CluedIn adds a separate notification with the **Auto-selected** status that shows how many enriched records were auto-selected. There is also only one of these notifications per enricher: later runs update it without alerting you again. If records need review later, you still get the notification about the review.
+
+The notifications are shown in the notification center; they are not sent by email.
 
 For more information about the notification center, see [Notifications](/administer/ui-configuration/notifications).
 
