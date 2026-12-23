@@ -50,6 +50,20 @@ You can filter the groups of duplicates using the **Min matches – Max matches*
 
 ![Animation: sorting groups of duplicates by the Name and Number of matches columns and adjusting the Min matches to Max matches slider]({{ "/assets/images/management/deduplication/sorting-and-filtering.gif" | relative_url }})
 
+You can also narrow down the groups using the filters above the list:
+
+- **Search clusters** – groups whose name contains the text you enter.
+
+- **All statuses** – groups in one or more [statuses](/master/deduplication/deduplication-reference#group-statuses).
+
+- **Any confidence** – groups with at least the selected match confidence.
+
+- **All sources** – groups with at least one golden record that contains data from one of the selected sources. The list offers only the sources that occur in the groups of this project.
+
+![Matches tab with the source filter open, listing the sources found in the groups of duplicates]({{ "/assets/images/management/deduplication/filter-matches-by-source.png" | relative_url }})
+
+The filters work together: a group must meet all of them to be displayed. To remove a filter, clear its selection. **Export** includes only the groups that match the current filters. Bulk actions such as **Approve all** ignore the filters and apply to the whole project.
+
 **Generate matches for multiple projects at once**
 
 From the list of deduplication projects, you can select multiple projects and generate matches for all of them at once, instead of opening each project individually.
