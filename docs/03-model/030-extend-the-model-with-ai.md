@@ -90,7 +90,7 @@ Records from different business domains that have the same identifier become one
 | What you see | What to do |
 |--|--|
 | *This needs an AI endpoint* | Set an endpoint for Copilot under **Administration** > **AI**. |
-| *AI endpoint did not answer within 5 minutes* or *gave no usable answer* | Check the endpoint under **Administration** > **AI**, then try again. Nothing was changed. |
+| *AI endpoint did not finish answering within 15 minutes* or *gave no usable answer* | Check that the endpoint is available and fast enough under **Administration** > **AI**, then try again. Nothing was changed. |
 | *Nothing was changed*, followed by a reason | The model changed after the preview was made, or you don't have the access that is needed. Resolve the reason, then ask for suggestions again. |
 | *Not everything succeeded* | Read the failed steps, resolve the cause and select **Try again**. Steps that succeeded are kept. |
 | *Another change to the global data model is still being applied* | Wait for that change to finish. Only one change can be applied at a time. |
