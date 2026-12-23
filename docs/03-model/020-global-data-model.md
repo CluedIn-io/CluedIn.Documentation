@@ -7,7 +7,7 @@ permalink: /model/global-data-model
 content_type: how-to
 redirect_from: ["/governance/global-data-model"]
 tags: ["governance", "data model", "ontology", "business domains", "relationships"]
-last_modified: 2026-09-24
+last_modified: 2026-12-23
 ---
 
 ## On this page
@@ -160,6 +160,8 @@ You can review whether:
 - Edge directions and edge types make sense.
 - Important domains are unexpectedly disconnected.
 - New sources have introduced business concepts or relationships that were not previously part of the model.
+
+If relationships are missing, or several business domains describe the same thing, you can [extend the model with AI](/model/extend-the-model-with-ai) from this page.
 
 ### Identify highly connected domains
 
