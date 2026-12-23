@@ -14,7 +14,7 @@ last_modified: 2026-12-23
 - TOC
 {:toc}
 
-After your data is mapped, use the two AI actions on the [Global Data Model](/model/global-data-model) page to improve the model without editing each mapping. **Suggest relationships** finds relationships that are missing between your data sets. **Remodel** finds business domains that describe the same thing, such as User, Employee and Team member, and moves them to one.
+After your data is mapped, use the two AI actions in the **Actions** menu on the [Global Data Model](/model/global-data-model) page to improve the model without editing each mapping. **Suggest relationships** finds relationships that are missing between your data sets. **Remodel** finds business domains that describe the same thing, such as User, Employee and Team member, and moves them to one.
 
 Both actions show a preview first. Nothing changes until you approve it.
 
@@ -35,7 +35,10 @@ To remodel, you also need to own the vocabularies that change, or have *Accounta
 ## Suggest relationships
 
 1. Go to **Governance** > **Global Data Model**.
-1. Select **Suggest relationships**. CluedIn compares the values of mapped columns with the primary identifiers of your other data sets, and the AI names the matches that are real relationships. Relationships that already exist are left out.
+1. Select **Actions** > **Suggest relationships**. CluedIn compares the values of mapped columns with the primary identifiers of your other data sets, and the AI names the matches that are real relationships. Relationships that already exist are left out.
+
+    ![The open Actions menu on the Global Data Model page, with Suggest relationships, Remodel and Sync with Microsoft Fabric Ontology]({{ "/assets/images/governance/gdm-actions-menu.png" | relative_url }})
+
 1. Review each suggestion. It shows the column that holds the reference, the data set it refers to and the share of values that match.
 
     ![The Suggest relationships preview with two suggestions, Employee to Company and User to Company, each with a relationship type field and 100% of values matching]({{ "/assets/images/governance/gdm-suggest-relationships.png" | relative_url }})
@@ -48,7 +51,7 @@ CluedIn adds the approved relationships to the mappings of their source data set
 ## Remodel business domains
 
 1. Go to **Governance** > **Global Data Model**.
-1. Select **Remodel**.
+1. Select **Actions** > **Remodel**.
 1. Optional: Choose the **Business domains to consolidate** and the **Target business domain**. The target can be an existing business domain or a new name. Leave a field empty to let the AI choose.
 1. Select **Suggest changes**.
 1. Review the preview. For each consolidation it shows:
@@ -67,7 +70,7 @@ CluedIn adds the approved relationships to the mappings of their source data set
 
 The panel lists each step as **Done** or **Failed** while the change is applied. The change is finished when the panel shows **Completed**. By then the data sets have been processed again.
 
-You can close the panel while the change is applied. A notification tells you how it ended.
+You can close the panel or leave the page while the change is applied. A notification on the Global Data Model page tells you how it ended. If the panel shows **Status unknown**, the page lost contact with the server and the change may still be running. Select **Check again**.
 
 ![The Remodel panel after a successful run, with every step marked Done]({{ "/assets/images/governance/gdm-remodel-done.png" | relative_url }})
 
