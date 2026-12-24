@@ -29,7 +29,7 @@ Microsoft Fabric does not accept lineage from other systems. CluedIn's lineage i
 | Where | When it appears | What the graph shows |
 | --- | --- | --- |
 | Ingestion endpoint | The endpoint was onboarded from Microsoft Fabric. | The Fabric table the endpoint reads, the Fabric items upstream of it, the streams that export the endpoint's records, and the Fabric items those streams write to. |
-| Stream | The stream's export target is the [OneLake connector](/publish/export-targets/onelake-connector) or the [Open Mirroring connector](/publish/export-targets/openmirroring-connector). | The ingestion endpoints whose records the stream exports and the Fabric tables they read, the Fabric item the stream writes to, and the Fabric items downstream of it. |
+| Stream | The stream's export target is the [OneLake connector](/publish/export-targets/onelake-connector) or the [Open Mirroring connector](/publish/export-targets/openmirroring-connector). | The ingestion endpoints whose records the stream exports, the Fabric tables they read, and the Fabric item the stream writes to. The graph ends there. |
 | OneLake Catalog | You open an item in the OneLake Catalog explorer. | The Fabric items upstream and downstream of the item, the ingestion endpoints that read from it, and the streams that export to it. |
 
 ## How CluedIn links ingestion endpoints to streams
@@ -58,7 +58,7 @@ A golden record knows which data source its data came from, but not which ingest
 
 1. Select the **Fabric lineage** tab.
 
-    The graph starts at the Fabric tables of the ingestion endpoints that feed the stream. It continues through the stream to the Fabric item that the export target writes to.
+    The graph starts at the Fabric tables of the ingestion endpoints that feed the stream. It continues through the stream to the Fabric item that the export target writes to, and ends there. To see what uses that item in Fabric, such as pipelines and reports, [view the lineage of the item](#view-the-lineage-of-a-onelake-catalog-item) in the OneLake Catalog.
 
     ![Fabric lineage tab of a stream, linking the Sales Lakehouse to the contacts endpoint, the endpoint to the stream, and the stream to the CluedInMirror mirrored database]({{ "/assets/images/microsoft-integration/fabric/fabric-lineage-stream.png" | relative_url }})
 
