@@ -100,6 +100,8 @@ The vocabulary key mapping is executed on the clue level, so the **History** of 
 
 When you try to use a vocabulary key that is mapped to another vocabulary key, a prompt will inform you of the mapping.
 
+You can also map core vocabulary keys, such as `user.email`. The values are then stored under the key you map to, so built-in features that read the core key by name no longer find them for those records. You can't map a part of a composite key, such as `user.mobileNumber-Country`, on its own.
+
 ![Rule filter using the mapped key crm.contact.email, with a warning icon and a prompt showing that it maps to shared.contact.email]({{ "/assets/images/management/data-catalog/map-vocabulary-key-2.png" | relative_url }})
 
 Throughout the system, the following guidelines are applied to mapped vocabulary keys:
