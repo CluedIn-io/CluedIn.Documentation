@@ -7,7 +7,7 @@ nav_order: 50
 permalink: /solutions/fabric/use-ai-suggestions-in-the-fabric-workload
 content_type: how-to
 tags: ["fabric", "ai", "rules", "hierarchies"]
-last_modified: 2026-12-22
+last_modified: 2026-12-24
 ---
 
 ## On this page
@@ -67,7 +67,7 @@ The suggestions belong to the business domain, not to one record: every golden r
 
 ## What the AI looks at
 
-- **Rule suggestions**: the golden record's values, how the values of each key are shaped across up to 500 records of the business domain, and the domain's existing rules. It suggests only actions that trim spaces, change case, change date formats or use a regular expression. A rule that an existing rule already covers is not suggested.
+- **Rule suggestions**: the golden record's values, how the values of each key are shaped across up to 500 records of the business domain, and the domain's existing rules. It suggests only actions that trim spaces, change case, change date formats or use a regular expression. A rule that an existing rule already covers is not suggested. Because people who can't see that golden record can see the suggestions, a suggestion that quotes one of its values in full is not kept, unless many records share the value.
 - **Placement suggestions**: up to 40 records of the hierarchy's business domain that aren't in it, with their names, addresses and relations, and the hierarchy's top levels.
 - Keys restricted by an access policy that can apply to the business domain are not sent to the model. An existing rule that uses such a key is left out too.
 - You only see placement suggestions for records that your access lets you see.
@@ -83,7 +83,7 @@ The suggestions belong to the business domain, not to one record: every golden r
 
 ## What this changes
 
-- **Check with AI** only stores suggestions. On a golden record, a new check adds to the suggestions already waiting. On a hierarchy, it replaces them: an earlier suggestion that the new check doesn't repeat is removed.
+- **Check with AI** only stores suggestions. On a golden record, a new check adds to the suggestions already waiting. On a hierarchy, it removes an earlier suggestion that it doesn't repeat, but only when the check looked at that record again, the record has been placed since, or the suggested parent is no longer in the hierarchy.
 - **Create rule** creates a processing rule, turned off, so it changes no golden records until it is turned on. **Update rule** changes an existing rule, which applies to records from its next processing onwards. Undo either in **Rule builder**.
 - **Accept** places the record in the hierarchy's draft, like adding it by hand: until you publish, **Undo** takes it out and brings the suggestion back to the list, and **Redo** places it again.
 - **Dismiss** is permanent for that suggestion. A check never suggests it again.
@@ -101,4 +101,5 @@ The suggestions belong to the business domain, not to one record: every golden r
 | The check stopped before it finished. Try again. | A check ran for more than 10 minutes without finishing, for example because the server restarted. | Select **Check with AI** again. |
 | This suggestion no longer fits what it would change. | The rule or the data changed after the suggestion was made, so it was removed. | Select **Check with AI** for fresh suggestions. |
 | The rule changed after this was suggested. Check with AI again. | Someone edited the rule that the suggestion would update, so the suggestion was removed. | Select **Check with AI** for fresh suggestions. |
+| A rule that does this already exists. | Someone created a rule with the same effect after the suggestion was made, so the suggestion was removed. | No action needed. |
 | Someone else decided this recommendation first. | Another user applied or dismissed it at the same time. | No action needed. |
