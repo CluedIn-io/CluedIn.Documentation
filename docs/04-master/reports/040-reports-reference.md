@@ -14,9 +14,9 @@ The parameters, columns, statuses and export formats of the [Reports](/master/re
 
 | Report | One row per | Golden records it covers | Parameters |
 |---|---|---|---|
-| Merge report | Record of each golden record | Made of two or more records | Rule, Business domain, Minimum sources |
-| Before and after report | Property of each golden record | All, or only those made of several records | Rule, Business domain, Vocabulary keys, Only show values that differ, Only golden records made of several records |
-| What records are merging | Golden record | Made of at least the minimum number of records | Rule, Business domain, Minimum records, Minimum sources |
+| Merge report | Record of each golden record | Made of two or more records | Business domain, Rule, Minimum sources |
+| Before and after report | Property of each golden record | All, or only those made of several records | Business domain, Rule, Vocabulary keys, Only show values that differ, Only golden records made of several records |
+| What records are merging | Golden record | Made of at least the minimum number of records | Business domain, Rule, Minimum records, Minimum sources |
 
 A rule selects golden records with its conditions only. Its actions are not run.
 

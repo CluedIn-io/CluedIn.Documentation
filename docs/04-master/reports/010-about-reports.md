@@ -16,7 +16,7 @@ To open it, select **Reports** in the main navigation. You can also find it in t
 
 ## Report templates
 
-A report template is a ready-made report. You choose its parameters, run it, and read or export the result. There are three.
+A report template is a ready-made report. You choose a business domain, and read or export the result. There are three.
 
 **Merge report.** This report explains how each golden record was built. It lists every record that makes up the golden record in the order it joined, along with the source it came from and the reason it merged. A record merges for one of these reasons:
 
@@ -39,9 +39,11 @@ Use this report to show the effect of mastering on your data.
 
 **What records are merging.** This report lists the golden records made of the most records from the most sources. Use it to find good examples of your data coming together, or to spot golden records that merged more than you expected.
 
-## Choosing the golden records with a rule
+## Choosing the golden records
 
-The merge, before and after, and what records are merging reports can be narrowed down with a [rule](/govern/rules). The report covers the golden records that match the rule's conditions, selected the same way the rule selects them when it runs. The rule's actions are not run, and nothing is changed. You can also narrow a report down by business domain, with or without a rule.
+The merge, before and after, and what records are merging reports only need a business domain. They show as soon as you open them, for every business domain until you choose one.
+
+If you want to, you can narrow them down further with a [rule](/govern/rules), under **More filters**. The report covers the golden records that match the rule's conditions, selected the same way the rule selects them when it runs. The rule's actions are not run, and nothing is changed.
 
 ## Custom reports
 
