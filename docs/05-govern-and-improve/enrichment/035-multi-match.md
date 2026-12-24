@@ -61,6 +61,7 @@ When an enrichment run leaves new candidates for review, CluedIn adds a notifica
 - The notification also shows how many enriched records were auto-selected and need no review, which is the same number that **Auto-selected** shows in the status filter.
 - The number of records that need review also goes down as you approve, reject, or revoke matches. When no records are left to review, the notification shows the **All reviewed** status instead of **Needs review**.
 - The count is updated about 30 seconds after the last change. While an enrichment run keeps adding candidates, it is updated at least every 2 minutes.
+- If you have read the notification and the number of records that need review then goes up, the notification becomes unread, moves to the top of the notification center, and alerts you again. If you have not read it yet, only the number changes.
 - Select **Review matches** in the notification to open the **Matches** tab of the enricher.
 - Only users who can process the enricher's matches receive the notification: users with the **Integration** > **Enrichment** claim at the **Consulted** access level or higher. For more information, see [Claims](/administer/users-and-roles/claims).
 
