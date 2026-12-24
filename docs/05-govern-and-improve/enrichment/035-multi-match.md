@@ -52,6 +52,25 @@ If an enricher returns only one match for a golden record, that match does not a
 {:.note}
 Only enrichers with **Allow Select Multiple Matches** enabled in their settings allow multiple candidates for the same golden record to be selected.
 
+## Get notified when matches need review
+
+When an enrichment run leaves new candidates for review, CluedIn adds a notification to the notification center so that you do not need to check the **Matches** tab to find out.
+
+- There is one notification per enricher. When more candidates arrive for the same enricher, CluedIn updates that notification instead of adding a new one.
+- The notification shows the name of the enricher and how many enriched records need review, which is the same number that **Needs review** and **Conflicted** show together in the [status filter](#filter-enriched-records).
+- The notification also shows how many enriched records were auto-selected and need no review, which is the same number that **Auto-selected** shows in the status filter.
+- The number of records that need review also goes down as you approve, reject, or revoke matches. When no records are left to review, the notification shows the **All reviewed** status instead of **Needs review**.
+- The count is updated about 30 seconds after the last change. While an enrichment run keeps adding candidates, it is updated at least every 2 minutes.
+- If you have read the notification and the number of records that need review then goes up, the notification becomes unread, moves to the top of the notification center, and alerts you again. If you have not read it yet, only the number changes.
+- Select **Review matches** in the notification to open the **Matches** tab of the enricher.
+- Only users who can process the enricher's matches receive the notification: users with the **Integration** > **Enrichment** claim at the **Consulted** access level or higher. For more information, see [Claims](/administer/users-and-roles/claims).
+
+When an enrichment run auto-selects all candidates and no enriched records need review, CluedIn adds a separate notification with the **Auto-selected** status that shows how many enriched records were auto-selected. There is also only one of these notifications per enricher: later runs update it without alerting you again. If records need review later, you still get the notification about the review.
+
+The notifications are shown in the notification center; they are not sent by email.
+
+For more information about the notification center, see [Notifications](/administer/ui-configuration/notifications).
+
 ## Enriched record statuses
 
 The status shown in the **Enriched records** list summarizes the statuses of all candidates for that record.
