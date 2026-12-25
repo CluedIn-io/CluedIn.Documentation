@@ -60,3 +60,28 @@ If a record is quarantined due to the [Schema Protection feature](/ingest/data-s
     - To reject specific records, select checkboxes in the first column for the needed records. You can also reject all records by selecting the checkbox in the first column header. Then, in the upper-right corner of the table, open the three-dot menu, and select **Reject**.
 
     Rejected records are removed from quarantine.
+
+## Process or reject all quarantined records
+
+You can process or reject the quarantined records of several data sets at once, without opening each data set. Use the **Data set records pending review** table, which you can find on the **Ingest** page and in **My Tasks**. The table includes up to 20 latest data sets.
+
+![The Data set records pending review table with the Process All and Reject All buttons above it]({{ "/assets/images/integration/additional-operations/quarantine-process-all-reject-all.png" | relative_url }})
+
+**To process or reject all quarantined records**
+
+1. In the **Data set records pending review** table, review the numbers in the **Quarantine** column.
+
+1. Above the table, select one of the following:
+
+    - **Process All** – to send all quarantined records of the data sets in the table to processing. The records are sent as they are, including any corrections you made on the **Quarantine** tab.
+
+    - **Reject All** – to remove all quarantined records of the data sets in the table from quarantine.
+
+1. Review the number of records and data sets that will be affected, and then confirm your choice.
+
+    When the action is complete, a message shows how many records were processed or rejected, and lists the data sets for which the action failed or was skipped.
+
+Records that require approval are not affected by these actions. If there are no quarantined records in the table, both buttons are unavailable.
+
+{:.note}
+**Process All** skips data sets with records that were quarantined because they have too many data parts. Open the **Quarantine** tab of such a data set and use **Retry** instead.
