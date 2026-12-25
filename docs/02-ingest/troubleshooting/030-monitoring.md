@@ -9,7 +9,7 @@ content_type: how-to
 redirect_from: ["/integration/additional-operations-on-records/monitoring"]
 source_path: docs/040-integration/additional-operations-on-records/070-monitoring.md
 tags: ["integration", "monitoring"]
-last_modified: 2025-02-04
+last_modified: 2026-12-25
 ---
 
 ## On this page
@@ -73,7 +73,13 @@ The **Overview** area contains general statistics about the records and queues d
 
 ### Ingestion reports
 
-The **Ingestion reposts** area contains information about each request sent to the specific ingestion endpoint in CluedIn. This information is presented in a table that consists of the following columns:
+The **Ingestion reports** area contains two tabs:
+
+- **Submissions** – information about each request sent to the ingestion endpoint.
+
+- **Global report** – the results of all requests added up. For details, see [Global report](#global-report).
+
+The information on the **Submissions** tab is presented in a table that consists of the following columns:
 
 - **ReceiptID** – unique identifier of a request. Each request you send to an ingestion endpoint in CluedIn, whether successful or not, has a unique receipt ID.
 
@@ -114,6 +120,20 @@ The **Ingestion reposts** area contains information about each request sent to t
     ![Remove records dialog with Remove records from temporary storage selected, DELETE typed to confirm, and the Remove records button]({{ "/assets/images/integration/additional-operations/monitoring-remove-records.png" | relative_url }})
 
     Once the records are removed, they will no longer be displayed when you select **View ingested records** for a specific request. The records removal mechanism is similar to the one described in [Remove records](/ingest/processing/remove-records), with the difference being that the article describes removing all records produced from the data set, while you have the option to remove records produced from a specific request that contributes to the data set.
+
+#### Global report
+
+The **Global report** tab shows what happened to the records of all submissions together, so you don't need to open the report of each one. It is not tied to a single submission.
+
+Use the list at the top of the tab to choose what the report covers:
+
+- **This data set** – all submissions of the current data set.
+
+- **All data sets** – all processed submissions across every data set. Submissions that have not been processed yet are not included.
+
+The report shows how many golden records were created and updated, and how many records were ignored, skipped, or quarantined. For the current data set, it also shows how many records were received and sent to processing. To get the latest numbers, select the refresh icon.
+
+![Global report tab for the current data set, showing the totals of all its submissions and a breakdown by outcome]({{ "/assets/images/integration/additional-operations/monitoring-global-report.png" | relative_url }})
 
 ### Ingestion anomalies
 

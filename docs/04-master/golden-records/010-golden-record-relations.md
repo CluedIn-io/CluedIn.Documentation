@@ -8,7 +8,7 @@ permalink: /master/golden-records/golden-record-relations
 content_type: how-to
 redirect_from: ["/key-terms-and-features/golden-records/golden-record-relations"]
 source_path: docs/110-key-terms-and-features/golden-records/010-golden-record-relations.md
-last_modified: 2025-05-20
+last_modified: 2026-12-25
 ---
 
 ## On this page
@@ -98,6 +98,22 @@ You can delete any direct relation of a golden record.
     ![Delete Edge panel on the Preview Edge step: root record PO-4100, target Industriestrasse 23, edge type /DeliversTo, with the Delete Edge button]({{ "/assets/images/golden-records/relations/delete-relations/Images/delete_edge_panel_preview_tab.png" | relative_url }})
 
 1. Confirm the deletion.
+
+**To delete a relation from a group**
+
+When a golden record has many similar relations, the graph shows the related records as one group. You can delete a single relation without expanding the group.
+
+1. On the **Relations** tab, select the group in the graph.
+
+    A pane opens with one row for each relation in the group.
+
+1. In the row of the relation that you want to delete, select the delete icon.
+
+1. To confirm your choice, enter _DELETE_, and then select **Confirm**.
+
+    The relation disappears from the list as soon as it is deleted. If the deletion fails, an error message appears and the relation stays in the list.
+
+    ![List of the relations in a group with a delete icon in each row, and a Relation deleted message]({{ "/assets/images/golden-records/relations/delete-relations/Images/delete_grouped_relation.png" | relative_url }})
 
 ## View relations between golden records
 
