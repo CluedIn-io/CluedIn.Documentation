@@ -129,7 +129,7 @@ Use the list at the top of the tab to choose what the report covers:
 
 - **This data set** – all submissions of the current data set.
 
-- **All data sets** – all processed submissions across every data set. Submissions that have not been processed yet are not included.
+- **All data sets** – all processed submissions across every data set. Submissions that have not been processed yet are not included. This is a total over time, so it still counts submissions whose records or data set were removed later.
 
 The report shows how many golden records were created and updated, and how many records were ignored, skipped, or quarantined. For the current data set, it also shows how many records were received and sent to processing. To get the latest numbers, select the refresh icon.
 
