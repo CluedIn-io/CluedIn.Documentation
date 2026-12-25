@@ -139,7 +139,7 @@ If you have the required permissions to the data source and you are among the ow
 
 To track the records that require your approval, on the navigation pane, go to **Home** > **My Tasks**. Here, you will find two tables:
 
-- **Data set records pending review** – this table allows you to track the number of records per data set that are in quarantine or require approval. The table contains information about the data sources for which you are the owner.
+- **Data set records pending review** – this table allows you to track the number of records per data set that are in quarantine or require approval. The table contains information about the data sources for which you are the owner. You can also [process or reject all quarantined records](/ingest/troubleshooting/quarantine#process-or-reject-all-quarantined-records) from this table.
 
     ![The Data set records pending review table on My Tasks, listing a data set with counts in the Quarantine and Requires approval columns]({{ "/assets/images/integration/additional-operations/source-record-approval-data-set.png" | relative_url }})
 
