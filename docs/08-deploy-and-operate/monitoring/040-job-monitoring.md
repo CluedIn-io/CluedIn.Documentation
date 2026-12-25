@@ -8,7 +8,7 @@ permalink: /operate/monitoring/job-monitoring
 content_type: how-to
 redirect_from: ["/management/job-monitoring"]
 tags: ["management", "monitoring", "jobs", "operations"]
-last_modified: 2026-09-24
+last_modified: 2026-12-25
 ---
 
 ## On this page
@@ -178,6 +178,19 @@ For example, a deduplication project can create jobs to:
 These executions can appear in Monitoring with the relevant project as the job kind or source.
 
 This provides a single operational view instead of requiring administrators to visit every module independently to understand what work has run.
+
+## Monitor ingest runs
+
+Each run of an ingest endpoint appears as a job, and its name tells you how it started:
+
+- **Scheduled ingest: \<endpoint\>** – the run started on the endpoint's schedule.
+- **Ingest: \<endpoint\>** – a user started the run with **Run now**.
+
+The link next to the name opens the ingest connection, where you change the schedule. To see only these jobs, set the kind filter to **Ingest Connection**.
+
+If a run failed, hover over its **Failed** status to see why. To stop a run that is still going on, select **Cancel** in **Active jobs**. Records that the run already read are kept.
+
+Runs started by a webhook event are not listed here. You can find them on the ingest connection.
 
 ## Use Monitoring for troubleshooting
 
