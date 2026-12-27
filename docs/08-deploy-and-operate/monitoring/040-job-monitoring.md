@@ -8,7 +8,7 @@ permalink: /operate/monitoring/job-monitoring
 content_type: how-to
 redirect_from: ["/management/job-monitoring"]
 tags: ["management", "monitoring", "jobs", "operations"]
-last_modified: 2026-12-25
+last_modified: 2026-12-27
 ---
 
 ## On this page
@@ -181,7 +181,9 @@ This provides a single operational view instead of requiring administrators to v
 
 ## Monitor ingest runs
 
-Each run of an ingest endpoint appears as a job, and its name tells you how it started:
+To see which ingest endpoints run on a schedule, go to **Management** > **Jobs** > **Manage jobs**. The **Scheduled ingest** table lists each endpoint with its schedule, last run, and next run, even before its first run. Endpoints that are set to **Manual only** are not listed. You need access to the ingest connections to see the table.
+
+In **Active jobs** and **History**, each run of an ingest endpoint appears as a job, and its name tells you how it started:
 
 - **Scheduled ingest: \<endpoint\>** – the run started on the endpoint's schedule.
 - **Ingest: \<endpoint\>** – a user started the run with **Run now**.
