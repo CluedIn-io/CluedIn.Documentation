@@ -27,9 +27,11 @@ To find all the identifiers that uniquely represent a golden record in the syste
 
 ![Animation: a Code of conduct record links through a Related to edge to a shadow entity identified by johns@foobar.com]({{ "/assets/images/key-terms-and-features/codes-1.gif" | relative_url }})
 
-The **View Identifiers** panel lists identifiers in a table, with a **Source** column showing an icon for the system the identifier came from.
+The **Entity identifiers** panel shows the primary identifier first, and then all identifiers grouped by the source they came from. An identifier that comes from a data set shows the name of that data set.
 
-![The Entity Identifiers panel showing the primary identifier and an Identifiers table with Source, Identifier Type and Value columns]({{ "/assets/images/key-terms-and-features/codes-identifiers-table.png" | relative_url }})
+To copy an identifier, select the copy icon next to it. By default, the panel shows only the value of each identifier. To see and copy whole identifiers, including the business domain and the origin, turn on **Raw values**.
+
+![The Entity identifiers panel of the foobar organization: its primary identifier, and three identifiers from the source CluedIn with a copy icon each]({{ "/assets/images/key-terms-and-features/identifiers-panel.png" | relative_url }})
 
 The identifiers are divided into two sections:
 
