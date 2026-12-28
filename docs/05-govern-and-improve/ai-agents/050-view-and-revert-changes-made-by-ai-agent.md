@@ -55,9 +55,26 @@ You can view the list of all golden records that an AI agent modified, as well a
         {:.important}
         In the **Value** column, you can view the new property value that the record received after the AI agent made the changes. If you want to view the values both before and after the changes, use the **History** tab.
 
+## See why a value changed
+
+When the current value of a property comes from an AI agent, you can see why the agent changed it.
+
+1. Open the golden record, and then go to the **Properties** tab.
+
+1. In the **Source** column of the property, select **Why?**.
+
+    The pane shows the old and the new value, the reason the agent gave, its prompt and model, and who approved the change.
+
+1. To see everything the agent did in that run, select the link to the run. See [See what an AI agent did in a run](/govern/ai-agents/see-what-an-ai-agent-did-in-a-run).
+
+{:.note}
+You need access to AI agents to see this link. It is shown for property values, and not for tags.
+
 ## Revert changes made by an AI agent
 
 You can revert the following changes made by an AI agent:
+
+- All changes made in one run.
 
 - All changes made as part of a specific job.
 
@@ -106,3 +123,21 @@ You can revert the following changes made by an AI agent:
         ![Node pane for the AI agent's record with the Delete button highlighted in the upper-right corner]({{ "/assets/images/management/ai-agents/revert-changes-made-by-ai-agents/delete_data_part_from_topology.png" | relative_url }})
 
         Then, confirm that you want to revert the changes.
+
+### Undo one run
+
+You can undo a run from the pane described in [See why a value changed](#see-why-a-value-changed), or from the [timeline of the run](/govern/ai-agents/see-what-an-ai-agent-did-in-a-run). You need at least Consultant access to the **management.aiagents** and **admin.datamanagement** claims, and access to all golden records that the run changed.
+
+1. Next to the number of golden records that the run changed, select **Undo this run**.
+
+1. Confirm that you want to undo the run.
+
+The changes are removed in the background, which can take a few minutes. The number of golden records with changes left goes down to 0, and the run is then shown as undone.
+
+Good to know:
+
+- The values from the other sources of the golden records come back. Changes made by other runs stay.
+- Other things that the run created, such as rules, stay.
+- The agent doesn't propose the same changes again, and doesn't learn from the results of the run any more.
+- A run that is still in progress must be stopped first. After you approve results, wait a minute before you undo the run.
+- Runs whose results were approved before this feature was available can't be undone one by one. Revert all changes of the job instead.
