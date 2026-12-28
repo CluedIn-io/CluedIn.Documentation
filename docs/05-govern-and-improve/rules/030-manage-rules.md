@@ -183,6 +183,12 @@ The new folder appears as a row in the list.
 
     The breadcrumb at the top of the list shows **Root > `<folder name>`**. Select **Root** in the breadcrumb to return to the merged list of folders and unfoldered rules.
 
+**To find a rule or a folder**
+
+- In the root list, enter a part of the name in the search box. The results include the folders with a matching name and the matching rules from every folder.
+
+    Inside a folder, the search only looks through the rules in that folder.
+
 **To remove a rule from its folder**
 
 - While viewing the folder's contents, drag the rule row and drop it onto **Root** in the breadcrumb. The rule returns to the root list. You can also remove the rule from its folder from the rule details page by clearing the **Folder** field and selecting **Save**.

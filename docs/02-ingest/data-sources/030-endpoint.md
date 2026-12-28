@@ -107,7 +107,7 @@ In this section, Postman is used as a tool to demonstrate how to send an HTTP PO
 
 To be accepted by CluedIn, your HTTP POST request should meet the following prerequisites:
 
-- The request's header must contain Authorization key with the value set to `Bearer <Your API token>`. It is very important to include the word _Bearer_ followed by a space before pasting the API token. You can find the API token in CluedIn in **Administration** > **API Tokens**.
+- The request's header must contain Authorization key with the value set to `Bearer <Your API token>`. It is very important to include the word _Bearer_ followed by a space before pasting the API token. You can find the API token in CluedIn in **Administration** > **API Tokens**, or [create one that only works against this endpoint](#create-an-api-token-for-one-endpoint).
 
     ![POST request Headers tab with the Authorization key set to a value starting with Bearer followed by the API token]({{ "/assets/images/integration/data-sources/ingest-data-6.png" | relative_url }})
 
@@ -130,6 +130,31 @@ To be accepted by CluedIn, your HTTP POST request should meet the following prer
 1. In Postman, paste the URL that you copied to the URL input field of your request. Then, send the request.
 
     The data has been sent to CluedIn. You can now view it on the [Preview](/ingest/processing/preview) tab of the data set. The next steps involve [creating a mapping](/ingest/mapping/create-mapping) and [processing the data](/ingest/processing/process-data).
+
+## Create an API token for one endpoint
+
+If you share an API token with another team or system, you can restrict it to a single ingestion endpoint. Such a token can send data to that endpoint, and CluedIn refuses it everywhere else.
+
+**To create an API token that only works against one endpoint**
+
+1. Open the data set of the ingestion endpoint, and then select **View instructions**.
+
+1. Above the list of API tokens, select **Create** > **Create API token that only works against this endpoint**.
+
+1. Enter the name of the token, and then select when it expires.
+
+    You don't need to set any claims for sending data.
+
+1. In **Allowed endpoints**, check the URLs of the ingestion endpoint. CluedIn fills them in for you.
+
+    ![The Create API token that only works against this endpoint panel, with the two URLs of the ingestion endpoint filled in under Allowed endpoints]({{ "/assets/images/integration/data-sources/endpoint-scoped-api-token.png" | relative_url }})
+
+    {:.important}
+    You can't change the allowed endpoints after you create the token.
+
+1. Select **Create**, and then confirm that you want to create the token.
+
+A request to any other endpoint with this token gets a response with the status "403 Forbidden".
 
 ## Schema protection
 

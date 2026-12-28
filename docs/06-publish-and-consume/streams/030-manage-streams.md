@@ -176,6 +176,10 @@ The new folder appears as a row in the list.
 
     The breadcrumb at the top of the list shows **Root > <folder name>**. Select **Root** in the breadcrumb to return to the merged list of folders and unfoldered streams.
 
+**To find a stream or a folder**
+
+- In the root list, enter a part of the name in the search box. The results include the folders with a matching name and the matching streams from every folder.
+
 **To remove a stream from its folder**
 
 - While viewing the folder's contents, drag the stream row and drop it onto **Root** in the breadcrumb. The stream returns to the root list. You can also remove the stream from the folder from its **Configuration** tab by clearing the **Folder** field and selecting **Save**.
