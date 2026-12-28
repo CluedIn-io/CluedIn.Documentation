@@ -181,7 +181,7 @@ This provides a single operational view instead of requiring administrators to v
 
 ## Monitor ingest runs
 
-To see which ingest endpoints run on a schedule, go to **Management** > **Jobs** > **Manage jobs**. The **Scheduled ingest** table lists each endpoint with its schedule, last run, and next run, even before its first run. Endpoints that are set to **Manual only** are not listed. You need access to the ingest connections to see the table.
+Ingest endpoints that run on a schedule are listed in **Management** > **Jobs** > **Manage jobs**, among the other jobs and even before their first run. They have an **Ingest** badge, and you can sort, search, and filter them like any other job. Select one to open its ingest connection, where you change the schedule. Endpoints that are set to **Manual only** are not listed. You need access to the ingest connections to see them.
 
 In **Active jobs** and **History**, each run of an ingest endpoint appears as a job, and its name tells you how it started:
 
