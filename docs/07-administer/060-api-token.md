@@ -67,6 +67,7 @@ API tokens allow external systems and applications to authenticate and interact 
 
 ## Best practices
 
+- For a token that only sends data to CluedIn, [restrict it to one ingestion endpoint](/ingest/data-sources/endpoint#create-an-api-token-for-one-endpoint).
 - Generate tokens **per integration** (not shared across multiple apps).  
 - Store tokens securely and never embed them in plain text or version control.  
 - Use **least privilege** when assigning scopes.  
