@@ -34,7 +34,7 @@ Edit your home page to choose which widgets it shows and in what order. You can 
 
 1. Select **Done**.
 
-Every change is saved as you make it. **Done** only closes edit mode, so there is nothing to discard or confirm.
+Every change is saved as you make it. **Done** only closes edit mode, so there is nothing to discard or confirm. If you edit the page in two browser tabs at the same time, the last change saved wins.
 
 ## Add a widget or a report
 
@@ -54,7 +54,7 @@ The **Add widget** panel lists the built-in widgets first, and then every report
 | **Useful links** | Guides and help for getting started | Yes |
 | **My steward tasks** | For data stewards: your open Steward Inbox tasks, the most urgent first | No |
 | **Data profile rules** | For data quality owners: active data profile rules, failing ones first | No |
-| **Stream status** | For data engineers: [streams]({{ "/publish/streams" | relative_url }}) and whether they are running | No |
+| **Stream status** | For data engineers: [streams]({{ "/publish/streams" | relative_url }}) and whether they are running, stopped and paused ones first | No |
 
 **Live data pipeline**, **Data profile rules**, and **Stream status** are listed only if you have permission to view data sources, rules, or streams. The reports are listed only if you have access to the **Reports** section. A home page can have up to 50 widgets.
 
@@ -62,6 +62,7 @@ The **Add widget** panel lists the built-in widgets first, and then every report
 
 - A locked widget can't be dragged, and no other widget can be dropped on it.
 - A locked widget keeps its position in the order while you move other widgets around it.
+- When you remove a widget, the unlocked widgets after it fill the gap. A locked widget moves up only if there is no unlocked widget left to fill it.
 - Locking covers the position only. You can still remove a locked widget.
 - The lock stays until you unlock the widget, including after you refresh the page or sign in again.
 
@@ -73,5 +74,7 @@ After a change, the bar at the top of the page shows **All changes saved**. Refr
 
 | Message | What to do |
 |---|---|
-| **Your changes could not be saved** | Select **Try again**. If you leave the page without a successful save, the page goes back to the last saved layout. |
+| **Your changes could not be saved** | Select **Try again**. If you refresh or close the browser tab before the changes are saved, they are lost. |
+| **Your saved home page could not be loaded** | Select **Try again**. You can't edit the page until your layout is loaded. |
+| **You don't have access to this widget** | The widget is on your page, but you don't have permission to see its content. It is shown only while you edit. Remove it, or ask an administrator for access. |
 | **There are no saved reports yet** | Build and save a report in the **Reports** section, and then open the panel again. |
