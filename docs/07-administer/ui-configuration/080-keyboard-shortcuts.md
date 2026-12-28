@@ -24,7 +24,7 @@ On a Mac, use **Cmd** instead of **Ctrl**. Keys that are a single letter don't w
 
 | Key | What it does |
 |--|--|
-| Ctrl+S | Saves the form or page you are editing. If a panel is open, it saves the panel. It never confirms a deletion. |
+| Ctrl+S | Saves the form or page you are editing. If a panel is open, it saves the panel. It never confirms a deletion or an operation that changes many records, such as renaming a vocabulary key. |
 | Ctrl+Z | Undoes the last change, on pages with an **Undo** button. |
 | Ctrl+Shift+Z | Redoes the last undone change, on pages with a **Redo** button. |
 
@@ -55,7 +55,7 @@ If a page has several lists, click a row of the one you want first, and then use
 | Key | What it does |
 |--|--|
 | ↑ / ↓ | Opens the next or previous task. |
-| D | Marks the task as complete. |
+| D | Marks the task as complete. To reopen it, select **Undo** in the message. |
 | T | Goes to the assignee of the task. |
 | S | Snoozes the task. |
 | A / R | Approves or rejects the change the task is about. |
