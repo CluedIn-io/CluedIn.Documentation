@@ -79,7 +79,9 @@ Every survivorship action has an **Outcome** that sets how many values can win. 
 | No winner | No value. The vocabulary key is left empty, even though the records have values for it. |
 | Multiple winners | Every distinct value that the action considers, in its order of preference, combined into one text. Empty values are left out. |
 
-For **Multiple winners**, set the **Value separator** that goes between the values. It is a comma by default. Use this outcome with text vocabulary keys, because the combined values are stored as one text.
+For **Multiple winners**, set the **Value separator** that goes between the values. It is a comma by default. Choose one that does not occur in the values themselves, because the combined values are stored as one text.
+
+Some vocabulary keys can only hold one value: numbers, money, dates, times, durations, booleans, and lookups. With **Multiple winners**, they get the value that the action prefers.
 
 ![The Edit action pane of a survivorship rule with the outcome Multiple winners and a semicolon as the value separator]({{ "/assets/images/management/rules/survivorship-outcome.png" | relative_url }})
 
