@@ -15,11 +15,13 @@ content_type: how-to
 
 Edit your home page to choose which widgets it shows and in what order. You can add widgets for your role and any report saved in the **Reports** section, and lock a widget so that it keeps its place. The layout is yours alone: it is saved to your account, and editing it doesn't change anyone else's home page.
 
-![The home page with the My steward tasks and Stream status widgets above two reports, and the Edit home page button at the top right]({{ "/assets/images/administration/home-page-layout/home-page.png" | relative_url }})
+![The home page with the My steward tasks and Stream status widgets above two reports]({{ "/assets/images/administration/home-page-layout/home-page.png" | relative_url }})
 
 ## Edit your home page
 
-1. On the home page, select **Edit home page**.
+1. Open the three-dot menu in the top right corner, and then select **Edit home page**. You can do this from any page; it takes you to your home page.
+
+    ![The user menu, with Edit home page below Settings]({{ "/assets/images/administration/home-page-layout/user-menu.png" | relative_url }})
 
     Each widget gets a bar with its name, a lock and a remove button. While you edit, long widgets are shortened and their content can't be used.
 
