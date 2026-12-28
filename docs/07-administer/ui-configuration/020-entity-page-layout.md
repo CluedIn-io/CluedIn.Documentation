@@ -111,7 +111,7 @@ You can change the layout configuration and choose the elements that should be d
 
     1. Select **Add**.
 
-    The vocabulary keys that you added are displayed on the page.
+    The vocabulary keys that you added are displayed on the page. To change their order, drag a key to its new place. The golden record overview page shows the keys in this order.
 
 1. Make other changes as needed.
 
