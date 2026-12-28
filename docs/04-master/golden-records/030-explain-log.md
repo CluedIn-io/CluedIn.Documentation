@@ -110,7 +110,7 @@ The pane shows:
 
 ![The Why did this win pane for a property where a survivorship rule with multiple winners combines the values of three sources]({{ "/assets/images/key-terms-and-features/why-did-this-win.png" | relative_url }})
 
-Like the Explain Log, the pane applies the current survivorship rules to the current records. If that gives a different value from the one in the golden record, the pane tells you so. Either something else set the value afterwards, such as a golden record rule, or the rules or records changed since the golden record was last processed.
+Like the Explain Log, the pane applies the current survivorship rules to the current records. If that gives a different value from the one in the golden record, the pane warns you and explains the value that survivorship would now give. Either something else set the value afterwards, such as a golden record rule, or the rules or records changed since the golden record was last processed.
 
 ## Troubleshooting using the Explain Log
 
