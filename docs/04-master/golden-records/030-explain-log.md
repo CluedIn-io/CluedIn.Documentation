@@ -8,7 +8,7 @@ permalink: /master/golden-records/explain-log
 content_type: concept
 redirect_from: ["/key-terms-and-features/golden-records/explain-log"]
 source_path: docs/110-key-terms-and-features/golden-records/030-explain-log.md
-last_modified: 2025-05-20
+last_modified: 2026-12-28
 ---
 
 ## On this page
@@ -97,6 +97,20 @@ The structure of both operations in the Explain Log is the same. Let's consider 
     ![The Evaluate rules operation Summaries with the Applied rules table and the Evaluated rules table showing skipped rules and reasons]({{ "/assets/images/key-terms-and-features/explain-log-evaluate-golden-record-rules.png" | relative_url }})
 
 Note that the **Golden Record** section provides information only about survivorship rules and golden record rules. It does not include information about data part rules.  To identify which **data part rules** have been applied to a constituent record, refer to the **Evaluate rules** operation in the **Records** section.
+
+## Why did this win?
+
+To find out why one property has its value, you do not need to read the whole Explain Log. On the **Properties** tab of the golden record, open the menu at the end of the property's row and select **Why did this win?** For a favorite property without a value, the option is called **Why is this empty?**
+
+The pane shows:
+
+- The reason why the value won, in one sentence.
+- The survivorship rules that decided the property, with a link to each. If several rules decided it, the last one has the final say.
+- What each source offers, from the oldest to the newest, with the winning values highlighted.
+
+![The Why did this win pane for a property where a survivorship rule with multiple winners combines the values of three sources]({{ "/assets/images/key-terms-and-features/why-did-this-win.png" | relative_url }})
+
+Like the Explain Log, the pane applies the current survivorship rules to the current records. If that gives a different value from the one in the golden record, the pane warns you and explains the value that survivorship would now give. Either something else set the value afterwards, such as a golden record rule, or the rules or records changed since the golden record was last processed.
 
 ## Troubleshooting using the Explain Log
 
