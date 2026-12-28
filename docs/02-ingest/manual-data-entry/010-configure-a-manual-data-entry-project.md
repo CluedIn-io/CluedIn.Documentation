@@ -110,7 +110,7 @@ A form field is an element in a manual data entry project that represents a prop
 
     Once you have created all the form fields you need, [review](#review-and-modify-mapping-configuration) the mapping configuration for the records that will be created in a project and modify it as needed.
 
-On the **Form Fields** tab, the fields are displayed in the order in which they appear when you add a record. You can change the order of the fields if needed. To do this, on the right side of the row, open the three-dot menu, and then select where you want to move the row.
+On the **Form Fields** tab, the fields are displayed in the order in which they appear when you add a record. You can change the order of the fields if needed. To do this, drag the row to its new place. A line shows where it will go. Alternatively, on the right side of the row, open the three-dot menu, and then select where you want to move the row.
 
 ![The three-dot menu of a form field row open, showing Move to top, Move up, Move down and Move to bottom]({{ "/assets/images/integration/manual-data-entry/manual-data-entry-move-field.png" | relative_url }})
 
