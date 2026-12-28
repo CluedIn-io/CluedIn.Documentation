@@ -9,7 +9,7 @@ content_type: reference
 redirect_from: ["/management/rules/rules-reference"]
 source_path: docs/080-management/rules/040-rules-reference.md
 tags: ["management", "rules"]
-last_modified: 2026-09-23
+last_modified: 2026-12-28
 ---
 
 ## On this page
@@ -68,6 +68,32 @@ The following table contains a list of actions that you can use within survivors
 | Oldest Modified Date | The value from the record that was the first to be modified in the external system wins. |
 | Provider Definition | The value from the record that has the specified provider definition wins. |
 
+
+### Choose how many values win
+
+Every survivorship action has an **Outcome** that sets how many values can win. The action still decides which records it considers and in what order it prefers them.
+
+| Outcome | Result in the golden record |
+|--|--|
+| Single winner | The one value that the action prefers. This is the default, and what existing rules do. |
+| No winner | No value. The vocabulary key is left empty, even though the records have values for it. |
+| Multiple winners | Every distinct value that the action considers, in its order of preference, combined into one text. Empty values are left out. |
+
+For **Multiple winners**, set the **Value separator** that goes between the values. It is a comma by default. Use this outcome with text vocabulary keys, because the combined values are stored as one text.
+
+![The Edit action pane of a survivorship rule with the outcome Multiple winners and a semicolon as the value separator]({{ "/assets/images/management/rules/survivorship-outcome.png" | relative_url }})
+
+For example, three records hold the emails `old@crm.example`, `mid@erp.example`, and `new@web.example`, from the oldest to the newest. With the **Latest Modified Date** action, the golden record gets:
+
+| Outcome | Value |
+|--|--|
+| Single winner | `new@web.example` |
+| No winner | *(empty)* |
+| Multiple winners | `new@web.example,mid@erp.example,old@crm.example` |
+
+If the action considers none of the records, for example because none matches the condition of **Latest Matching Condition**, it leaves the golden record as it is, whatever the outcome.
+
+To see why a value won on a particular golden record, see [Why did this win?](/master/golden-records/explain-log#why-did-this-win).
 
 ### Use Latest Matching Condition for advanced survivorship logic
 
