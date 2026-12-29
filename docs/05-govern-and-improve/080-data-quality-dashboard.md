@@ -18,6 +18,8 @@ last_modified: 2026-10-15
 
 The **Data Quality Dashboard** gives you a single, visual overview of the quality of the data mastered in CluedIn. It is built on nine data quality metrics—**Accuracy**, **Completeness**, **Connectivity**, **Consistency**, **Currentness**, **Relevance**, **Provenance**, **Explainability**, and **Human Accountability**—and breaks them down by business domain, by source, by AI agent, and by overall trust, so you can quickly see where data quality issues are concentrated and act on them.
 
+In CluedIn 5.1 and later, the tabs, trust metrics, and thresholds described here are off by default. To use them, turn on the **Trust Center** feature in **Administration** > **Feature Flags**. While it is off, **Quality metrics** opens the earlier metrics page, which shows Accuracy, Completeness, Connectivity, and Relevance. Consistency, Currentness, Provenance, and Explainability aren't calculated while the feature is off, so reprocess your records after turning it on to get a score for them.
+
 {:.note}
 Consistency, Currentness, Provenance, and Explainability are per-record metrics. Consistency measures how often different sources agree on the same property value. Currentness measures how recently a record was last modified relative to an expected refresh interval (configurable by an administrator, 90 days by default). Provenance measures whether a record's data can be traced back to a known source. Explainability measures whether a record's properties map to a governed, documented vocabulary key rather than an untracked, free-form value. Human Accountability is the only organization-wide (not per-record) metric of the nine — see [Trust Dimensions](#trust-dimensions) below.
 
