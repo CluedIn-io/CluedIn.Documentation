@@ -20,6 +20,9 @@ polling the API.
 
 ## Prerequisites
 
+- The **Webhook Subscriptions** feature, which is off by default. To turn it on, go to
+  **Administration** > **Feature Flags**. While it is off, **Developer features** is not shown and
+  CluedIn sends no webhook messages. Webhooks you already registered are kept.
 - Tenant management access (`Informed` to view subscriptions, `Consultant` to create, delete, or
   send a test event) under **Developer features**.
 - An HTTPS endpoint in your own system that can receive a POST request and respond quickly - CluedIn
