@@ -46,7 +46,7 @@ You only have to do this once for your organization.
 
 1. Select **Save**.
 
-The setting applies to all jobs of the agent, from the next run on.
+The setting applies to all jobs of the agent. You can turn it off at any time, which also stops the searches of a run in progress.
 
 ## Ask for the facts you need
 
@@ -54,7 +54,7 @@ In the prompt of the job, say what the agent has to look up, and which property 
 
 *For each company, look up its headquarters on the web, and propose the country for the property company.country. Leave it out when you can't find it.*
 
-The agent decides itself when to search. It can search up to 10 times for each batch of records. If a job needs several searches for each record, use **Sampling**, or fewer records, to see first how far that gets.
+The agent decides itself when to search. It can search up to 10 times for each batch of records, so a job with many batches can make many searches. If a job needs several searches for each record, use **Sampling**, or fewer records, to see first how far that gets.
 
 ## Verify the result
 
@@ -71,8 +71,9 @@ The agent decides itself when to search. It can search up to 10 times for each b
 
 ## If something goes wrong
 
-- **The settings say that no API key is set.** Ask an administrator to add one.
-- **The run is completed with errors, because the key is not accepted.** Check the key in the Web IQ portal, and enter it again. The agent finished the run without searching.
+- **A job does not start, because no API key is set.** Ask an administrator to add one, or turn web search off for the agent.
+- **A run fails, because the key is not accepted.** Check the key in the Web IQ portal, and enter it again. A new key can take a few minutes before it works.
+- **A search did not work.** The search service could not be reached or was busy. After two such searches in a row, the agent does the rest of the batch without searching. Run the job again later.
 - **The agent does not search.** Say in the prompt that it has to search the web, and check that the setting of the agent is on.
 - **The limit of searches is reached.** The rest of the batch was done without searching. Reduce the number of records, or ask for fewer facts at once.
 - **The agent used a page about another company with a similar name.** Add more properties to the data source, such as the website or country, so that the agent can tell them apart.
