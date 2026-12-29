@@ -18,7 +18,7 @@ An AI agent can search the web while its jobs run, to find public facts that are
 
 ## Prerequisites
 
-- An API key for Microsoft Web IQ, from **Profile Management** in the [Web IQ portal](https://webiq.microsoft.ai/profiles), or an API key for Bing Search. If both are set, Web IQ is used. Your organization pays the search service for the searches.
+- An API key for Microsoft Web IQ, from **Profile Management** in the [Web IQ portal](https://webiq.microsoft.ai/profiles), or an API key for Bing Search. If both are set, Web IQ is used. The search service charges your organization for the searches. These costs are not part of the costs and budgets of an agent in CluedIn.
 - An administrator who can add the key.
 - An AI agent with a job. See [Create, configure, and run an AI agent](/govern/ai-agents/create-configure-and-run-an-ai-agent).
 - At least Consultant access to the **management.aiagents** claim.
