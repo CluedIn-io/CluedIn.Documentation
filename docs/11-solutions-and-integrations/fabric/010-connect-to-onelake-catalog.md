@@ -25,6 +25,7 @@ Before you begin, ensure that you have:
 
 - A Microsoft Fabric tenant with OneLake Catalog enabled and at least one workspace and item available.
 - Administrator access to the CluedIn organization settings.
+- In CluedIn 5.1 and later, the **OneLake Catalog** feature enabled in **Administration** > **Feature Flags**. It is off by default, and you can only see the OneLake Catalog connections and pages when it is on.
 - Permission to create or configure a Microsoft Entra ID app registration, or an existing app registration dedicated to CluedIn.
 - A Fabric administrator who can enable service-principal access for the tenant and grant the app access to the target workspace or items.
 - A documented list of workspaces and catalog metadata that CluedIn should be able to discover.
