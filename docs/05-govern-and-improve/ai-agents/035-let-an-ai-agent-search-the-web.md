@@ -54,7 +54,7 @@ In the prompt of the job, say what the agent has to look up, and which property 
 
 *For each company, look up its headquarters on the web, and propose the country for the property company.country. Leave it out when you can't find it.*
 
-The agent decides itself when to search. It can search up to 10 times for each batch of records, so a job with many batches can make many searches. If a job needs several searches for each record, use **Sampling**, or fewer records, to see first how far that gets.
+The agent decides itself when to search. With web search on, it works on 5 records at a time, and can search up to 10 times for these 5. A job with many records can make many searches. Use **Sampling** to try a prompt on a few records first.
 
 ## Verify the result
 
