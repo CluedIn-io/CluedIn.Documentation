@@ -78,7 +78,7 @@ The person who generated the link gets a notification in CluedIn when:
 - **Revoke** closes a link. A session started with it ends immediately.
 - **View report** shows what happened so far.
 
-If you turn off the feature flag, links can no longer be used, and active sessions are refused until you turn it on again. To end a session for good, revoke its link.
+If you turn off the feature flag, links can no longer be used, and active sessions are refused at once. Within about a minute, every open link is closed for good, so turning the feature on again does not bring a session back.
 
 ## Read the report
 
@@ -88,7 +88,7 @@ When a link is closed or expires, the person who generated it gets a notificatio
 
 The full timeline is in **View report**, where you can also export it to a CSV file. An action marked **Failed** was attempted, but was refused or did not succeed.
 
-If someone tries to use a link or its session from the wrong address, the timeline shows an **Access denied** event with that address. At most 100 of these events are kept for each link. If it is the address of support, the link was generated for the wrong one. If it is an address inside your own network, see [Settings for administrators of the installation](#settings-for-administrators-of-the-installation).
+If someone tries to use a link or its session from the wrong address, the timeline shows an **Access denied** event with that address. At most 100 of these events are kept for each link. If it is the address of support, the link was generated for the wrong one, or their address changed. A session goes on when support connects from an allowed address again. If it is an address inside your own network, see [Settings for administrators of the installation](#settings-for-administrators-of-the-installation).
 
 The report does not name the person who used the link. It lists which operations ran, but not the values that were entered. Work on data sources and file uploads is recorded only as the pages that were opened.
 
