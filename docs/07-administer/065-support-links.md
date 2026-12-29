@@ -92,7 +92,7 @@ If someone tries to use a link or its session from the wrong address, the timeli
 
 The report does not name the person who used the link. It lists which operations ran, but not the values that were entered. Work on data sources and file uploads is recorded only as the pages that were opened.
 
-Reports are deleted one year after the link closed, together with the link and the addresses in the report. An administrator of the installation can [change this time](#settings-for-administrators-of-the-installation).
+Reports are deleted 7 days after the link closed, together with the link and the addresses in the report. To keep a report for longer, export it to a CSV file before then. An administrator of the installation can [change this time](#settings-for-administrators-of-the-installation).
 
 ## Settings for administrators of the installation
 
@@ -102,7 +102,7 @@ CluedIn compares the addresses of a link with the address that the ingress sees.
 |---|---|---|
 | `SupportAccess.InstanceIsPublic` | Detected | By default, the environment is public if its host name resolves to public IP addresses. Set `true` or `false` if the DNS inside your cluster answers differently from the internet's. |
 | `SupportAccess.TrustedProxyCount` | `1` | The number of proxies in front of CluedIn, including the ingress. Set `2` if a gateway or web application firewall is in front of the ingress. |
-| `SupportAccess.ReportRetentionDays` | `365` | The number of days after which a closed link and its report are deleted. Set `0` to keep them forever. |
+| `SupportAccess.ReportRetentionDays` | `7` | The number of days after which a closed link and its report are deleted. Set `0` to keep them forever. |
 
 {:.important}
 If you raise `SupportAccess.TrustedProxyCount`, configure the ingress to add to the `X-Forwarded-For` header instead of replacing it (`forwardfor: update` in HAProxy Ingress). Also make sure that the ingress accepts traffic only from your gateway. Otherwise, a client can send any address it wants.
