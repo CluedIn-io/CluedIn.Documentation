@@ -37,6 +37,9 @@ This makes it easier for administrators and implementation teams to keep environ
 {:.important}
 Configuration Import / Export moves **CluedIn configuration** between environments. It is not used to copy the mastered data stored in an environment and it does not deploy or upgrade the CluedIn application or its infrastructure.
 
+{:.note}
+In CluedIn 5.1 and later, choosing what to export or import and reviewing a package before importing it are part of the **Configuration Transfer Selection and Preview** feature. It is off by default, and you can enable it in **Administration** > **Feature Flags**. When it is off, an export or import starts immediately and includes everything.
+
 ## When to use Configuration Import / Export
 
 Use the UI-based Configuration Import / Export experience when you want to:
