@@ -22,7 +22,7 @@ You manage the connections in **Azure Integration** > **Azure Databricks connect
 To connect CluedIn to Azure Databricks, you need the following:
 
 - An Azure Databricks workspace with Unity Catalog enabled.
-- In CluedIn 5.1 and later, the **Databricks Unity Catalog Import** feature enabled in **Administration** > **Feature Flags**. It is off by default, and you can only see the Azure Databricks connections and import options when it is on.
+- In CluedIn 5.1 and later, the **Databricks Unity Catalog Import** feature enabled in **Administration** > **Feature Flags**. It is off by default, and you can only see the Azure Databricks connections and import options when it is on. If you turn it off after importing tables, their scheduled syncs pause until you turn it on again.
 - The workspace URL — the URL you open the workspace with, for example `https://adb-1234567890123456.7.azuredatabricks.net`.
 - Credentials for one of the supported authentication types:
     - **Microsoft Entra ID service principal** — the tenant ID, client ID, and client secret of a Microsoft Entra ID app registration that was added to the workspace.
