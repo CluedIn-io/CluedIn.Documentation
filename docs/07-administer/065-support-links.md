@@ -44,12 +44,12 @@ The link is shown only once. If you lose it, revoke it and generate a new one.
 
 ## What support sees
 
-Support opens the link and selects **Start support session**. A browser that is already signed in to your environment goes to the home page instead, and the link stays unused. In that case, open the link in a private window.
+Support opens the link and selects **Start support session**. In a browser that is already signed in to your environment, the support session replaces that sign-in.
 
 During the session, a **Support Mode** banner is at the top of every page. It shows the role and when the session ends, and has two buttons:
 
 - **Request extension** notifies you that support needs more time. The session is not extended until you do it.
-- **Self-invalidate** ends the session immediately. The link cannot be used again.
+- **Self-invalidate** ends the session immediately. The link cannot be used again. Signing out does the same.
 
 ![The Support Mode banner above the home page, with the Request extension and Self-invalidate buttons]({{ "/assets/images/administration/support-links/banner.png" | relative_url }})
 
