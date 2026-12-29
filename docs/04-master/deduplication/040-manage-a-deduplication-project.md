@@ -110,6 +110,8 @@ You can also add new matching criteria to the rule. To do that, expand the rule,
 
 You can use folders to organize deduplication projects—for example, by business domain or by team. Deduplication projects that aren't assigned to a folder appear in the root list.
 
+In CluedIn 5.1 and later, folders are off by default. To use them, turn on the **Module Folders** feature in **Administration** > **Feature Flags**.
+
 ![Deduplication projects list with a folder bar showing Root, Finance and Sales above the projects table, which includes a Last generation column]({{ "/assets/images/management/deduplication/organize-deduplication-projects-folders.png" | relative_url }})
 
 **To assign a deduplication project to a folder**

@@ -202,6 +202,8 @@ If you change filters or properties, all previous cleaning progress will be lost
 
 You can use folders to organize clean projects—for example, by data domain or by team. Folders and clean projects appear together in the same list, similar to files and folders in a file explorer. Clean projects that aren't assigned to a folder appear in the root list, alongside any folders.
 
+In CluedIn 5.1 and later, folders are off by default. To use them, turn on the **Module Folders** feature in **Administration** > **Feature Flags**.
+
 ![The Clean Project list showing two folders and a clean project that is not in a folder]({{ "/assets/images/preparation/clean/organize-clean-projects-folders-list.png" | relative_url }})
 
 **To create a folder**

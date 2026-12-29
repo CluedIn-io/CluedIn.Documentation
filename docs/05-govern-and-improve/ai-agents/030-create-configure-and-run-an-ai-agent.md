@@ -76,6 +76,8 @@ An AI agent is a component that uses artificial intelligence to analyze data, pr
 
 You can use folders to organize AI agents—for example, by team or by the type of data quality work they perform. Folders and AI agents appear together in the same list, similar to files and folders in a file explorer. AI agents that aren't assigned to a folder appear in the root list, alongside any folders.
 
+In CluedIn 5.1 and later, folders are off by default. To use them, turn on the **Module Folders** feature in **Administration** > **Feature Flags**.
+
 ![The AI agents list with the Data Quality Agents folder shown as a row above the AI agents in the root list]({{ "/assets/images/management/ai-agents/organize-ai-agents-into-folders/organize-ai-agents-folders-list.png" | relative_url }})
 
 **To create a folder**
