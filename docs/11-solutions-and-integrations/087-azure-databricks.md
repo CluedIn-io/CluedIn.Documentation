@@ -22,7 +22,8 @@ You manage the connections in **Azure Integration** > **Azure Databricks connect
 To connect CluedIn to Azure Databricks, you need the following:
 
 - An Azure Databricks workspace with Unity Catalog enabled.
-- In CluedIn 5.1 and later, the **Databricks Unity Catalog Import** feature enabled in **Administration** > **Feature Flags**. It is off by default, and you can only see the Azure Databricks connections and import options when it is on. If you turn it off after importing tables, their scheduled syncs pause until you turn it on again.
+- CluedIn 5.1 or later. To find the release name of a CluedIn version, see the [release notes](/release-notes).
+- The **Databricks Unity Catalog Import** feature, turned on in **Administration** > **Feature Flags**. It is off by default, and the Azure Databricks connections and import options are hidden while it is off. Its status is Beta, so turn it on only in a test environment, and contact CluedIn support to use it in production. Changing [feature flags](/administer/feature-flags) requires the **Token Management** [claim](/administer/users-and-roles/claims).
 - The workspace URL — the URL you open the workspace with, for example `https://adb-1234567890123456.7.azuredatabricks.net`.
 - Credentials for one of the supported authentication types:
     - **Microsoft Entra ID service principal** — the tenant ID, client ID, and client secret of a Microsoft Entra ID app registration that was added to the workspace.
@@ -62,6 +63,8 @@ The connection appears in the list. From the list, you can test, edit, or delete
 Creating a connection only saves the workspace URL and encrypted credentials; it reads nothing from Azure Databricks until you import tables. Importing tables creates ingestion endpoints and loads their rows into CluedIn. Records are not processed into golden records until you map and process the data.
 
 After the import, map and process the data in each ingestion endpoint the same way as any other data set. For more information, see [Mapping](/ingest/mapping) and [Processing](/ingest/processing).
+
+If you turn off the **Databricks Unity Catalog Import** feature after importing tables, their scheduled syncs pause until you turn it on again. While it is off, the data sets do not show their Azure Databricks sync status and schedule. The rows that were already imported stay in CluedIn.
 
 ## Related articles
 
