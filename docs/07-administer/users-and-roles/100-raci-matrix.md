@@ -21,6 +21,7 @@ The RACI matrix is a planning and documentation tool. Adding a responsibility he
 
 ## Prerequisites
 
+- In CluedIn 5.1 and later, the **RACI Matrix** feature enabled in **Administration** > **Feature Flags**. It is off by default, and you can only see the RACI matrix when it is on. Turning it off keeps the responsibilities you have added.
 - The same claim as the [Access Control](/administer/access-control) module, at Informed access or higher. See [Claims](/administer/users-and-roles/claims).
 - The role or user you want to record a responsibility for must already exist. See [Roles](/administer/users-and-roles/roles) and [User management](/administer/users-and-roles/user-management).
 - The business domain you want to record a responsibility for must already be configured. See [Business domains](/model/business-domains).
