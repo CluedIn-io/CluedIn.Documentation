@@ -64,6 +64,9 @@ The following diagram shows the flow of adding users to CluedIn.
 
     By default, the user's role is OrganizationUser. It means that the user can view all sections and modules in a read-only mode. To give the user access to more features within the platform, [add another role to the user](/administer/users-and-roles/assign-roles).
 
+{:.note}
+In CluedIn 5.1 and later, inviting several users at once and choosing their roles in the invitation are part of the **Invite Roles, Bulk Invite and Profile Editing** feature. It is off by default, and you can enable it in **Administration** > **Feature Flags**. When it is off, you invite one user at a time, as described above.
+
 ### Add user via SSO
 
 If you have Azure Active Directory SSO enabled for CluedIn, the users will be able to sign in using SSO. For more information, see [Configure SSO](/operate/configuration/configure-sso).
@@ -98,6 +101,16 @@ The following diagram shows the flow of deactivating a user in CluedIn.
     ![The All users page with the status toggle for john.smith@foobar.com turned off and the status shown as Blocked]({{ "/assets/images/administration/user-management/deactivate-user-1.png" | relative_url }})
 
     The user won't be able to sign in to CluedIn.
+
+## Optional user management features
+
+In CluedIn 5.1 and later, the following features are off by default. You can enable them in **Administration** > **Feature Flags**.
+
+| Feature | What it adds |
+|--|--|
+| **User Impersonation** | An **Impersonate** column on the list of users. It lets an organization admin temporarily view CluedIn as another user. |
+| **SSO Service Account Passwords** | An option on the **Settings** tab of a user to mark an SSO user as a service account and generate a local password for it. When you turn the feature off, service accounts can no longer sign in with a password. |
+| **Invite Roles, Bulk Invite and Profile Editing** | Invitations for several users with chosen roles, a notification for organization admins when a new user registers, and the **Profile** and **Your roles** sections in the user settings. |
 
 ## User management reference
 

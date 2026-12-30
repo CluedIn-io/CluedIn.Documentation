@@ -111,6 +111,12 @@ For example, after exporting configuration from Development:
 
 After validating the configuration in Test, you can repeat the process to promote the approved package to Production.
 
+## Sync configuration directly between environments
+
+In CluedIn 5.1 and later, you can save a connection to another CluedIn environment on the **Instances** page, compare the two environments, and send configuration in either direction without downloading a file.
+
+This is the **Configuration Sync Between Instances** feature. It is off by default, and you can enable it in **Administration** > **Feature Flags**. Enable it in both environments, otherwise they can't be compared.
+
 ## Recommended Development, Test, and Production flow
 
 A common process is:
