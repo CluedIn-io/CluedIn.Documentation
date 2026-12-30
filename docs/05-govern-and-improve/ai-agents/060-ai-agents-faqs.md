@@ -560,9 +560,10 @@ As with any AI integration, administrators should review which CluedIn capabilit
 
 Organization administrators can review a log of remote calls made to the CluedIn MCP server from:
 
-**Administration → MCP Calls**
+**Administration** > **MCP Calls**
 
-> **Note:** From CluedIn 5.1, the page is part of the **MCP Call Logs** feature, which is off by default. To turn it on, go to **Administration** > **Feature Flags**. While it is off, AI clients can still connect to the MCP server.
+{:.note}
+The **MCP Calls** page is available from technical version 5.1 and is turned off by default. To turn it on, go to **Administration** > **Organization settings** > **Feature Flags**, and then enable **MCP Call Logs**. It is a beta feature, so read about [feature statuses](/administer/feature-flags) before you turn it on in production. While it is off, AI clients can still connect to the MCP server, and CluedIn still records their calls. When you turn it on, you see the calls from the last 30 days.
 
 Each entry shows the timestamp, method, operation, status (success or failure), duration, and the caller's IP address. Selecting an entry shows further detail, including a correlation ID and the error message for a failed call.
 
