@@ -19,6 +19,7 @@ A Split project only ever undoes a merge: it removes contributing records that a
 
 ## Prerequisites
 
+- The **Split Projects** feature, which is off by default in CluedIn 5.1 and later. To turn it on, go to **Administration** > **Feature Flags**.
 - The **Deduplication Project Management** claim, which covers creating and editing a Split project. See [Claims](/administer/users-and-roles/claims#management).
 - Golden records that were produced by merging, so there is something for the project to potentially split apart.
 
