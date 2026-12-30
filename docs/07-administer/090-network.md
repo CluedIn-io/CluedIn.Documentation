@@ -18,11 +18,11 @@ last_modified: 2026-12-30
 
 ## Cluster details
 
-The **Cluster details** section shows your CluedIn cluster's region, CIDR, and inbound and outbound IP address(es). Outbound IP addresses are useful when a customer's export target needs to allowlist CluedIn's traffic — see, for example, the [Snowflake connector](/publish/export-targets/snowflake-connector) documentation. Inbound IP addresses are useful when an external system needs to allowlist traffic it receives from CluedIn, such as a webhook callback.
+The **Cluster details** section shows your CluedIn cluster's region, network range (CIDR), and inbound and outbound IP address(es). Outbound IP addresses are useful when a customer's export target needs to allowlist CluedIn's traffic — see, for example, the [Snowflake connector](/publish/export-targets/snowflake-connector) documentation. Inbound IP addresses are useful when an external system sends data into CluedIn, for example through a webhook callback or an API integration, and its firewall must allow that traffic.
 
-![The Network page, showing Cluster details and the Test outbound connectivity control]({{ "/assets/images/administration/network/network-page.png" | relative_url }})
+![The Network page, showing Cluster details with every value Not configured, and the Test outbound connectivity control]({{ "/assets/images/administration/network/network-page.png" | relative_url }})
 
-A detail that has no value shows **Not configured**. To set the details, or have CluedIn detect them, see [Cluster network details](/operate/configuration/cluster-network-details).
+From CluedIn 5.1, a detail that nobody has set shows **Not configured**. The region, network range, and inbound IP addresses show **Not available** instead when detection is on but found no value. To set the details, or have CluedIn detect them, see [Cluster network details](/operate/configuration/cluster-network-details).
 
 ### Test outbound connectivity
 

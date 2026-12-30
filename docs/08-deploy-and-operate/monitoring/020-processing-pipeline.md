@@ -89,34 +89,4 @@ You can selectively enable or disable certain processing pipelines. If you don�
 
 ## Managing queues
 
-Queue management lets administrators act on the queues shown on the **Processing pipeline** page. It is off by default. When it is on, an organization administrator can:
-
-- **Retry failed messages** – send the messages in a dead-letter queue back to the queues they failed on.
-
-- **Purge** – permanently delete every message waiting in a queue. Purged messages cannot be recovered.
-
-- Look at the first waiting messages in a queue, its number of consumers, and how long it has been idle. The messages of quorum queues cannot be shown.
-
-![Processing pipeline page with the menu of a dead-letter queue open, showing View details, Retry failed messages and Purge]({{ "/assets/images/deploy-and-operate/monitoring/pipeline-queue-management.png" | relative_url }})
-
-{:.important}
-The queues are shared by every organization on the cluster, so a retry or purge affects all of them.
-
-When queue management is off, these actions do not appear in CluedIn, and the server refuses them. Retries and purges made while it was on stay in the global audit log.
-
-To turn it on, set the following environment variable on the CluedIn server, and then restart the server:
-
-| Environment variable | Default value | Description |
-| --- | --- | --- |
-| `CLUEDIN_APPSETTINGS__QUEUEMANAGEMENT_ENABLED` | `false` | Turns queue management on for the whole cluster. |
-
-In the Helm values, add it to the main server role:
-
-```yaml
-application:
-  cluedin:
-    roles:
-      main:
-        extraConfiguration:
-          CLUEDIN_APPSETTINGS__QUEUEMANAGEMENT_ENABLED: "true"
-```
+From CluedIn 5.1, administrators can also retry failed messages, purge a queue, and look at waiting messages on the **Processing pipeline** page. This is off by default. To turn it on and use it, see [Manage queues](/operate/monitoring/manage-queues).

@@ -156,6 +156,8 @@ Default processing error handling goes through the following steps:
 
  - When all retries have been exhausted, the message is sent to the dead-letter queue.
 
+You can move dead-lettered messages in RabbitMQ, as described in the table below. From CluedIn 5.1, you can instead retry the messages of the recoverable and non-recoverable dead-letter queues from the **Processing pipeline** page, if queue management is on. See [Manage queues](/operate/monitoring/manage-queues).
+
 | Name | Queue name | Purpose | Error handling |
 |--|--|--|--|
 | Processing Dead-Letter Queue | `DeadLetterCommands` | Contains processing dead-letter messages when all reties have been exhausted. | Messages can be retried by moving them to `CluedIn.Core.Messages.Processing.DeadLetterCommand, CluedIn.Core_CluedIn_Retry`. |
