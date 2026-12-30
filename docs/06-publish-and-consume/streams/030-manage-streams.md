@@ -150,7 +150,7 @@ On the stream details page, there are several tabs where you can view stream-rel
 
 You can use folders to organize streams—for example, by export target or by team. Folders and streams appear together in the same list, similar to files and folders in a file explorer. Streams that aren't assigned to a folder appear in the root list, alongside any folders.
 
-In CluedIn 5.1 and later, folders are off by default. To use them, turn on the **Module Folders** feature in **Administration** > **Feature Flags**.
+Folders are available in CluedIn 5.1 and later, and are off by default. To use them, ask an administrator to turn on the **Module Folders** feature, which applies to several modules at once. See [Module folders](/administer/feature-flags#module-folders).
 
 ![The Streams list showing folders such as Finance at the top, followed by streams that are not in a folder]({{ "/assets/images/consume/streams/organize-streams-folders-list.png" | relative_url }})
 
@@ -176,7 +176,7 @@ The new folder appears as a row in the list.
 
     ![The contents of the Finance folder, with a Root to Finance breadcrumb above the list of its streams]({{ "/assets/images/consume/streams/organize-streams-inside-folder-breadcrumb.png" | relative_url }})
 
-    The breadcrumb at the top of the list shows **Root > <folder name>**. Select **Root** in the breadcrumb to return to the merged list of folders and unfoldered streams.
+    The breadcrumb at the top of the list shows **Root > `<folder name>`**. Select **Root** in the breadcrumb to return to the merged list of folders and unfoldered streams.
 
 **To remove a stream from its folder**
 

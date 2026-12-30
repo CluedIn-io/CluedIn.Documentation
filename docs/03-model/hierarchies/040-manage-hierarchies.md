@@ -22,7 +22,7 @@ In this article, you will learn how to manage hierarchies in order to keep them 
 
 You can use folders to organize hierarchies—for example, by business domain or by the team that owns them. Folders and hierarchies appear together in the same list, similar to files and folders in a file explorer. Hierarchies that aren't assigned to a folder appear in the root list, alongside any folders.
 
-In CluedIn 5.1 and later, folders are off by default. To use them, turn on the **Module Folders** feature in **Administration** > **Feature Flags**.
+Folders are available in CluedIn 5.1 and later, and are off by default. To use them, ask an administrator to turn on the **Module Folders** feature, which applies to several modules at once. See [Module folders](/administer/feature-flags#module-folders).
 
 ![Hierarchy Builder list showing folders such as Regional Hierarchies at the top, followed by hierarchies not assigned to a folder](/assets/images/management/hierarchy-builder/organize-hierarchies-into-folders/organize-hierarchies-folders-list.png)
 

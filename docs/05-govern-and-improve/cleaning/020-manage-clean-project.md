@@ -202,7 +202,7 @@ If you change filters or properties, all previous cleaning progress will be lost
 
 You can use folders to organize clean projects—for example, by data domain or by team. Folders and clean projects appear together in the same list, similar to files and folders in a file explorer. Clean projects that aren't assigned to a folder appear in the root list, alongside any folders.
 
-In CluedIn 5.1 and later, folders are off by default. To use them, turn on the **Module Folders** feature in **Administration** > **Feature Flags**.
+Folders are available in CluedIn 5.1 and later, and are off by default. To use them, ask an administrator to turn on the **Module Folders** feature, which applies to several modules at once. See [Module folders](/administer/feature-flags#module-folders).
 
 ![The Clean Project list showing two folders and a clean project that is not in a folder]({{ "/assets/images/preparation/clean/organize-clean-projects-folders-list.png" | relative_url }})
 
@@ -228,7 +228,7 @@ In CluedIn 5.1 and later, folders are off by default. To use them, turn on the *
 
     ![Inside a folder in the Clean Project list, with the breadcrumb Root > QA Automation Folder above the projects it contains]({{ "/assets/images/preparation/clean/organize-clean-projects-inside-folder-breadcrumb.png" | relative_url }})
 
-    The breadcrumb at the top of the list shows **Root > <folder name>**. Select **Root** in the breadcrumb to return to the merged list of folders and unfoldered clean projects.
+    The breadcrumb at the top of the list shows **Root > `<folder name>`**. Select **Root** in the breadcrumb to return to the merged list of folders and unfoldered clean projects.
 
 **To remove a clean project from its folder**
 
