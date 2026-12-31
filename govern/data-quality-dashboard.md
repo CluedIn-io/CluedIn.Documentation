@@ -11,6 +11,20 @@ section: Govern & improve
 
 The **Data Quality Dashboard** gives you a single, visual overview of the quality of the data mastered in CluedIn. It is built on nine data quality metrics—**Accuracy**, **Completeness**, **Connectivity**, **Consistency**, **Currentness**, **Relevance**, **Provenance**, **Explainability**, and **Human Accountability**—and breaks them down by business domain, by source, by AI agent, and by overall trust, so you can quickly see where data quality issues are concentrated and act on them.
 
+> **Important:** The dashboard described here is available from CluedIn 5.1. It is a beta feature and is off by default. To access it, go to **Administration** > **Feature Flags**, and enable the **Trust Center** feature. For what beta means and when to contact support, see [Feature flags](https://documentation.cluedin.net/administer/feature-flags.md).
+
+While the feature is off:
+
+- **Quality metrics** opens the earlier metrics page. It shows Accuracy, Approval, Completeness, Connectivity, and Relevance, without the tabs, thresholds, and recalculation buttons. To run the metrics jobs, use the [Jobs](https://documentation.cluedin.net/administer/jobs.md) page.
+- Consistency, Currentness, Provenance, Explainability, and Human Accountability aren't available.
+- Streams don't have a **Data Quality** tab.
+
+**To get scores after you turn on the feature**
+
+1. Reprocess the golden records that you want scores for. Consistency, Currentness, Provenance, and Explainability are calculated when a record is processed, so records processed while the feature was off have no score for them. You can [reprocess golden records](https://documentation.cluedin.net/master/golden-records/bulk-actions-on-search-results.md#reprocess-golden-records) from the search results page. Reprocessing many records adds load, so do it in batches. Human Accountability doesn't need reprocessing.
+
+1. Wait for the next run of the metrics jobs, or [run them manually](#recalculating-metrics-manually). They turn the scores of the records into the scores on the dashboard.
+
 > **Note:** Consistency, Currentness, Provenance, and Explainability are per-record metrics. Consistency measures how often different sources agree on the same property value. Currentness measures how recently a record was last modified relative to an expected refresh interval (configurable by an administrator, 90 days by default). Provenance measures whether a record's data can be traced back to a known source. Explainability measures whether a record's properties map to a governed, documented vocabulary key rather than an untracked, free-form value. Human Accountability is the only organization-wide (not per-record) metric of the nine — see [Trust Dimensions](#trust-dimensions) below.
 
 **To open the Data Quality Dashboard**
@@ -129,6 +143,6 @@ Each metric has a short, concrete guide for improving it — for example, Accura
 
 ## Data quality for a Stream
 
-Each [Stream](https://documentation.cluedin.net/publish/streams/concept-of-a-stream.md) also has its own **Data Quality** tab, which shows the same data quality metrics scoped to that stream's own business domain. For details, see [View stream details](https://documentation.cluedin.net/publish/streams/manage-streams.md#view-stream-details).
+Each [Stream](https://documentation.cluedin.net/publish/streams/concept-of-a-stream.md) also has its own **Data Quality** tab, which shows the same data quality metrics scoped to that stream's own business domain. The tab is shown only when the **Trust Center** feature is on. For details, see [View stream details](https://documentation.cluedin.net/publish/streams/manage-streams.md#view-stream-details).
 
 Up: [Govern & improve](https://documentation.cluedin.net/govern.md)

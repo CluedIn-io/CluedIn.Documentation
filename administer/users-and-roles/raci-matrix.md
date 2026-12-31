@@ -15,6 +15,8 @@ The RACI matrix lets you record who is responsible for which CluedIn function—
 
 ## Prerequisites
 
+- CluedIn 5.1 or later. The RACI matrix is not available in version 5.0 ([2026.03.00](https://documentation.cluedin.net/operate/upgrade/2026-03-00.md)) or earlier.
+- The **RACI Matrix** [feature flag](https://documentation.cluedin.net/administer/feature-flags.md), enabled in **Administration** > **Feature Flags**. It is off by default, and its status is Beta. To open the **Feature Flags** page, you need the Tenant Management claim at Informed access or higher. If you don't have it, ask an administrator to enable the feature.
 - The same claim as the [Access Control](https://documentation.cluedin.net/administer/access-control.md) module, at Informed access or higher. See [Claims](https://documentation.cluedin.net/administer/users-and-roles/claims.md).
 - The role or user you want to record a responsibility for must already exist. See [Roles](https://documentation.cluedin.net/administer/users-and-roles/roles.md) and [User management](https://documentation.cluedin.net/administer/users-and-roles/user-management.md).
 - The business domain you want to record a responsibility for must already be configured. See [Business domains](https://documentation.cluedin.net/model/business-domains.md).
@@ -46,7 +48,7 @@ Only items with at least one matched function and one matched business domain ar
 
 **To add one or more responsibilities**
 
-1. In the navigation pane, go to **Management** > **RACI Matrix**.
+1. In the navigation pane, go to **Management** > **RACI Matrix**. If you don't see it, see [If something goes wrong](#if-something-goes-wrong).
 
 1. Under **Who**, select one or more roles or users.
 
@@ -94,5 +96,15 @@ Beyond the rule builder, the matrix itself can be edited directly—useful for a
 1. In the confirmation dialog, select **Confirm**.
 
 The responsibility is removed immediately and cannot be undone. If a row no longer has any responsibility assigned to it, the row disappears from the matrix.
+
+## What this changes
+
+- **Adding, copying and removing responsibilities** does not change what a role or user can do in CluedIn. Each responsibility is also shown outside the matrix: as a **RACI Responsibility** task in the Steward Inbox of the people responsible, and on the business domain in the Global Data Model.
+- **Removing a responsibility** cannot be undone. To get it back, add it again.
+- **Turning off the RACI Matrix feature flag** hides the matrix, the tasks and the people in the Global Data Model for everyone in your organization, but keeps the responsibilities. They are back when you turn the feature flag on again.
+
+## If something goes wrong
+
+- **RACI Matrix is not in the Management menu.** Check that the **RACI Matrix** feature flag is enabled and that you have the claim listed in [Prerequisites](#prerequisites). If the feature flag was enabled while you had CluedIn open, reload the page.
 
 Up: [Users and roles](https://documentation.cluedin.net/administer/users-and-roles.md)

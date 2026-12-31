@@ -129,7 +129,7 @@ On the stream details page, there are several tabs where you can view stream-rel
 
 - **Data** – you can view the records that will be sent to the export target. These records match the filters from the **Configuration** tab and contain the properties you selected on the **Export Target Configuration** tab.
 
-- **Data Quality** – you can view the [data quality metrics](https://documentation.cluedin.net/govern/data-quality-dashboard.md)—Accuracy, Completeness, Connectivity, and Relevance—for the business domain that this stream's filters target. If the stream's filters target more than one business domain, this tab shows the [Quality by Business Domain](https://documentation.cluedin.net/govern/data-quality-dashboard.md#quality-by-business-domain) heatmap for all business domains instead.
+- **Data Quality** – you can view the [data quality metrics](https://documentation.cluedin.net/govern/data-quality-dashboard.md)—Accuracy, Completeness, Connectivity, and Relevance—for the business domain that this stream's filters target. If the stream's filters target more than one business domain, this tab shows the [Quality by Business Domain](https://documentation.cluedin.net/govern/data-quality-dashboard.md#quality-by-business-domain) heatmap for all business domains instead. This tab is available from CluedIn 5.1, when the **Trust Center** feature is turned on in **Administration** > **[Feature Flags](https://documentation.cluedin.net/administer/feature-flags.md)**.
 
     ![The Data Quality tab of a stream, showing its data quality metric scores for the stream's business domain](https://documentation.cluedin.net/assets/images/consume/streams/stream-data-quality-tab.png)
 
