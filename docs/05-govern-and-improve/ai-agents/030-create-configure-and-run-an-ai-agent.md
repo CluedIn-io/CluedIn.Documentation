@@ -21,6 +21,7 @@ Create an AI agent when you want CluedIn to analyze a set of golden records and 
 ## Prerequisites
 
 - The **AI Agents** feature is enabled, and a platform, a deployment and a model endpoint are configured. See [Prerequisites to using AI agents](/govern/ai-agents/prerequisites-to-using-ai-agents).
+- To use folders, in CluedIn 5.1 and later: the **Module Folders** feature is enabled. It is off by default. See [Module folders](/administer/feature-flags#module-folders).
 - Golden records for the job to work on, and the vocabulary keys that hold the values you want the agent to analyze.
 - If you want to check that a built-in agent already covers your task, see [Built-in AI agents](/govern/ai-agents/built-in-ai-agents).
 
@@ -31,7 +32,7 @@ Create an AI agent when you want CluedIn to analyze a set of golden records and 
 | AI agent | **Name** | Required | A user-friendly name. | `Financial Data Steward` |
 | AI agent | **Description** | Optional | Text displayed in the CluedIn UI that explains the agent's purpose. | `AI agent that ensures financial data quality` |
 | AI agent | **Instructions** | Optional | Instructions that apply to all jobs of the agent, formatted as Markdown. | `Fix incorrect date formats` |
-| AI agent | **Folder** | Optional | An existing folder, or a new folder name. | `Data Quality Agents` |
+| AI agent | **Folder** | Optional | An existing folder, or a new folder name. Shown only when the [**Module Folders**](/administer/feature-flags#module-folders) feature is on. | `Data Quality Agents` |
 | Job | **Name** | Required | A user-friendly name. | `Fix client data` |
 | Job | **Description** | Optional | What the job does and why. | `A job that fixes data quality issues in client data` |
 | Job | **Endpoint** | Not marked as required | A configured [model endpoint](/govern/ai-agents/prerequisites-to-using-ai-agents#configure-a-model-endpoint). | `gpt-4.1` |
@@ -75,6 +76,8 @@ An AI agent is a component that uses artificial intelligence to analyze data, pr
 ## Organize AI agents into folders
 
 You can use folders to organize AI agents—for example, by team or by the type of data quality work they perform. Folders and AI agents appear together in the same list, similar to files and folders in a file explorer. AI agents that aren't assigned to a folder appear in the root list, alongside any folders.
+
+Folders are available in CluedIn 5.1 and later, and are off by default. To use them, ask an administrator to turn on the **Module Folders** feature, which applies to several modules at once. See [Module folders](/administer/feature-flags#module-folders).
 
 ![The AI agents list with the Data Quality Agents folder shown as a row above the AI agents in the root list]({{ "/assets/images/management/ai-agents/organize-ai-agents-into-folders/organize-ai-agents-folders-list.png" | relative_url }})
 
@@ -327,7 +330,7 @@ If, after configuring and testing the prompt, the **Test History** pane doesn't 
 
 ## Verify the result
 
-- **AI agent created**: the agent appears in the list of AI agents, in the folder you assigned, if any.
+- **AI agent created**: the agent appears in the list of AI agents, in the folder you assigned, if folders are on and you assigned one.
 - **Data source and skill configured**: on the job's **Configuration** tab, the data source is listed in the **Data** section, and the selected skill is marked in the **Skills** section.
 - **Test finished**: on the **Runs** tab, the run with the **Test** label has the **Completed** status. Its preliminary suggestions are shown on that run. A test makes no changes to golden records.
 - **Run in progress**: a progress bar is shown at the top of the job page. If the **Show "Started Job" notification** [setting](/govern/ai-agents/prerequisites-to-using-ai-agents#configure-organization-wide-settings-for-ai-agents) is on, you also receive a notification when the job starts.

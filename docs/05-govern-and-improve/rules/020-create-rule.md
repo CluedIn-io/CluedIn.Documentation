@@ -39,7 +39,7 @@ In this article, "rule" means a rule created in the rule builder. It is not a [p
 | Action **Name** | Yes | The name of the action. |
 | **Action** | Yes | The action to perform. The actions available depend on the rule type; see [Rules reference](/govern/rules/rules-reference). Some actions need more details, such as a **Value**. |
 | **Description** | No | A rich-text description of how the rule works. |
-| **Folder** | No | An existing folder, or the name of a new one. See [Organize rules into folders](/govern/rules/manage-rules#organize-rules-into-folders). |
+| **Folder** | No | An existing folder, or the name of a new one. Shown only when the [**Module Folders**](/administer/feature-flags#module-folders) feature is on. See [Organize rules into folders](/govern/rules/manage-rules#organize-rules-into-folders). |
 
 ## How a rule is applied
 

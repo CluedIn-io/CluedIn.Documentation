@@ -76,3 +76,28 @@ Each feature has a status to indicate the state of the feature's readiness for p
 | Production | The feature has passed all validations and tests and can be used in the production environment. If the feature has this status and is still listed on the **Feature Flags** page, it means that this feature might not be suitable for all business use cases. So, you can turn it on if you need it for your specific use case.   |
 
 If you want to use a feature in the production environment, but the feature status is other than Production, reach out to CluedIn support at <a href="mailto:support@cluedin.com">support@cluedin.com</a> and we'll help you do it.
+
+## Module folders
+
+The **Module Folders** feature lets you organize items into folders. It is available in CluedIn 5.1 and later, is off by default, and has the **Beta** status. Earlier versions, including 5.0 ([2026.03.00](/operate/upgrade/2026-03-00)), don't have these folders.
+
+Turning it on requires [administrator permissions](/administer/users-and-roles/claims#admin). It applies to your whole organization and to all of these modules at once; you can't turn it on for only one of them:
+
+- [Rules](/govern/rules/manage-rules#organize-rules-into-folders)
+- [Streams](/publish/streams/manage-streams#organize-streams-into-folders)
+- [Hierarchies](/model/hierarchies/manage-hierarchies#organize-hierarchies-into-folders)
+- [AI agents](/govern/ai-agents/create-configure-and-run-an-ai-agent#organize-ai-agents-into-folders)
+- [Clean projects](/govern/cleaning/manage-clean-project#organize-clean-projects-into-folders)
+- [Deduplication projects](/master/deduplication/manage-a-deduplication-project#organize-deduplication-projects-into-folders)
+- Split projects, relationships matching projects, and enrichers
+
+When the feature is on:
+
+- The lists show folders, and the create and edit forms have a **Folder** field.
+- The button for creating an item becomes a **Create** menu. For example, instead of **Create rule**, select **Create** > **Create rule**. To create a folder, select **Create** > **Add folder**.
+
+When you turn the feature off:
+
+- Folders are hidden, and each list shows all its items together.
+- Items keep the folder they are in. If you turn the feature on again, they are back in their folders.
+- Items created while the feature is off aren't in a folder.
