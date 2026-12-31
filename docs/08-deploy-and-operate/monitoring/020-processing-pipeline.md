@@ -86,3 +86,7 @@ CluedIn provides ways to monitor the processing pipeline’s performance. Admini
 ## Configuring the pipelines
 
 You can selectively enable or disable certain processing pipelines. If you don’t need some of the more expensive steps, you can turn them off through configuration. This allows you to balance data quality against performance, depending on your requirements.
+
+## Managing queues
+
+From CluedIn 5.1, administrators can also retry failed messages, purge a queue, and look at waiting messages on the **Processing pipeline** page. This is off by default. To turn it on and use it, see [Manage queues](/operate/monitoring/manage-queues).
