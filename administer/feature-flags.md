@@ -71,4 +71,29 @@ Each feature has a status to indicate the state of the feature's readiness for p
 
 If you want to use a feature in the production environment, but the feature status is other than Production, reach out to CluedIn support at [support@cluedin.com](mailto:support@cluedin.com) and we'll help you do it.
 
+## Module folders
+
+The **Module Folders** feature lets you organize items into folders. It is available in CluedIn 5.1 and later, is off by default, and has the **Beta** status. Earlier versions, including 5.0 ([2026.03.00](https://documentation.cluedin.net/operate/upgrade/2026-03-00.md)), don't have these folders.
+
+Turning it on requires [administrator permissions](https://documentation.cluedin.net/administer/users-and-roles/claims.md#admin). It applies to your whole organization and to all of these modules at once; you can't turn it on for only one of them:
+
+- [Rules](https://documentation.cluedin.net/govern/rules/manage-rules.md#organize-rules-into-folders)
+- [Streams](https://documentation.cluedin.net/publish/streams/manage-streams.md#organize-streams-into-folders)
+- [Hierarchies](https://documentation.cluedin.net/model/hierarchies/manage-hierarchies.md#organize-hierarchies-into-folders)
+- [AI agents](https://documentation.cluedin.net/govern/ai-agents/create-configure-and-run-an-ai-agent.md#organize-ai-agents-into-folders)
+- [Clean projects](https://documentation.cluedin.net/govern/cleaning/manage-clean-project.md#organize-clean-projects-into-folders)
+- [Deduplication projects](https://documentation.cluedin.net/master/deduplication/manage-a-deduplication-project.md#organize-deduplication-projects-into-folders)
+- Split projects, relationships matching projects, and enrichers
+
+When the feature is on:
+
+- The lists show folders, and the create and edit forms have a **Folder** field.
+- The button for creating an item becomes a **Create** menu. For example, instead of **Create rule**, select **Create** > **Create rule**. To create a folder, select **Create** > **Add folder**.
+
+When you turn the feature off:
+
+- Folders are hidden, and each list shows all its items together.
+- Items keep the folder they are in. If you turn the feature on again, they are back in their folders.
+- Items created while the feature is off aren't in a folder.
+
 Up: [Administer](https://documentation.cluedin.net/administer.md)

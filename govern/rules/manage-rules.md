@@ -147,6 +147,8 @@ If you are the owner of the rule and somebody else makes changes to the rule, yo
 
 You can use folders to organize rules—for example, by business domain or by team. Folders and rules appear together in the same list, similar to files and folders in a file explorer. Rules that aren't assigned to a folder appear in the root list, alongside any folders.
 
+Folders are available in CluedIn 5.1 and later, and are off by default. To use them, ask an administrator to turn on the **Module Folders** feature, which applies to several modules at once. See [Module folders](https://documentation.cluedin.net/administer/feature-flags.md#module-folders).
+
 ![The Data part rules list showing the Data Quality folder as a row above the Enrichment Rules rule](https://documentation.cluedin.net/assets/images/management/rules/organize-rules-folders-list.png)
 
 **To create a folder**

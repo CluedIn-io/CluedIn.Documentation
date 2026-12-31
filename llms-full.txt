@@ -9355,6 +9355,8 @@ In this article, you will learn how to manage hierarchies in order to keep them 
 
 You can use folders to organize hierarchies—for example, by business domain or by the team that owns them. Folders and hierarchies appear together in the same list, similar to files and folders in a file explorer. Hierarchies that aren't assigned to a folder appear in the root list, alongside any folders.
 
+Folders are available in CluedIn 5.1 and later, and are off by default. To use them, ask an administrator to turn on the **Module Folders** feature, which applies to several modules at once. See [Module folders](https://documentation.cluedin.net/administer/feature-flags.md#module-folders).
+
 ![Hierarchy Builder list showing folders such as Regional Hierarchies at the top, followed by hierarchies not assigned to a folder](https://documentation.cluedin.net/assets/images/management/hierarchy-builder/organize-hierarchies-into-folders/organize-hierarchies-folders-list.png)
 
 **To create a folder**
@@ -10974,6 +10976,8 @@ You can also add new matching criteria to the rule. To do that, expand the rule,
 ## Organize deduplication projects into folders
 
 You can use folders to organize deduplication projects—for example, by business domain or by team. Deduplication projects that aren't assigned to a folder appear in the root list.
+
+Folders are available in CluedIn 5.1 and later, and are off by default. To use them, ask an administrator to turn on the **Module Folders** feature, which applies to several modules at once. See [Module folders](https://documentation.cluedin.net/administer/feature-flags.md#module-folders).
 
 ![Deduplication projects list with a folder bar showing Root, Finance and Sales above the projects table, which includes a Last generation column](https://documentation.cluedin.net/assets/images/management/deduplication/organize-deduplication-projects-folders.png)
 
@@ -13073,6 +13077,8 @@ You can edit a clean project to make necessary changes in project name, descript
 
 You can use folders to organize clean projects—for example, by data domain or by team. Folders and clean projects appear together in the same list, similar to files and folders in a file explorer. Clean projects that aren't assigned to a folder appear in the root list, alongside any folders.
 
+Folders are available in CluedIn 5.1 and later, and are off by default. To use them, ask an administrator to turn on the **Module Folders** feature, which applies to several modules at once. See [Module folders](https://documentation.cluedin.net/administer/feature-flags.md#module-folders).
+
 ![The Clean Project list showing two folders and a clean project that is not in a folder](https://documentation.cluedin.net/assets/images/preparation/clean/organize-clean-projects-folders-list.png)
 
 **To create a folder**
@@ -13097,7 +13103,7 @@ You can use folders to organize clean projects—for example, by data domain or 
 
     ![Inside a folder in the Clean Project list, with the breadcrumb Root > QA Automation Folder above the projects it contains](https://documentation.cluedin.net/assets/images/preparation/clean/organize-clean-projects-inside-folder-breadcrumb.png)
 
-    The breadcrumb at the top of the list shows **Root > <folder name>**. Select **Root** in the breadcrumb to return to the merged list of folders and unfoldered clean projects.
+    The breadcrumb at the top of the list shows **Root > `<folder name>`**. Select **Root** in the breadcrumb to return to the merged list of folders and unfoldered clean projects.
 
 **To remove a clean project from its folder**
 
@@ -37704,7 +37710,7 @@ In this article, "rule" means a rule created in the rule builder. It is not a [p
 | Action **Name** | Yes | The name of the action. |
 | **Action** | Yes | The action to perform. The actions available depend on the rule type; see [Rules reference](https://documentation.cluedin.net/govern/rules/rules-reference.md). Some actions need more details, such as a **Value**. |
 | **Description** | No | A rich-text description of how the rule works. |
-| **Folder** | No | An existing folder, or the name of a new one. See [Organize rules into folders](https://documentation.cluedin.net/govern/rules/manage-rules.md#organize-rules-into-folders). |
+| **Folder** | No | An existing folder, or the name of a new one. Shown only when the [**Module Folders**](https://documentation.cluedin.net/administer/feature-flags.md#module-folders) feature is on. See [Organize rules into folders](https://documentation.cluedin.net/govern/rules/manage-rules.md#organize-rules-into-folders). |
 
 ## How a rule is applied
 
@@ -38055,6 +38061,8 @@ If you are the owner of the rule and somebody else makes changes to the rule, yo
 ## Organize rules into folders
 
 You can use folders to organize rules—for example, by business domain or by team. Folders and rules appear together in the same list, similar to files and folders in a file explorer. Rules that aren't assigned to a folder appear in the root list, alongside any folders.
+
+Folders are available in CluedIn 5.1 and later, and are off by default. To use them, ask an administrator to turn on the **Module Folders** feature, which applies to several modules at once. See [Module folders](https://documentation.cluedin.net/administer/feature-flags.md#module-folders).
 
 ![The Data part rules list showing the Data Quality folder as a row above the Enrichment Rules rule](https://documentation.cluedin.net/assets/images/management/rules/organize-rules-folders-list.png)
 
@@ -40789,6 +40797,7 @@ Create an AI agent when you want CluedIn to analyze a set of golden records and 
 ## Prerequisites
 
 - The **AI Agents** feature is enabled, and a platform, a deployment and a model endpoint are configured. See [Prerequisites to using AI agents](https://documentation.cluedin.net/govern/ai-agents/prerequisites-to-using-ai-agents.md).
+- To use folders, in CluedIn 5.1 and later: the **Module Folders** feature is enabled. It is off by default. See [Module folders](https://documentation.cluedin.net/administer/feature-flags.md#module-folders).
 - Golden records for the job to work on, and the vocabulary keys that hold the values you want the agent to analyze.
 - If you want to check that a built-in agent already covers your task, see [Built-in AI agents](https://documentation.cluedin.net/govern/ai-agents/built-in-ai-agents.md).
 
@@ -40799,7 +40808,7 @@ Create an AI agent when you want CluedIn to analyze a set of golden records and 
 | AI agent | **Name** | Required | A user-friendly name. | `Financial Data Steward` |
 | AI agent | **Description** | Optional | Text displayed in the CluedIn UI that explains the agent's purpose. | `AI agent that ensures financial data quality` |
 | AI agent | **Instructions** | Optional | Instructions that apply to all jobs of the agent, formatted as Markdown. | `Fix incorrect date formats` |
-| AI agent | **Folder** | Optional | An existing folder, or a new folder name. | `Data Quality Agents` |
+| AI agent | **Folder** | Optional | An existing folder, or a new folder name. Shown only when the [**Module Folders**](https://documentation.cluedin.net/administer/feature-flags.md#module-folders) feature is on. | `Data Quality Agents` |
 | Job | **Name** | Required | A user-friendly name. | `Fix client data` |
 | Job | **Description** | Optional | What the job does and why. | `A job that fixes data quality issues in client data` |
 | Job | **Endpoint** | Not marked as required | A configured [model endpoint](https://documentation.cluedin.net/govern/ai-agents/prerequisites-to-using-ai-agents.md#configure-a-model-endpoint). | `gpt-4.1` |
@@ -40842,6 +40851,8 @@ An AI agent is a component that uses artificial intelligence to analyze data, pr
 ## Organize AI agents into folders
 
 You can use folders to organize AI agents—for example, by team or by the type of data quality work they perform. Folders and AI agents appear together in the same list, similar to files and folders in a file explorer. AI agents that aren't assigned to a folder appear in the root list, alongside any folders.
+
+Folders are available in CluedIn 5.1 and later, and are off by default. To use them, ask an administrator to turn on the **Module Folders** feature, which applies to several modules at once. See [Module folders](https://documentation.cluedin.net/administer/feature-flags.md#module-folders).
 
 ![The AI agents list with the Data Quality Agents folder shown as a row above the AI agents in the root list](https://documentation.cluedin.net/assets/images/management/ai-agents/organize-ai-agents-into-folders/organize-ai-agents-folders-list.png)
 
@@ -41089,7 +41100,7 @@ If, after configuring and testing the prompt, the **Test History** pane doesn't 
 
 ## Verify the result
 
-- **AI agent created**: the agent appears in the list of AI agents, in the folder you assigned, if any.
+- **AI agent created**: the agent appears in the list of AI agents, in the folder you assigned, if folders are on and you assigned one.
 - **Data source and skill configured**: on the job's **Configuration** tab, the data source is listed in the **Data** section, and the selected skill is marked in the **Skills** section.
 - **Test finished**: on the **Runs** tab, the run with the **Test** label has the **Completed** status. Its preliminary suggestions are shown on that run. A test makes no changes to golden records.
 - **Run in progress**: a progress bar is shown at the top of the job page. If the **Show "Started Job" notification** [setting](https://documentation.cluedin.net/govern/ai-agents/prerequisites-to-using-ai-agents.md#configure-organization-wide-settings-for-ai-agents) is on, you also receive a notification when the job starts.
@@ -42694,6 +42705,8 @@ On the stream details page, there are several tabs where you can view stream-rel
 
 You can use folders to organize streams—for example, by export target or by team. Folders and streams appear together in the same list, similar to files and folders in a file explorer. Streams that aren't assigned to a folder appear in the root list, alongside any folders.
 
+Folders are available in CluedIn 5.1 and later, and are off by default. To use them, ask an administrator to turn on the **Module Folders** feature, which applies to several modules at once. See [Module folders](https://documentation.cluedin.net/administer/feature-flags.md#module-folders).
+
 ![The Streams list showing folders such as Finance at the top, followed by streams that are not in a folder](https://documentation.cluedin.net/assets/images/consume/streams/organize-streams-folders-list.png)
 
 **To create a folder**
@@ -42718,7 +42731,7 @@ The new folder appears as a row in the list.
 
     ![The contents of the Finance folder, with a Root to Finance breadcrumb above the list of its streams](https://documentation.cluedin.net/assets/images/consume/streams/organize-streams-inside-folder-breadcrumb.png)
 
-    The breadcrumb at the top of the list shows **Root > <folder name>**. Select **Root** in the breadcrumb to return to the merged list of folders and unfoldered streams.
+    The breadcrumb at the top of the list shows **Root > `<folder name>`**. Select **Root** in the breadcrumb to return to the merged list of folders and unfoldered streams.
 
 **To remove a stream from its folder**
 
@@ -48424,6 +48437,31 @@ Each feature has a status to indicate the state of the feature's readiness for p
 | Production | The feature has passed all validations and tests and can be used in the production environment. If the feature has this status and is still listed on the **Feature Flags** page, it means that this feature might not be suitable for all business use cases. So, you can turn it on if you need it for your specific use case.   |
 
 If you want to use a feature in the production environment, but the feature status is other than Production, reach out to CluedIn support at [support@cluedin.com](mailto:support@cluedin.com) and we'll help you do it.
+
+## Module folders
+
+The **Module Folders** feature lets you organize items into folders. It is available in CluedIn 5.1 and later, is off by default, and has the **Beta** status. Earlier versions, including 5.0 ([2026.03.00](https://documentation.cluedin.net/operate/upgrade/2026-03-00.md)), don't have these folders.
+
+Turning it on requires [administrator permissions](https://documentation.cluedin.net/administer/users-and-roles/claims.md#admin). It applies to your whole organization and to all of these modules at once; you can't turn it on for only one of them:
+
+- [Rules](https://documentation.cluedin.net/govern/rules/manage-rules.md#organize-rules-into-folders)
+- [Streams](https://documentation.cluedin.net/publish/streams/manage-streams.md#organize-streams-into-folders)
+- [Hierarchies](https://documentation.cluedin.net/model/hierarchies/manage-hierarchies.md#organize-hierarchies-into-folders)
+- [AI agents](https://documentation.cluedin.net/govern/ai-agents/create-configure-and-run-an-ai-agent.md#organize-ai-agents-into-folders)
+- [Clean projects](https://documentation.cluedin.net/govern/cleaning/manage-clean-project.md#organize-clean-projects-into-folders)
+- [Deduplication projects](https://documentation.cluedin.net/master/deduplication/manage-a-deduplication-project.md#organize-deduplication-projects-into-folders)
+- Split projects, relationships matching projects, and enrichers
+
+When the feature is on:
+
+- The lists show folders, and the create and edit forms have a **Folder** field.
+- The button for creating an item becomes a **Create** menu. For example, instead of **Create rule**, select **Create** > **Create rule**. To create a folder, select **Create** > **Add folder**.
+
+When you turn the feature off:
+
+- Folders are hidden, and each list shows all its items together.
+- Items keep the folder they are in. If you turn the feature on again, they are back in their folders.
+- Items created while the feature is off aren't in a folder.
 
 Up: [Administer](https://documentation.cluedin.net/administer.md)
 
