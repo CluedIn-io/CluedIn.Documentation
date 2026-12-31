@@ -12363,7 +12363,7 @@
   },"1766": {
     "doc": "AI agents FAQs",
     "title": "Reviewing MCP Activity",
-    "content": "Organization administrators can review a log of remote calls made to the CluedIn MCP server from: . Organization Settings → MCP Calls . Each entry shows the timestamp, method, operation, status (success or failure), duration, and the caller’s IP address. Selecting an entry shows further detail, including a correlation ID and the error message for a failed call. The log can be filtered by date range and status, and searched by operation or method name. Entries are kept for 30 days. ",
+    "content": "Organization administrators can review a log of remote calls made to the CluedIn MCP server from: . Administration &gt; MCP Calls . The MCP Calls page is available from technical version 5.1 and is turned off by default. To turn it on, go to Administration &gt; Organization settings &gt; Feature Flags, and then enable MCP Call Logs. It is a beta feature, so read about feature statuses before you turn it on in production. While it is off, AI clients can still connect to the MCP server, and CluedIn still records their calls. When you turn it on, you see the calls from the last 30 days. Each entry shows the timestamp, method, operation, status (success or failure), duration, and the caller’s IP address. Selecting an entry shows further detail, including a correlation ID and the error message for a failed call. The log can be filtered by date range and status, and searched by operation or method name. Entries are kept for 30 days. ",
     "url": "/govern/ai-agents/ai-agents-faqs#reviewing-mcp-activity",
     
     "relUrl": "/govern/ai-agents/ai-agents-faqs#reviewing-mcp-activity"
