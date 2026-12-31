@@ -51,6 +51,25 @@ For example, you might configure business domains, mappings, rules, streams, or 
 
 After testing is complete, the approved configuration can then be promoted to Production.
 
+## Prerequisites
+
+- Access to [feature flags](/administer/feature-flags), so that you can turn on the features below. It comes with the **Token Management** [claim](/administer/users-and-roles/claims). If you do not have it, ask your administrator.
+- The **Configuration Import / Export** feature, turned on in **Administration** > **Feature Flags** in every environment that you export from or import into. It is off by default, and the page is hidden while it is off. Its status is Alpha.
+- Optionally, the **Configuration Transfer Selection and Preview** feature, turned on in the same place. It was added in CluedIn 5.1 and is off by default. Its status is Beta. You need it to choose what to export or import, and to review a package before you import it.
+
+To find the release name of a CluedIn version, see the [release notes](/release-notes).
+
+{:.important}
+Turn on Alpha and Beta features only in a test environment. To use one in production, contact CluedIn support. For more information, see [Feature flags](/administer/feature-flags).
+
+### Without selection and preview
+
+In versions before CluedIn 5.1, and while **Configuration Transfer Selection and Preview** is off:
+
+- An export starts as soon as you select **Start export**. You cannot choose what it includes.
+- An import starts as soon as you choose the package file. You cannot review the package first, and everything in it is imported.
+- The export report, the progress details, the **How to use** guide, and the **Reprocess data** action are not available.
+
 ## Open Configuration Import / Export
 
 To open the feature:
@@ -76,13 +95,15 @@ For example, if Development contains the latest approved configuration, create t
 
 1. Select **Exports**.
 
-1. Select **Start export**.
+1. Select **Start export**. If **Configuration Transfer Selection and Preview** is off, the export starts now, and you can skip the next two steps.
 
-1. Configure the export and select the CluedIn configuration that you want to include.
+1. Select the CluedIn configuration that you want to include.
 
 1. Start the export.
 
 CluedIn creates a configuration package that can be transferred to another environment.
+
+Unless you choose the vocabularies yourself, the package contains only vocabularies that are in use. It never contains the passwords of export targets or the SQL connection details of data sources.
 
 The export history on the page lets you keep track of configuration exports that have been created.
 
@@ -101,13 +122,15 @@ For example, after exporting configuration from Development:
 
 1. Select **Imports**.
 
-1. Start a new import.
-
-1. Provide the configuration package exported from Development.
+1. Select **Import configuration**, and then choose the configuration package exported from Development. If **Configuration Transfer Selection and Preview** is off, the import of everything in the package starts now, and you can skip the next two steps.
 
 1. Review the configuration to be imported.
 
 1. Run the import.
+
+Imported rules apply only to new data until you reprocess the existing data. When **Configuration Transfer Selection and Preview** is on, you can do that with **Reprocess data** in the list of imports. Otherwise, [reprocess the rules](/govern/rules/manage-rules#reprocess-rules) from the list of rules.
+
+If the import creates export targets or SQL data sources, enter their passwords and connection details in the new environment, because the package does not contain them.
 
 After validating the configuration in Test, you can repeat the process to promote the approved package to Production.
 
