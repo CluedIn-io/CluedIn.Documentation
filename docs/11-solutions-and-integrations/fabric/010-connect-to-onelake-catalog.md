@@ -17,7 +17,7 @@ published: true
 
 This guide describes the information you need to connect CluedIn to the OneLake Catalog in Microsoft Fabric. OneLake Catalog is the Fabric experience for discovering and governing Fabric items. The connection pattern is similar to CluedIn's Microsoft Purview integration: CluedIn authenticates as an application and uses the granted permissions to access catalog metadata.
 
-> **Implementation note:** Confirm that your CluedIn release exposes a OneLake Catalog integration and the settings described below before configuring the connection. Do not reuse the Purview endpoint or credentials unless the CluedIn integration specifically requests them.
+> **Implementation note:** In CluedIn 5.1 and later, the OneLake Catalog integration is behind a feature flag that is off by default, so turn it on first (see [Prerequisites](#prerequisites)). Then confirm that your CluedIn release exposes the settings described below before configuring the connection. Do not reuse the Purview endpoint or credentials unless the CluedIn integration specifically requests them.
 
 ## Prerequisites
 
@@ -25,6 +25,7 @@ Before you begin, ensure that you have:
 
 - A Microsoft Fabric tenant with OneLake Catalog enabled and at least one workspace and item available.
 - Administrator access to the CluedIn organization settings.
+- In CluedIn 5.1 and later, the **OneLake Catalog** [feature flag](/administer/feature-flags) enabled in **Administration** > **Feature Flags**. It is off by default. When it is on, **OneLake Catalog Connections** appears in **Administration** > **Azure Integration**. If you turn the flag off later, CluedIn keeps your existing connections but hides them and stops using them until you turn it on again.
 - Permission to create or configure a Microsoft Entra ID app registration, or an existing app registration dedicated to CluedIn.
 - A Fabric administrator who can enable service-principal access for the tenant and grant the app access to the target workspace or items.
 - A documented list of workspaces and catalog metadata that CluedIn should be able to discover.
@@ -44,9 +45,9 @@ For details about registering an application, see [Microsoft Entra app registrat
 
 ## Configure the connection in CluedIn
 
-When the OneLake Catalog integration is available in your CluedIn deployment:
+After you enable the **OneLake Catalog** feature flag (CluedIn 5.1 and later):
 
-1. In CluedIn, open **Administration** > **Azure Integration** and select the OneLake Catalog or Microsoft Fabric integration.
+1. In CluedIn, open **Administration** > **Azure Integration** and select **OneLake Catalog Connections**.
 2. Enter the values requested by the integration. These commonly include:
    - **Tenant ID** – the Entra directory ID.
    - **Client ID** – the app registration's application ID.
@@ -68,6 +69,7 @@ The exact fields, endpoint, synchronization features, and minimum Fabric role ca
 
 ## Troubleshooting
 
+- **OneLake Catalog does not appear in CluedIn:** Check that the **OneLake Catalog** [feature flag](/administer/feature-flags) is enabled in **Administration** > **Feature Flags**, and then reload the page.
 - **Authentication fails:** Check that the tenant ID and client ID belong to the same app registration, the secret is the secret *value* (not its identifier), and the credential has not expired.
 - **No workspaces or items appear:** Verify that the Fabric tenant setting allows the service principal and that it has access to the target workspace.
 - **Only some items appear:** Check workspace membership, item-level access, and the integration's configured workspace scope.
