@@ -32,7 +32,7 @@ A user is someone who can sign in to CluedIn. The user's access to CluedIn modul
 
 You can perform the following actions to manage users:
 
-- [Add user](#add-user-by-email-address)
+- [Add user](#add-user)
 - [Deactivate user](#deactivate-user)
 
 ## Add user
@@ -40,6 +40,7 @@ You can perform the following actions to manage users:
 Users can be added to CluedIn in one of the following ways:
 
 - [By the user's email address](#add-user-by-email-address)
+- [By the email addresses of several users](#add-several-users-by-email-address)
 - [Via Azure Active Directory single sign-on (SSO)](#add-user-via-sso)
 
 ### Add user by email address
@@ -63,6 +64,24 @@ The following diagram shows the flow of adding users to CluedIn.
     ![The All users page showing the invited user john.smith@foobar.com with the OrganizationUser role and an Active status toggle]({{ "/assets/images/administration/user-management/invite-user-email-2.png" | relative_url }})
 
     By default, the user's role is OrganizationUser. It means that the user can view all sections and modules in a read-only mode. To give the user access to more features within the platform, [add another role to the user](/administer/users-and-roles/assign-roles).
+
+### Add several users by email address
+
+In CluedIn 5.1 and later, you can invite several users at once and choose their roles in the invitation. This needs the **Invite Roles, Bulk Invite and Profile Editing** feature. See [Optional user management features](#optional-user-management-features).
+
+**To add several users by email address**
+
+1. On the navigation pane, go to **Administration** > **User Management**.
+
+1. On the actions pane, select **Users**. Then, select **Invite User**.
+
+1. In **Email addresses**, enter or paste the addresses, separated by new lines, commas, or semicolons.
+
+1. (Optional) In **Roles**, select the roles for all users in this invitation. If you don't select any, the users get the default OrganizationUser role.
+
+1. In the lower-right corner, select the **Invite** button, which shows the number of users.
+
+    If all invitations are sent or are waiting for approval, the pane closes. Otherwise, it stays open and shows the result for each address, such as **Invited**, **Already a user or invited**, or **Failed**.
 
 ### Add user via SSO
 
@@ -99,6 +118,24 @@ The following diagram shows the flow of deactivating a user in CluedIn.
 
     The user won't be able to sign in to CluedIn.
 
+## Optional user management features
+
+In CluedIn 5.1 and later, the following features are off by default. To turn them on, go to [**Administration** > **Feature Flags**](/administer/feature-flags). You need at least the Consulted access level for the **Tenant Management** claim.
+
+{:.important}
+These features are in Beta. Before you use them in a production environment, read about [feature statuses](/administer/feature-flags).
+
+| Feature | What it adds | Who can use it |
+|--|--|--|
+| **User Impersonation** | An **Impersonate** column on the list of users. It lets you work in CluedIn as another user for up to one hour. | Users with the OrganizationAdmin role |
+| **SSO Service Account Passwords** | An option on the **Settings** tab of a user to mark an SSO user as a service account and generate a local password for it. | Users with the Accountable access level for the **Users** claim |
+| **Invite Roles, Bulk Invite and Profile Editing** | [Invitations for several users](#add-several-users-by-email-address), a notification for organization admins when a new user registers, and the **Profile** and **Your roles** sections in the user settings. | Depends on the task. Every user can edit their own profile. |
+
+{:.important}
+Impersonation is not read-only. You have the roles and permissions of the other user, and the changes you make are made as that user. You can't impersonate users with the Admin role.
+
+When you turn off **SSO Service Account Passwords**, service accounts can no longer sign in with a password.
+
 ## User management reference
 
 Whenever a new user is added to CluedIn or changes are made to the user details page, they are recorded and can be found on the **Audit Log** tab. These actions include the following:
@@ -110,3 +147,8 @@ Whenever a new user is added to CluedIn or changes are made to the user details 
 - Deactivate a user
 - Delete user invite
 - Complete registration
+- Start impersonation
+- Stop impersonation
+- Mark user as service account
+- Unmark user as service account
+- Generate password for user

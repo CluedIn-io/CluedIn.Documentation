@@ -19,6 +19,8 @@ headerIcon: "paas"
 
 This document covers the process for migrating CluedIn configuration from one environment to another environment. This is especially useful when you are developing your foundation on one environment and want to promote it to production.
 
+This article uses PowerShell scripts. To transfer configuration from the CluedIn user interface instead, see [Configuration import and export](/operate/configuration/configuration-import-export).
+
 **Prerequisites**
 
 - [PowerShell Core / 7+](https://github.com/PowerShell/PowerShell).

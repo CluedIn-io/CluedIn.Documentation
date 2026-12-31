@@ -8,7 +8,7 @@ permalink: /operate/configuration/configuration-import-export
 content_type: how-to
 redirect_from: ["/administration/configuration-import-export"]
 tags: ["administration", "configuration", "deployment", "import", "export"]
-last_modified: 2026-09-24
+last_modified: 2026-12-30
 ---
 
 ## On this page
@@ -46,6 +46,7 @@ Use the UI-based Configuration Import / Export experience when you want to:
 - Move configuration without installing or running PowerShell tooling.
 - Perform occasional or administrator-driven environment synchronization.
 - Create a configuration package that can be reviewed and then imported into another environment.
+- Send the whole configuration [directly to a connected environment](#send-configuration-to-a-connected-environment), without a file.
 
 For example, you might configure business domains, mappings, rules, streams, or other supported CluedIn configuration in Development, validate it, and then export the configuration for import into Test.
 
@@ -82,6 +83,7 @@ The page contains separate areas for:
 
 - **Exports** – create and manage configuration packages produced from the current environment.
 - **Imports** – import a configuration package into the current environment.
+- **Instances** – [connect to another environment and send configuration directly](#send-configuration-to-a-connected-environment). This area is available only when its feature is turned on.
 
 ## Export configuration
 
@@ -133,6 +135,56 @@ Imported rules apply only to new data until you reprocess the existing data. Whe
 If the import creates export targets or SQL data sources, enter their passwords and connection details in the new environment, because the package does not contain them.
 
 After validating the configuration in Test, you can repeat the process to promote the approved package to Production.
+
+## Send configuration to a connected environment
+
+In CluedIn 5.1 and later, you can connect to another CluedIn environment and send configuration in either direction without downloading a file. To use PowerShell scripts instead, see [Sync configuration between environments](/operate/configuration/sync-configuration-between-environments).
+
+{:.important}
+A sync always sends the **whole configuration**. You can't select items as you can in an export. Items that already exist in the receiving environment, such as rules, streams, and export targets, are updated. If you want to transfer only some items, use an export and an import.
+
+### Before you connect
+
+- In both environments, turn on **Configuration Sync Between Instances** in [**Administration** > **Feature Flags**](/administer/feature-flags). The feature is off by default. To see the page it is on, also turn on **Configuration Import / Export** in the environment you work in.
+- Both features are at a status below Production. Before you use them in a production environment, read about [feature statuses](/administer/feature-flags).
+- Both environments must run exactly the same version of CluedIn. Otherwise, the preview and the sync fail.
+- You need the Accountable access level for the **Tenant Management** claim.
+- In the other environment, [generate an API token](/administer/api-token) with the **Tenant Management** claim set to **Accountable**.
+
+### Connect to another environment
+
+1. Go to **Administration** > **Configuration Import / Export** > **Instances**.
+
+1. Select **Add instance**.
+
+1. Fill in the connection details:
+
+    | Field | What to enter |
+    |--|--|
+    | **Display name** | A name for the other environment, such as `Staging`. |
+    | **Base URL** | The address of the other environment. It must start with `https://`. |
+    | **API token** | The token that you generated in the other environment. |
+
+1. Select **Test connection**.
+
+1. Select **Add instance**.
+
+### Compare and sync
+
+1. On the **Instances** page, select **Compare & sync** next to the environment.
+
+    CluedIn shows the number of records, and of items such as rules and streams, in both environments. Equal numbers don't mean that the configuration is the same.
+
+1. In **Direction**, choose whether to push your configuration to the other environment or pull its configuration into yours.
+
+1. Select **Preview changes**. For each type of item, the preview shows how many are new and how many are already there.
+
+1. Select **Sync now**, and then confirm.
+
+When the sync has finished, the pane shows **Sync completed successfully** or the reason why it failed. Each sync is also listed under **Sync history**. After that, check the configuration in the receiving environment, because single items can be skipped, for example, when several streams have the same name.
+
+{:.note}
+To keep a copy of the configuration that a sync updates, first create an export in the receiving environment.
 
 ## Recommended Development, Test, and Production flow
 
