@@ -18,7 +18,12 @@ last_modified: 2027-01-01
 Scheduled Ingest pulls data from other systems on a schedule, and Scheduled Writeback writes golden records back to them. By default, both connect only to public addresses. If a source or target is on your private network, turn on a server setting to allow private addresses.
 
 {:.important}
-Turn the setting on only if you trust everyone who can edit Scheduled Ingest or Scheduled Writeback connections, in every organization on the server. They can then make the CluedIn server send requests to any system on your private network, including services inside the cluster. To edit connections, a user needs at least Consulted access to the **Configured Integrations** claim (Scheduled Ingest) or the **Export Targets** claim (Scheduled Writeback).
+Turn the setting on only if you trust both of the following, in every organization on the server: everyone who can edit Scheduled Ingest or Scheduled Writeback connections, and every system they connect to. Both can make the CluedIn server send requests to any system on your private network, including services inside the cluster.
+
+- **People who can edit connections** choose the addresses in a connection and its source or target. To edit connections, a user needs at least Consulted access to the **Configured Integrations** claim (Scheduled Ingest) or the **Export Targets** claim (Scheduled Writeback).
+- **Connected systems** choose addresses too. CluedIn follows their redirects, next-page links, delta links, and file download links, and these can point to private addresses.
+
+Expect data from private systems to become readable in CluedIn. A connection test can show what a system answers, and a run ingests the answer as records.
 
 ## Prerequisites
 
