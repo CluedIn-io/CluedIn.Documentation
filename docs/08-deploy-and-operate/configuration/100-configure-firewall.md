@@ -9,7 +9,7 @@ content_type: how-to
 redirect_from: ["/deployment/infra-how-tos/configure-firewall"]
 source_path: docs/190-paas-operations/configuration/100-configure-firewall.md
 tags: ["deployment", "ama", "marketplace", "azure"]
-last_modified: 2023-06-23
+last_modified: 2027-01-01
 headerIcon: "paas"
 ---
 
@@ -23,6 +23,7 @@ Your Azure Firewall should cover the following:
 - **Default AKS functionality** – logs and pods should be able to see Kubernetes API Server (as recommended in <a href="https://learn.microsoft.com/en-us/azure/aks/outbound-rules-control-egress">Outbound network and FQDN rules for AKS clusters</a>).
 - **CluedIn resource access** – resources needed for the CluedIn installation.
 - **CluedIn and custom enrichers** - external web endpoints to enrich your data.
+- **Scheduled Ingest and Scheduled Writeback** – the systems you connect to. From CluedIn 5.1, these connections are direct and do not use an outbound proxy. See [Private network sources and targets](/operate/configuration/private-network-sources-and-targets).
 
 Additionally, if you want to use Power Automate integration for [workflows](/govern/workflows) in CluedIn and/or [Power Apps integration](/solutions/power-apps), you need to add specific URLs to your Azure Firewall as described [here](#power-apps-and-power-automate)
 
