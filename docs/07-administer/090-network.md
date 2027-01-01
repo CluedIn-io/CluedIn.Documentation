@@ -6,7 +6,7 @@ nav_order: 90
 permalink: /administer/network
 content_type: reference
 tags: ["administration", "network", "connectivity", "ip addresses"]
-last_modified: 2026-12-30
+last_modified: 2027-01-01
 ---
 
 ## On this page
@@ -33,4 +33,4 @@ Enter a destination **host or IP address** and a **port**, then select **Test co
 - **Success** shows the resolved IP address and the connection latency in milliseconds.
 - **Failure** shows the reason, such as a timeout or a refused connection.
 
-The destination must resolve to a publicly routable address. A destination that resolves to a loopback, private-network, link-local, or cloud metadata address (for example `169.254.169.254`) is rejected before CluedIn attempts a connection, so the test cannot be used to probe the cluster's own internal network. The test is also rate-limited per organization to prevent it being used to scan ports on other systems; if you hit the limit, wait a minute and try again.
+The destination must resolve to a publicly routable address. A destination that resolves to a loopback, private-network, link-local, or cloud metadata address (for example `169.254.169.254`) is rejected before CluedIn attempts a connection, so the test cannot be used to probe the cluster's own internal network. This is also the case when Scheduled Ingest and Scheduled Writeback are allowed to connect to your private network. To check such a system, test its connection instead. See [Private network sources and targets](/operate/configuration/private-network-sources-and-targets). The test is also rate-limited per organization to prevent it being used to scan ports on other systems; if you hit the limit, wait a minute and try again.
