@@ -9,7 +9,7 @@ content_type: how-to
 redirect_from: ["/deployment/infra-how-tos/configure-sso"]
 source_path: docs/190-paas-operations/configuration/020-setup-sso.md
 tags: ["deployment", "ama", "marketplace", "azure"]
-last_modified: 2024-02-29
+last_modified: 2027-01-02
 headerIcon: "paas"
 ---
 
@@ -295,9 +295,6 @@ Once you have connected to your cluster and you are able to issue commands using
 
 1. Change the **clientId** value to the client ID from your Azure app registration.
 
-    {:.important}
-    The client ID can't be empty, and the authority URL must start with `https://`. CluedIn skips an SSO configuration that breaks either rule, and the users of that organization can't sign in with SSO until it is corrected. The server log then has an error that starts with `Skipped the single sign-on definition`.
-
 1. Save the file and apply your SSO configuration by running the following command in Azure Cloud Shell:
 
     ```
@@ -315,3 +312,33 @@ If your SSO feature has been successfully applied, you should see something simi
 ![Terminal output with phase Active and status EnableSSO Feature active]({{ "/assets/images/ama/howtos/configure-sso-success-terminal.png" | relative_url }})
 
 If the **Phase** is not in the **Active** state, wait for 5 minutes and run the command again. If nothing changes, reach out to CluedIn support at <a href="mailto:support@cluedin.com">support@cluedin.com</a> for help in enabling your SSO.
+
+## If something goes wrong
+
+### The feature is active, but users can't sign in with SSO
+
+**Phase: Active** means that the feature was applied in Kubernetes. It doesn't confirm that CluedIn accepted the SSO configuration.
+
+In CluedIn 5.1 and later, the server checks each organization's SSO configuration when it starts, and skips one that is incomplete, for example because the client ID is empty. Other organizations can still sign in.
+
+1. Look for a skipped configuration in the log of the `cluedin-server` pod:
+
+    ```
+    kubectl logs deployment/cluedin-server -n cluedin | grep "Skipped the single sign-on definition"
+    ```
+
+    The end of the line says what is wrong, for example `The client id (ExternalId) is missing.` For other ways to read the logs, see [Check CluedIn logs](/operate/upgrade/common-upgrade-operations#check-cluedin-logs).
+
+1. Correct the value in **Cluedin-SSO-Config.yaml** and apply the file again:
+
+    ```
+    kubectl apply -n cluedin -f Cluedin-SSO-Config.yaml
+    ```
+
+1. Restart the server, because it reads SSO configurations only when it starts:
+
+    ```
+    kubectl rollout restart deployment cluedin-server -n cluedin
+    ```
+
+1. When the pod is ready, run the command from step 1 again. If it prints nothing, the configuration was accepted.
