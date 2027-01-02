@@ -78,17 +78,25 @@ You can review the users who have been already added to the role and add other u
 
 ## Who can assign which roles
 
-In CluedIn 5.1 and later, the following rules apply when you assign or remove a role, invite a user with a role, or create or edit a role.
+In CluedIn 5.1 and later, the following rules apply when you assign or remove a role, invite a user with a role, approve a role request, or create or edit a role.
 
 | Your role | What you can do |
 |--|--|
-| Admin | Everything, including the Admin role |
-| OrganizationAdmin | Everything, except for the Admin role |
-| Another role with access to users or roles | Assign, create, and edit only roles whose access levels are not higher than your own. You can't assign or remove the Admin and OrganizationAdmin roles. |
+| Admin | You can assign, remove, create, and edit all roles. |
+| OrganizationAdmin | You can assign, remove, create, and edit all roles except for Admin, also if a role has higher access levels than yours. |
+| Any other role with access to users or roles | You can assign, create, and edit only roles whose access levels are not higher than yours. Otherwise, CluedIn refuses the change and lists the claims that are too high. You can remove all roles except for Admin and OrganizationAdmin. |
 
-If a role has a higher access level than yours, CluedIn refuses the change and lists the claims that are too high.
+Admin is the role of the system administrators of the whole CluedIn installation. It is not one of the [default roles](/administer/users-and-roles/roles#default-roles) of an organization, and only another Admin can assign it.
 
-You can't remove a role that gives someone the last access to an administration claim, such as **Users** or **Roles**. Users who haven't accepted their invitation yet and deactivated users don't count.
+If you invite a user without selecting a role, the user gets the OrganizationUser role, whatever your own access levels are.
+
+### Keep at least one administrator
+
+Each organization needs at least one user with access to each of the main administration claims, such as **Users** and **Roles**. CluedIn refuses to remove a role from a user, or to lower the access levels of a role, if nobody else has that access. This applies to everyone, including users with the Admin role. In CluedIn 5.1 and later, users who haven't accepted their invitation yet and deactivated users don't count. CluedIn doesn't check this when you deactivate a user, so make sure that another administrator is active first.
+
+### Roles from single sign-on
+
+If **Automatic Role Synchronization** is turned on, the roles come from your identity provider, and the access levels of a CluedIn user don't limit them. Control who can assign the application roles in Microsoft Entra ID. CluedIn still keeps the last administrator, so a role that you removed in Microsoft Entra ID can stay assigned in CluedIn.
 
 ## Remove roles
 
