@@ -69,21 +69,23 @@ When the users or roles appear on the **Owners** tab of the element, they are gr
 
 ### Who can decide a change request
 
-A change request goes to the owners of the element and to the users who have Accountable access to the feature. If there are none, it goes to the users who have Accountable access to Tenant Management. You can never approve your own request.
+In CluedIn 5.1 and later, a change request goes to the owners of the element and to the users who have Accountable access to the feature. If there are none, it goes to the users who have Accountable access to Tenant Management. You can't approve your own request.
 
-- **Nobody else can approve the change.** CluedIn refuses the change right away and tells you which access is missing, for example, *Give someone Accountable access to Rule Builder*. No request is created. Give another user that access or ownership, and then make the change again.
+- **Nobody else can approve the change.** CluedIn refuses the change right away and tells you which access is missing, for example, *Give someone Accountable access to Rule Builder*. No request is created. Ask an administrator to give another user that access, and then make the change again. See [Assign or remove roles](/administer/users-and-roles/assign-roles). An owner can also approve the change, if their own access to the feature is at least Consulted.
 
-- **All approvers have left.** If every approver of an open request has been deactivated or removed from the organization, an administrator can approve or reject it, unless they made the request. The history of the request shows that an administrator decided it because no owner was left.
+- **All approvers have left.** If every approver of an open request has been deactivated or removed from the organization, a user with the Admin or OrganizationAdmin role can approve or reject it, unless they made the request. The history of the request shows that an administrator decided it, because no owner was left.
 
 - **The request changed while you were reviewing it.** CluedIn refuses your decision. Reload the page to see what the request proposes now, and then decide again.
 
 ### Withdraw a change request
 
-You can withdraw your own change request at any time before it is approved or rejected. Withdrawing closes the request without changing anything, and it is recorded in the audit log.
+In CluedIn 5.1 and later, you can withdraw your own change request at any time before it is approved or rejected. Withdrawing closes the request without changing anything, and nobody can approve it afterwards. It is recorded in the audit log of the element. If the **Approval Deadlines, Delegation and Force Change** feature is turned on, a user with the Admin or OrganizationAdmin role can also withdraw the requests of other users.
 
 **To withdraw a change request**
 
-1. Go to **Your change requests**, and then find the request on the **Pending** tab. You can also find it on the **Pending changes** tab of the element.
+1. On the navigation pane, go to **Home** > **My Tasks**, and then select **Your change requests**.
+
+1. On the **Pending** tab, find the request.
 
 1. Select **Withdraw**. If needed, leave a comment for the approvers.
 
