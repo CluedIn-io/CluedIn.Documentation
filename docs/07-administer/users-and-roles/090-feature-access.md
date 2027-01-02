@@ -67,6 +67,34 @@ Initially, the user who created the element—for example, a rule—is its owner
 
 When the users or roles appear on the **Owners** tab of the element, they are granted permission to approve or reject change requests submitted by other users. Also, if their access level for the relevant claim is at least Consulted, they can make changes directly without submitting them for approval.
 
+### Who can decide a change request
+
+In CluedIn 5.1 and later, a change request goes to the owners of the element and to the users who have Accountable access to the feature. If there are none, it goes to the users who have Accountable access to Tenant Management. You can't approve your own request.
+
+- **Nobody else can approve the change.** CluedIn refuses the change right away and tells you which access is missing, for example, *Give someone Accountable access to Rule Builder*. No request is created. Ask an administrator to give another user that access, and then make the change again. See [Assign or remove roles](/administer/users-and-roles/assign-roles). An owner can also approve the change, if their own access to the feature is at least Consulted.
+
+- **All approvers have left.** If every approver of an open request has been deactivated or removed from the organization, a user with the Admin or OrganizationAdmin role can approve or reject it, unless they made the request. The history of the request shows that an administrator decided it, because no owner was left.
+
+- **The request changed while you were reviewing it.** CluedIn refuses your decision. Reload the page to see what the request proposes now, and then decide again.
+
+### Withdraw a change request
+
+In CluedIn 5.1 and later, you can withdraw your own change request at any time before it is approved or rejected. Withdrawing closes the request without changing anything, and nobody can approve it afterwards. It is recorded in the audit log of the element. If the **Approval Deadlines, Delegation and Force Change** feature is turned on, a user with the Admin or OrganizationAdmin role can also withdraw the requests of other users.
+
+**To withdraw a change request**
+
+1. On the navigation pane, go to **Home** > **My Tasks**, and then select **Your change requests**.
+
+1. On the **Pending** tab, find the request.
+
+1. Select **Withdraw**. If needed, leave a comment for the approvers.
+
+1. Select **Withdraw** to confirm.
+
+    ![Withdraw this request dialog with an optional comment, opened from the Pending tab of the change requests]({{ "/assets/images/administration/user-access/withdraw-change-request.png" | relative_url }})
+
+The request moves to the **History** tab with the **Withdrawn** status. To see who withdrew it and their comment, select **View changes**.
+
 ## Combinations of claim access levels and ownership
 
 Since both claim access levels and ownership permissions regulate the activities that can be performed with an element within a CluedIn feature, it is important to understand how they work together. This section does not include the following combinations:
