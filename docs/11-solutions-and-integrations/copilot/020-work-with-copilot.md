@@ -8,7 +8,7 @@ permalink: /solutions/copilot/work-with-copilot
 content_type: how-to
 redirect_from: ["/microsoft-integration/copilot-integration/work-with-copilot"]
 source_path: docs/180-microsoft-integration/copilot/020-work-with-copilot.md
-last_modified: 2026-10-12
+last_modified: 2027-01-02
 ---
 
 ## On this page
@@ -73,6 +73,16 @@ The following sections list the Copilot skills currently available in CluedIn. S
 
 {:.important}
 The exact skills available to you can depend on the CluedIn version, enabled features, permissions, and the context in which Copilot is being used.
+
+### What Copilot can do for you
+
+From CluedIn 5.1, Copilot can only do what your own [access](/administer/users-and-roles/claims) allows:
+
+- If you don't have the claims that a skill needs, Copilot lists the missing claims and their access levels.
+- To change a rule, stream, deduplication project, or vocabulary key, you must be an owner of it (for a vocabulary key, an owner of its vocabulary) or have **Accountable** access to its claim. Otherwise, request the change on the page of that item, so that its owners can approve it.
+- If you have the **Admin** role, neither limit applies to you.
+
+Only you can see and change your Copilot chats. The chat of an AI agent or AI job is shared by everyone who has access to the **AI Agents** claim.
 
 ### AI Jobs
 

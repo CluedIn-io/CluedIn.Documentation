@@ -80,6 +80,9 @@ A platform is an external AI service provider that hosts and manages the AI mode
 
     The platform is created, and you can proceed to configure the deployment.
 
+{:.note}
+From CluedIn 5.1, if you later change the **Base URL** to another host, you need to enter the **API Key** again, both to test the connection and to save the platform. CluedIn never sends a saved key to a new host.
+
 ### Configure a deployment
 
 A deployment is a specific instance or configuration of an AI model hosted on a platform that AI agents use to perform their tasks. For GPT-based deployments, we recommend **GPT-5.1 or higher**. It defines how and where the AI model runs, including the model version, resource allocation, and any customizations applied.
