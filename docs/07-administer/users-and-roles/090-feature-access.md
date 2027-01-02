@@ -67,6 +67,32 @@ Initially, the user who created the element—for example, a rule—is its owner
 
 When the users or roles appear on the **Owners** tab of the element, they are granted permission to approve or reject change requests submitted by other users. Also, if their access level for the relevant claim is at least Consulted, they can make changes directly without submitting them for approval.
 
+### Who can decide a change request
+
+A change request goes to the owners of the element and to the users who have Accountable access to the feature. If there are none, it goes to the users who have Accountable access to Tenant Management. You can never approve your own request.
+
+- **Nobody else can approve the change.** CluedIn refuses the change right away and tells you which access is missing, for example, *Give someone Accountable access to Rule Builder*. No request is created. Give another user that access or ownership, and then make the change again.
+
+- **All approvers have left.** If every approver of an open request has been deactivated or removed from the organization, an administrator can approve or reject it, unless they made the request. The history of the request shows that an administrator decided it because no owner was left.
+
+- **The request changed while you were reviewing it.** CluedIn refuses your decision. Reload the page to see what the request proposes now, and then decide again.
+
+### Withdraw a change request
+
+You can withdraw your own change request at any time before it is approved or rejected. Withdrawing closes the request without changing anything, and it is recorded in the audit log.
+
+**To withdraw a change request**
+
+1. Go to **Your change requests**, and then find the request on the **Pending** tab. You can also find it on the **Pending changes** tab of the element.
+
+1. Select **Withdraw**. If needed, leave a comment for the approvers.
+
+1. Select **Withdraw** to confirm.
+
+    ![Withdraw this request dialog with an optional comment, opened from the Pending tab of the change requests]({{ "/assets/images/administration/user-access/withdraw-change-request.png" | relative_url }})
+
+The request moves to the **History** tab with the **Withdrawn** status. To see who withdrew it and their comment, select **View changes**.
+
 ## Combinations of claim access levels and ownership
 
 Since both claim access levels and ownership permissions regulate the activities that can be performed with an element within a CluedIn feature, it is important to understand how they work together. This section does not include the following combinations:
