@@ -329,16 +329,24 @@ In CluedIn 5.1 and later, the server checks each organization's SSO configuratio
 
     The end of the line says what is wrong, for example `The client id (ExternalId) is missing.` For other ways to read the logs, see [Check CluedIn logs](/operate/upgrade/common-upgrade-operations#check-cluedin-logs).
 
-1. Correct the value in **Cluedin-SSO-Config.yaml** and apply the file again:
+1. Correct the value in **Cluedin-SSO-Config.yaml**.
+
+1. Delete the feature, and then apply the corrected file:
 
     ```
+    kubectl delete -n cluedin -f Cluedin-SSO-Config.yaml
     kubectl apply -n cluedin -f Cluedin-SSO-Config.yaml
     ```
 
-1. Restart the server, because it reads SSO configurations only when it starts:
+    Applying the file without deleting the feature first has no effect. Kubernetes reports the feature as configured, but CluedIn keeps the SSO configuration it stored when the feature became active.
+
+    CluedIn restarts its servers by itself when it stores the new configuration, which briefly interrupts all organizations.
+
+1. Wait until the feature is **Active** again and the server has restarted:
 
     ```
-    kubectl rollout restart deployment cluedin-server -n cluedin
+    kubectl get features -n cluedin
+    kubectl rollout status deployment/cluedin-server -n cluedin
     ```
 
-1. When the pod is ready, run the command from step 1 again. If it prints nothing, the configuration was accepted.
+1. Run the command from step 1 again. If it prints nothing, the configuration was accepted.
