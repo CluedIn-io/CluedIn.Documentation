@@ -226,6 +226,8 @@ The preview image gives the record a more recognizable visual identity in parts 
 
 Use the **Properties** tab to choose the image value that should be used as the golden record's preview image.
 
+In CluedIn 5.1 and later, the image can be at most 16,384 pixels wide or high, and 50 megapixels in total. CluedIn refuses a larger image. Small versions of an animated GIF show only its first frame.
+
 ### Edit multiple properties in one transaction
 
 You can edit multiple properties of a golden record together and save those changes as a single transaction.
