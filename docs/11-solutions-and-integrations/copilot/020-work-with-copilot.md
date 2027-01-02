@@ -80,7 +80,7 @@ From CluedIn 5.1, Copilot can only do what your own [access](/administer/users-a
 
 - If you don't have the claims that a skill needs, Copilot lists the missing claims and their access levels.
 - To change a rule, stream, deduplication project, or vocabulary key, you must be an owner of it (for a vocabulary key, an owner of its vocabulary) or have **Accountable** access to its claim. Otherwise, request the change on the page of that item, so that its owners can approve it.
-- If you have the **Admin** role, neither limit applies to you. An API token is always limited to its own claims.
+- If you have the **Admin** role, neither limit applies to you.
 
 Only you can see and change your Copilot chats. The chat of an AI agent or AI job is shared by everyone who has access to the **AI Agents** claim.
 
