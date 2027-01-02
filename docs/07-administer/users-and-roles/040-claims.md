@@ -158,6 +158,16 @@ This claim covers the following actions:
 - Viewing a business domain.
 - Creating and editing a business domain.
 
+**AI Agents**
+
+This claim governs access to AI agents and their jobs. Learn more in [AI agents](/govern/ai-agents).
+
+This claim covers the following actions:
+
+- Viewing AI agents, AI jobs, and their results.
+- Creating and editing AI agents and AI jobs.
+- Viewing the **AI can help onboard** tile on the Home dashboard, in CluedIn 5.1 and later.
+
 **Access Control**
 
 This claim governs access to the feature that allows you to set up fine-grained control over access to specific golden records and vocabulary keys.

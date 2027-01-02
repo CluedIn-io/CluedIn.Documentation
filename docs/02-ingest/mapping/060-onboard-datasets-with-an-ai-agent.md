@@ -18,7 +18,13 @@ tags: ["management", "ai agents", "onboarding", "mapping", "data sets", "vocabul
 In this article, you will learn how to ask an AI agent, such as the built-in Data Architect, to onboard datasets that you have uploaded to CluedIn. The AI agent proposes how the datasets map to business domains, vocabularies, and vocabulary keys, shows you the complete plan, and creates nothing until you approve it.
 
 {:.note}
-When you upload one or more datasets, CluedIn notifies you that an AI agent, such as the built-in Data Steward, can help onboard them, with a link straight into that agent's chat. Until you act on it, the number of datasets awaiting onboarding is also shown in the **AI can help onboard** tile, in the **Requires Attention** section of the Home dashboard. The tile is shown only to users who have at least Informed access to the **AI Agents** claim.
+When you upload one or more datasets, CluedIn notifies you that an AI agent, such as the built-in Data Steward, can help onboard them, with a link straight into that agent's chat. Until you act on it, the number of datasets awaiting onboarding is also shown in the **AI can help onboard** tile, in the **Requires Attention** section of the Home dashboard.
+
+In CluedIn 5.1 and later:
+
+- The notification and the tile need the **AI Agent Chat** [feature](/administer/feature-flags), and the **Requires Attention** section needs the **New Home Page Widgets** feature. Both are off by default.
+- To see the tile, you need at least Informed access to the **Management** > [**AI Agents**](/administer/users-and-roles/claims#management) claim.
+- To select **Review datasets** or **Dismiss** in the notification, you need Accountable access to the **Admin** > **Tenant Management** claim.
 
 ## What the AI agent does
 
@@ -59,6 +65,7 @@ When you approve the plan, the AI agent creates the business domains, vocabulari
     | Management | Data Catalog | At least Informed |
     | Integration | Data Source Groups | At least Informed |
     | Management | Annotation | At least Informed |
+    | Management | AI Agents | At least Informed |
 
     To approve and execute an onboarding plan, you also need the access levels that the equivalent actions in the CluedIn UI need:
 

@@ -108,7 +108,8 @@ A deployment is a specific instance or configuration of an AI model hosted on a 
 
     The deployment is created, and you can proceed to configure the model endpoint.
 
-    CluedIn doesn't contact the model when you save a deployment. The deployment name is checked when you create an endpoint for it.
+    {:.note}
+    In CluedIn 5.1 and later, saving a deployment doesn't check its name, its platform, or the model. That check happens when you save an endpoint that uses the deployment. If you change a deployment that already has endpoints, open one of them and select **Test Connection** to make sure that it still works.
 
 ### Configure a model endpoint
 
@@ -137,9 +138,10 @@ An endpoint is the address (URL) through which AI agents communicate with the de
 
 1. Select **Create**.
 
-    CluedIn sends a short test request to the model before it saves the endpoint. If the model refuses the request, for example, because the deployment name is wrong, the endpoint isn't saved and you see the error message. Correct the deployment or the endpoint, and then try again. The same test runs when you save changes to an existing endpoint.
-
     The model endpoint is created, and you can proceed to [create AI agents and jobs](/govern/ai-agents/create-configure-and-run-an-ai-agent).
+
+    {:.note}
+    In CluedIn 5.1 and later, CluedIn sends a short test request to the model each time you create an endpoint or save changes to it. The request counts toward your model usage and AI spend. If the test fails, the endpoint isn't saved and you see the error message. Check the API key and base URL of the platform, the name of the deployment, and the endpoint type, and then try again.
 
 ## Configure organization-wide settings for AI agents
 
