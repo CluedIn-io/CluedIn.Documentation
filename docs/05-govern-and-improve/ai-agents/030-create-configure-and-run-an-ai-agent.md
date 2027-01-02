@@ -108,6 +108,32 @@ The new folder appears as a row in the list.
 
 - While viewing the folder's contents, drag the AI agent row and drop it onto **Root** in the breadcrumb. The AI agent returns to the root list. You can also remove the AI agent from the folder from its **Settings** tab by clearing the **Folder** field and selecting **Save**.
 
+## Set spend limits for an AI agent
+
+You can cap how much an AI agent may spend on AI requests. Limits are checked against the estimated spend of the agent's jobs. The spend limits on the **Budget** tab work the same way as the organization-wide spend limits on the **AI spend & usage** page.
+
+![The Budget tab of an AI agent with a daily spend limit of 5, a monthly spend limit of 100, and Block AI requests until the limit resets selected]({{ "/assets/images/management/ai-agents/set-spend-limits/budget-tab.png" | relative_url }})
+
+**To set spend limits for an AI agent**
+
+1. Open the AI agent, and then go to the **Budget** tab.
+
+1. In **Daily spend limit**, enter the most the agent may spend per day. The daily limit resets every day at 00:00 UTC. Enter `0` for no daily limit.
+
+1. In **Monthly spend limit**, enter the most the agent may spend per month. The monthly limit resets on the 1st of every month at 00:00 UTC. Enter `0` for no monthly limit. The monthly limit can't be lower than the daily limit.
+
+1. (Optional) To limit short bursts of spend, such as a job stuck in a loop, select **Show advanced limits**, and then enter a **Per-minute spend limit** or a **Per-hour spend limit**. These limits are checked against the last 60 seconds and the last 60 minutes.
+
+1. In **When a limit is reached**, decide whether to select **Block AI requests until the limit resets**. This checkbox is available only when at least one limit is higher than 0.
+
+    - Not selected (default): once a limit is reached, new runs of the agent's jobs are blocked until the limit resets. A run that is already in progress finishes.
+    - Selected: a run that is already in progress is also stopped as soon as it goes over a limit.
+
+1. Select **Save** at the bottom of the **Budget** tab. The limits take effect right away; you don't need to select **Save** at the top of the AI agent page. To undo your changes before saving them, select **Cancel**.
+
+{:.important}
+If the agent's jobs use model endpoints that bill in different currencies, each limit applies to each currency separately. For example, a daily limit of 5 blocks new runs once the agent has spent 5 in either currency, not once the total of both currencies reaches 5.
+
 ## Configure an AI agent job
 
 To enable an AI agent to perform a specific task, you must create and configure one or more **AI agent jobs**. A job defines a specific task assigned to the agent—such as detecting duplicates, identifying and resolving data quality issues, or generating rules—based on a specific set of golden records.
