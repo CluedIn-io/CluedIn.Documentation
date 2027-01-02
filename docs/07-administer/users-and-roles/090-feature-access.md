@@ -65,7 +65,7 @@ Initially, the user who created the element—for example, a rule—is its owner
 
     ![Animation: on the Owners tab of a rule, selecting Add, choosing users or roles, selecting their checkboxes, and selecting Add]({{ "/assets/images/administration/user-access/add-owner-role.gif" | relative_url }})
 
-When the users or roles appear on the **Owners** tab of the element, they are granted permission to approve or reject change requests submitted by other users. Also, if their access level for the relevant claim is at least Consulted, they can make changes directly without submitting them for approval.
+When the users or roles appear on the **Owners** tab of the element, they are granted permission to approve or reject change requests submitted by other users. Also, if their access level for the relevant claim is at least Consulted, they can make changes directly without submitting them for approval. An exception is a job that deletes records. See [Approval of job changes](/administer/jobs#approval-of-job-changes).
 
 ## Combinations of claim access levels and ownership
 
