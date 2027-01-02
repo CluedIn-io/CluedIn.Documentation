@@ -295,6 +295,9 @@ Once you have connected to your cluster and you are able to issue commands using
 
 1. Change the **clientId** value to the client ID from your Azure app registration.
 
+    {:.important}
+    The client ID can't be empty, and the authority URL must start with `https://`. CluedIn skips an SSO configuration that breaks either rule, and the users of that organization can't sign in with SSO until it is corrected. The server log then has an error that starts with `Skipped the single sign-on definition`.
+
 1. Save the file and apply your SSO configuration by running the following command in Azure Cloud Shell:
 
     ```
