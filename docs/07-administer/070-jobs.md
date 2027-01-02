@@ -7,7 +7,7 @@ permalink: /administer/jobs
 content_type: how-to
 redirect_from: ["/management/jobs", "/development/one-time-jobs", "/development/recurring-time-jobs", "/development/scheduled-time-jobs"]
 tags: ["management", "jobs", "scheduling", "rules", "graphql"]
-last_modified: 2026-09-24
+last_modified: 2027-01-02
 ---
 
 ## On this page
@@ -55,6 +55,29 @@ A job combines two main concepts:
 
 The available action determines the configuration required by the job.
 
+### Approval of job changes
+
+Whether your change applies right away depends on your [access level](/administer/users-and-roles/roles#supported-access-levels) for the **Jobs** [claim](/administer/users-and-roles/claims) and on whether you own the job:
+
+- With Accountable access, your changes apply right away.
+- With Consulted access, you can change, run, pause, or stop the jobs you own. For a job you don't own, your change is sent to the job's owners and the users with Accountable access for approval.
+
+In CluedIn 5.1 and later, you also need approval from a user with Accountable access, even for a job you own, when a **Run Bulk Actions** job deletes records:
+
+- When you create a job with the **Delete entity** bulk action.
+- When you add **Delete entity** to your job, or change the filters or bulk actions of a job that has it.
+
+If nobody has Accountable access to **Jobs**, users with Accountable access to **Tenant Management** decide.
+
+A new job appears in the list only after it's approved. A changed job keeps its current configuration until then. To follow or decide a request, see [Manage approval requests](/govern/workflows/manage-approval-requests).
+
+{:.important}
+This extra approval doesn't apply to **Retention And Purge** jobs, which also delete records. It also doesn't apply to jobs created before the upgrade to CluedIn 5.1, so review your existing jobs that delete records.
+
+### Permissions of Run Bulk Actions jobs
+
+In CluedIn 5.1 and later, a **Run Bulk Actions** job runs with the permissions of the user who created it, whatever its bulk actions do. The run fails if that user is blocked or no longer has the access to the **Data Management** claim that the bulk actions need: Consulted for **Delete entity**, and Informed for the others. To fix this, restore the user's access, or have another user create the job again.
+
 ## Schedule rule execution
 
 You can create a job that runs or reprocesses a rule on a recurring schedule.
@@ -92,7 +115,7 @@ Examples of GraphQL actions include:
 For the available GraphQL bulk actions and query examples, see [GraphQL actions](/publish/graphql/graphql-actions).
 
 {:.important}
-GraphQL actions can modify or reprocess large numbers of records. Review the query, filters, and action carefully before scheduling a recurring job.
+GraphQL actions can modify or reprocess large numbers of records. Review the query, filters, and action carefully before scheduling a recurring job. A job that deletes records may need approval. See [Approval of job changes](#approval-of-job-changes).
 
 ### Example
 
