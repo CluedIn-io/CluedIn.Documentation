@@ -31,6 +31,8 @@ The following diagram shows the flow of processing role requests.
 
     The dialog opens where you can view the details of the access request.
 
+    In CluedIn 5.1 and later, if the user who sent the request no longer exists, the dialog says so and you can only reject the request.
+
 1. In the **Granting Access To** dialog box, do the following:
 
     1. Review the access level and select another level if necessary.
