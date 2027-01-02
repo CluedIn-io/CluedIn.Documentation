@@ -76,6 +76,20 @@ You can review the users who have been already added to the role and add other u
 
     The users will receive an email about the role changes. For the changes to take effect, the users have to sign out and sign in again.
 
+## Who can assign which roles
+
+In CluedIn 5.1 and later, the following rules apply when you assign or remove a role, invite a user with a role, or create or edit a role.
+
+| Your role | What you can do |
+|--|--|
+| Admin | Everything, including the Admin role |
+| OrganizationAdmin | Everything, except for the Admin role |
+| Another role with access to users or roles | Assign, create, and edit only roles whose access levels are not higher than your own. You can't assign or remove the Admin and OrganizationAdmin roles. |
+
+If a role has a higher access level than yours, CluedIn refuses the change and lists the claims that are too high.
+
+You can't remove a role that gives someone the last access to an administration claim, such as **Users** or **Roles**. Users who haven't accepted their invitation yet and deactivated users don't count.
+
 ## Remove roles
 
 The following diagram shows the flow of removing roles from users.

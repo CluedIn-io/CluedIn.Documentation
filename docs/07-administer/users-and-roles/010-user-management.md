@@ -96,6 +96,8 @@ If you want to prevent the user from signing in to CluedIn, deactivate the user.
 
 For SSO users, you can revoke user access in Azure Active Directory. For users added to CluedIn by their email address, you can deactivate them in CluedIn.
 
+In CluedIn 5.1 and later, a user who is deactivated in CluedIn can't sign in using SSO either.
+
 The following diagram shows the flow of deactivating a user in CluedIn.
 
 ![Diagram: a user with the required access level deactivates a user, after which that user cannot sign in to CluedIn]({{ "/assets/images/administration/user-management/deactivate-user-diagram.gif" | relative_url }})

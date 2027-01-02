@@ -241,6 +241,25 @@ The following table provides a list of the CluedIn application roles and recomme
 | Deduplication Administrator | DeduplicationAdministrator | Role responsible for creating and maintaining Deduplication Projects and merging the results back into the system |
 | Data Steward Administrator | DataStewardAdministrator | Role responsible for approving changes made by Data Stewards |
 
+## How CluedIn finds the account of an SSO user
+
+In CluedIn 5.1 and later, CluedIn looks for an existing account by the email address or the user principal name (UPN) from the identity provider. It doesn't use the display name. After the first sign-in, the account is linked to the user in the identity provider.
+
+If the account is [deactivated](/administer/users-and-roles/user-management#deactivate-user) in CluedIn, the user can't sign in using SSO either.
+
+## Accept sign-ins only from your tenant
+
+In CluedIn 5.1 and later, CluedIn can check where an SSO sign-in comes from. This is useful when your application registration accepts accounts from any Microsoft Entra ID tenant. The check is off by default.
+
+| Setting | Default value | Description |
+|--|--|--|
+| `Authentication.Sso.ValidateIssuer` | `false` | For Microsoft Entra ID, the tenant of the user must be the tenant that is stored for your organization. For other identity providers, the issuer must match the metadata of the provider. CluedIn refuses all other sign-ins. |
+
+To turn on the check, set the environment variable `CLUEDIN_appSettings__Authentication_Sso_ValidateIssuer: "true"` for the CluedIn server, and then restart it. The setting applies to all organizations in the cluster.
+
+{:.important}
+Before you turn on the check, make sure that the Microsoft Entra tenant ID is stored for every organization that uses SSO. Otherwise, the users of that organization can't sign in using SSO.
+
 ## Create Kubernetes secret and enable SSO via Helm
 
 {:.important}
