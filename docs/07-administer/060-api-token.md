@@ -67,7 +67,7 @@ In CluedIn 5.1 and later, you can limit a new API token to certain endpoints, an
 
 You set the restrictions when you create the token. You can't change them afterwards.
 
-- **Allowed endpoints** – enter one endpoint per line: an optional HTTP method, and then a path. Use `*` for any single part of the path, and a final `**` for the rest of it. For example, `GET /api/entity/*`. Don't include a query string or a placeholder in braces, such as `{id}`. If you leave the field empty, the token can call every endpoint.
+- **Allowed endpoints** – enter one endpoint per line: an optional HTTP method, and then a path. Use `*` for any single part of the path, and a final `**` for the rest of it. For example, `GET /api/entity/*`. Don't include a query string or a placeholder in brackets, such as `{id}` or `<id>`. If you leave the field empty, the token can call every endpoint.
 - **Access control policies** – select the policies to bind the token to. Requests made with the token see only the data that these policies grant, even if you can see more. If you select none, the token isn't bound to policies.
 
 The endpoints and policies of one token can be at most 4,096 characters together.
@@ -76,6 +76,7 @@ A restricted token can't do the following:
 
 - Generate another API token, or see the values of existing ones.
 - Use the Copilot chat.
+- Create a Microsoft Fabric or Azure Databricks sync schedule, or change the endpoint URL of a Microsoft Fabric one.
 - Connect Grafana to CluedIn.
 
 A token that is bound to access control policies also can't use clean projects or Copilot skills.
