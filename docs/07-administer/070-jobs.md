@@ -55,6 +55,13 @@ A job combines two main concepts:
 
 The available action determines the configuration required by the job.
 
+### Jobs that delete records
+
+In CluedIn 5.1, a job that uses the **Run Entity Actions** action to delete records needs approval from a user with Accountable access to the **Jobs** [claim](/administer/users-and-roles/claims). You don't need approval if you have that access yourself.
+
+- Approval is needed when you create the job and when you change its actions, even if you own the job.
+- The job runs with the permissions of the user who created it. If that user can no longer delete records, the job doesn't run.
+
 ## Schedule rule execution
 
 You can create a job that runs or reprocesses a rule on a recurring schedule.
