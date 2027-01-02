@@ -59,6 +59,30 @@ API tokens allow external systems and applications to authenticate and interact 
     {:.important}  
     You will not be able to see the token value again once you leave the page.  
 
+## Restrict what a token can reach
+
+In CluedIn 5.1 and later, you can limit a new API token to certain endpoints, and to the data that certain access control policies grant. This needs the **API Token Restrictions** feature. It is a beta feature and is off by default. To turn it on, go to **Administration** > **Feature Flags**. For what beta means, see [Feature flags](/administer/feature-flags).
+
+![The Create API token panel with the Allowed endpoints and Access control policies fields]({{ "/assets/images/administration/api-token/restrictions.png" | relative_url }})
+
+You set the restrictions when you create the token. You can't change them afterwards.
+
+- **Allowed endpoints** – enter one endpoint per line: an optional HTTP method, and then a path. Use `*` for any single part of the path, and a final `**` for the rest of it. For example, `GET /api/entity/*`. Don't include a query string or a placeholder in braces, such as `{id}`. If you leave the field empty, the token can call every endpoint.
+- **Access control policies** – select the policies to bind the token to. Requests made with the token see only the data that these policies grant, even if you can see more. If you select none, the token isn't bound to policies.
+
+The endpoints and policies of one token can be at most 4,096 characters together.
+
+A restricted token can't do the following:
+
+- Generate another API token, or see the values of existing ones.
+- Use the Copilot chat.
+- Connect Grafana to CluedIn.
+
+A token that is bound to access control policies also can't use clean projects or Copilot skills.
+
+{:.important}
+Turning the feature off only stops new restricted tokens. Tokens that already have restrictions keep them.
+
 ## Manage API tokens
 
 - **View Active Tokens**: The **Administration** > **API Tokens** page lists all currently active tokens.  
