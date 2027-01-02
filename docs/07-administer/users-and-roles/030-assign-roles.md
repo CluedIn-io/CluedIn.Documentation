@@ -84,7 +84,7 @@ In CluedIn 5.1 and later, the following rules apply when you assign or remove a 
 |--|--|
 | Admin | You can assign, remove, create, and edit all roles. |
 | OrganizationAdmin | You can assign, remove, create, and edit all roles except for Admin, also if a role has higher access levels than yours. |
-| Any other role with access to users or roles | You can assign, create, and edit only roles whose access levels are not higher than yours. Otherwise, CluedIn refuses the change and lists the claims that are too high. You can remove all roles except for Admin and OrganizationAdmin. |
+| Any other role with access to users or roles | You can't assign, remove, create, or edit the Admin and OrganizationAdmin roles, whatever your access levels are. You can assign, create, and edit other roles only if their access levels are not higher than yours. Otherwise, CluedIn refuses the change and lists the claims that are too high. You can remove all other roles. |
 
 Admin is the role of the system administrators of the whole CluedIn installation. It is not one of the [default roles](/administer/users-and-roles/roles#default-roles) of an organization, and only another Admin can assign it.
 

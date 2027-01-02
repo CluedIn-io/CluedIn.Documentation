@@ -137,7 +137,7 @@ When enabling single sign-on to your CluedIn application, it is possible to also
 1. Select **Save**.
 
 {:.important}
-A multitenant application can accept users of any Microsoft Entra ID tenant. To accept only sign-ins from your own tenant, see [Accept sign-ins only from your tenant](#optional-accept-sign-ins-only-from-your-tenant).
+A multitenant application can accept users of any Microsoft Entra ID tenant. To accept only sign-ins from your own tenant, see [Accept sign-ins only from your tenant](#optional-accept-sign-ins-only-from-your-tenant). That check also refuses invited guests from other Microsoft Entra ID tenants, unless they sign in through your tenant.
 
 This will allow guests invited to your Microsoft Entra ID to be able to use this application for single sign-on. The process remains the same whereby the user signs in like you normally would.
 
@@ -346,6 +346,7 @@ In CluedIn 5.1 and later, CluedIn can check which Microsoft Entra ID tenant issu
 The check uses the tenant that issued the sign-in, and not the home tenant of a guest:
 
 - Guests who sign in through your tenant are accepted.
+- If the authority URL contains `/common` or `/organizations`, Microsoft Entra ID usually signs in users of other Microsoft Entra ID tenants through their home tenant. CluedIn then refuses them, also if they are invited guests in your tenant. If such guests need access, test the sign-in with one of them when you turn on the check.
 - Users of Okta, Auth0, and other identity providers that are [federated through Microsoft Entra ID](/operate/identity-providers/external-idp-entra-sso) are accepted in the same way, because Microsoft Entra ID issues the sign-in.
 
 **Prerequisites**
