@@ -26,6 +26,51 @@ The primary action on the deduplication project level is the generation of match
 {:.important}
 Instructions on how to process groups of duplicates, including merging and unmerging, are provided in the [Manage groups of duplicates](/master/deduplication/manage-groups-of-duplicates) article.
 
+## Preview the records in scope
+
+The **Preview** tab shows a sample of the golden records that the project's business domain and filters currently include, and the total number of records in scope. Use it to check the scope before or after you add matching rules.
+
+**To choose the columns in the preview**
+
+1. On the **Preview** tab, select **Columns**.
+
+1. Select **Add Column**, and then do one of the following:
+
+    - Select **Entity Property** to add a golden record property, such as **Created date** or **Origin entity code**.
+
+    - Select **Vocabulary** to add vocabulary keys, for example the keys that your matching rules compare. Move the keys to the list on the right, and then select **Add**.
+
+1. To remove a column, select the delete icon next to it. To change the order, drag the column in the list. When you are done, select **Finish**.
+
+    The preview shows each sampled record's value for the selected columns. The columns are remembered for the project in your browser.
+
+    ![Preview tab of a deduplication project showing Name, Business domain, the user.email vocabulary key and Created date columns]({{ "/assets/images/management/deduplication/scope-preview-columns.png" | relative_url }})
+
+## Review the project report
+
+The **Report** tab summarizes the project's results:
+
+- **Proposal groups** – the number of golden records before and after merging, and every group with its category (**Safe to merge**, **Needs attention**, **Merged** or **Declined**), confidence, matching rules, the reasons a group needs attention, and each record's match score and **Matched values** (the record's values for the vocabulary keys that the project's matching rules compare).
+
+- **Merge report** – the number of merged groups and records, and charts of merged groups by confidence and by matching rule.
+
+- **Run history** – every matching run with its start and completion time, status, runtime, number of results and, where available, performance statistics.
+
+![Report tab of a deduplication project showing the proposal group statistics and the group table with the Matched values column]({{ "/assets/images/management/deduplication/report-tab.png" | relative_url }})
+
+You can download the report in two formats:
+
+- **Download as PDF** – opens the print dialog, where you can save the report as a PDF. Besides the summary and run history, the PDF lists every group with its confidence, matching rules and attention reasons, and each record's ID, origin code, matched values, match score and whether it was excluded from the merge. It also states the confidence thresholds used.
+
+- **Export to Excel** – downloads a workbook with the following sheets:
+
+    | Sheet | Contents |
+    |--|--|
+    | **Summary** | The headline counts, the confidence thresholds (safe to merge, weak record match, and the project's auto-approve threshold if set), and the vocabulary keys compared. |
+    | **Possible matches** | One row per record in each group that has not been merged or rejected yet, including unmerged groups: group and golden record IDs, matched values, record match score, group confidence, the threshold used and whether the group meets it. The threshold used is the project's auto-approve threshold if one is set, otherwise the safe to merge threshold. |
+    | **Proposal groups** | One row per record in every group, with its group's category, status, confidence, matching rules and attention reasons, and the record's matched values and score. |
+    | **Safe to merge**, **Needs extra attention** | The same rows, for the groups in each category. |
+
 ## Generate matches
 
 The process of generating matches involves analyzing a specified set of golden records with the goal of finding duplicates among them based on your matching rules.
