@@ -136,6 +136,9 @@ When enabling single sign-on to your CluedIn application, it is possible to also
 
 1. Select **Save**.
 
+{:.important}
+A multitenant application can accept users of any Microsoft Entra ID tenant. To accept only sign-ins from your own tenant, see [Accept sign-ins only from your tenant](#optional-accept-sign-ins-only-from-your-tenant). That check also refuses invited guests from other Microsoft Entra ID tenants, unless they sign in through your tenant.
+
 This will allow guests invited to your Microsoft Entra ID to be able to use this application for single sign-on. The process remains the same whereby the user signs in like you normally would.
 
 ### Add API permissions for Microsoft Graph
@@ -312,3 +315,62 @@ If your SSO feature has been successfully applied, you should see something simi
 ![Terminal output with phase Active and status EnableSSO Feature active]({{ "/assets/images/ama/howtos/configure-sso-success-terminal.png" | relative_url }})
 
 If the **Phase** is not in the **Active** state, wait for 5 minutes and run the command again. If nothing changes, reach out to CluedIn support at <a href="mailto:support@cluedin.com">support@cluedin.com</a> for help in enabling your SSO.
+
+## How CluedIn finds the account of an SSO user
+
+In CluedIn 5.1 and later, CluedIn does the following when a user signs in using SSO:
+
+1. CluedIn looks for the account that is already linked to the user in the identity provider. If the email address of the user changes later, CluedIn still finds the account in this way.
+
+1. If there is no linked account, CluedIn looks for an account with the email address of the user, and then for an account with the user principal name (UPN). If it finds one, CluedIn links it to the user.
+
+1. If there is no such account, CluedIn creates one.
+
+If a user is deleted and created again in the identity provider with the same email address, CluedIn finds the same account by that address.
+
+Earlier versions also looked for an account by the display name of the user. Before you upgrade to CluedIn 5.1, make sure that the email address of each existing account matches the email address or the UPN in the identity provider. Otherwise, the user gets a new account without roles.
+
+To block the access of a user, see [Deactivate user](/administer/users-and-roles/user-management#deactivate-user).
+
+## Optional: Accept sign-ins only from your tenant
+
+In CluedIn 5.1 and later, CluedIn can check which Microsoft Entra ID tenant issued an SSO sign-in. The check is off by default. We recommend that you use it if CluedIn accepts sign-ins from any Microsoft Entra ID tenant, that is, if the authority URL of your SSO configuration contains `/common` or `/organizations`. Without the check, a user of another tenant who has the email address of a CluedIn user could sign in to the account of that user.
+
+{:.important}
+(For SaaS users) You can't change this setting yourself. Reach out to CluedIn support at <a href="mailto:support@cluedin.com">support@cluedin.com</a>.
+
+| Setting | Default value | Description |
+|--|--|--|
+| `Authentication.Sso.ValidateIssuer` | `false` | If `true`, the tenant that issued the sign-in must be the tenant that is stored for your organization. CluedIn refuses all other sign-ins. |
+
+The check uses the tenant that issued the sign-in, and not the home tenant of a guest:
+
+- Guests who sign in through your tenant are accepted.
+- If the authority URL contains `/common` or `/organizations`, Microsoft Entra ID usually signs in users of other Microsoft Entra ID tenants through their home tenant. CluedIn then refuses them, also if they are invited guests in your tenant. If such guests need access, test the sign-in with one of them when you turn on the check.
+- Users of Okta, Auth0, and other identity providers that are [federated through Microsoft Entra ID](/operate/identity-providers/external-idp-entra-sso) are accepted in the same way, because Microsoft Entra ID issues the sign-in.
+
+**Prerequisites**
+
+- The Microsoft Entra tenant ID is stored for every organization that uses SSO. CluedIn stores it when you connect an organization to Microsoft Entra ID from CluedIn, as in [multi-tenant SaaS](/administer/users-and-roles/mt-saas-sso-roles). The `enableSso` configuration on this page has no tenant ID. If you used it, reach out to CluedIn support before you turn on the check. Otherwise, nobody in the organization can sign in using SSO.
+
+- You have an account that can sign in without SSO, in case you need to change the configuration.
+
+**To turn on the check**
+
+1. Add the following value to the `cluedin-server` config map. For the commands, see [Apply your log level](/operate/configuration/configure-logging#apply-your-log-level).
+
+    ```yaml
+    CLUEDIN_appSettings__Authentication_Sso_ValidateIssuer: "true"
+    ```
+
+    The setting applies to all organizations in the cluster.
+
+1. Restart the server by running the following command:
+
+    ```
+    kubectl rollout restart deployment/cluedin-server -n cluedin
+    ```
+
+1. Sign in using SSO to verify that users of your tenant are accepted.
+
+A refused user sees the message _Your organization does not accept sign-ins from this tenant or identity provider._ The server log contains the reason, including the expected and the actual tenant ID. If users of your own tenant are refused, set the value to `"false"` and restart the server again.

@@ -77,7 +77,7 @@ In CluedIn 5.1 and later, you can invite several users at once and choose their 
 
 1. In **Email addresses**, enter or paste the addresses, separated by new lines, commas, or semicolons.
 
-1. (Optional) In **Roles**, select the roles for all users in this invitation. If you don't select any, the users get the default OrganizationUser role.
+1. (Optional) In **Roles**, select the roles for all users in this invitation. If you don't select any, the users get the default OrganizationUser role. You can't select every role, see [Who can assign which roles](/administer/users-and-roles/assign-roles#who-can-assign-which-roles).
 
 1. In the lower-right corner, select the **Invite** button, which shows the number of users.
 
@@ -94,7 +94,11 @@ Because the users are part of your SSO domain, they do not need an invite. They 
 
 If you want to prevent the user from signing in to CluedIn, deactivate the user.
 
-For SSO users, you can revoke user access in Azure Active Directory. For users added to CluedIn by their email address, you can deactivate them in CluedIn.
+How to block a user depends on how they sign in:
+
+- **With an email address and a password** – deactivate the user in CluedIn.
+- **Using SSO, in CluedIn 5.1 and later** – deactivate the user in CluedIn. We recommend that you also revoke their access in Azure Active Directory.
+- **Using SSO, in earlier versions** – revoke the access of the user in Azure Active Directory. If you only deactivate the user in CluedIn, they may still be able to sign in using SSO.
 
 The following diagram shows the flow of deactivating a user in CluedIn.
 

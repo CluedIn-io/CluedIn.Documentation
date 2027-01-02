@@ -37,7 +37,7 @@ The following diagram shows the flow of processing role requests.
 
         The information message below the selected access level helps you understand the permissions that will be granted to the user.
 
-    1. Select a role to assign to the user.
+    1. Select a role to assign to the user. Your own role limits which roles you can assign, see [Who can assign which roles](/administer/users-and-roles/assign-roles#who-can-assign-which-roles).
 
         ![Granting Access To consume.streams dialog with (a) the access level Consulted and (b) the role DataArchitect selected, and the Grant Access button]({{ "/assets/images/administration/roles/role-request-1.png" | relative_url }})
 
