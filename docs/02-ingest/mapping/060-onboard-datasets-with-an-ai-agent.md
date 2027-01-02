@@ -65,7 +65,7 @@ When you approve the plan, the AI agent creates the business domains, vocabulari
     | Management | Data Catalog | At least Informed |
     | Integration | Data Source Groups | At least Informed |
     | Management | Annotation | At least Informed |
-    | Management | AI Agents | At least Informed |
+    | Management | AI Agents | At least Consulted |
 
     To approve and execute an onboarding plan, you also need the access levels that the equivalent actions in the CluedIn UI need:
 
