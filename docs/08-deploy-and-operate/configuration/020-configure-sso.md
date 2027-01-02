@@ -9,7 +9,7 @@ content_type: how-to
 redirect_from: ["/deployment/infra-how-tos/configure-sso"]
 source_path: docs/190-paas-operations/configuration/020-setup-sso.md
 tags: ["deployment", "ama", "marketplace", "azure"]
-last_modified: 2024-02-29
+last_modified: 2027-01-02
 headerIcon: "paas"
 ---
 
@@ -312,3 +312,41 @@ If your SSO feature has been successfully applied, you should see something simi
 ![Terminal output with phase Active and status EnableSSO Feature active]({{ "/assets/images/ama/howtos/configure-sso-success-terminal.png" | relative_url }})
 
 If the **Phase** is not in the **Active** state, wait for 5 minutes and run the command again. If nothing changes, reach out to CluedIn support at <a href="mailto:support@cluedin.com">support@cluedin.com</a> for help in enabling your SSO.
+
+## If something goes wrong
+
+### The feature is active, but users can't sign in with SSO
+
+**Phase: Active** means that the feature was applied in Kubernetes. It doesn't confirm that CluedIn accepted the SSO configuration.
+
+In CluedIn 5.1 and later, the server checks each organization's SSO configuration when it starts, and skips one that is incomplete, for example because the client ID is empty. Other organizations can still sign in.
+
+1. Look for a skipped configuration in the log of the `cluedin-server` pod:
+
+    ```
+    kubectl logs deployment/cluedin-server -n cluedin | grep "Skipped the single sign-on definition"
+    ```
+
+    The end of the line says what is wrong, for example `The client id (ExternalId) is missing.` For other ways to read the logs, see [Check CluedIn logs](/operate/upgrade/common-upgrade-operations#check-cluedin-logs).
+
+1. Correct the value in **Cluedin-SSO-Config.yaml**.
+
+1. Delete the feature, and then apply the corrected file:
+
+    ```
+    kubectl delete -n cluedin -f Cluedin-SSO-Config.yaml
+    kubectl apply -n cluedin -f Cluedin-SSO-Config.yaml
+    ```
+
+    Applying the file without deleting the feature first has no effect. Kubernetes reports the feature as configured, but CluedIn keeps the SSO configuration it stored when the feature became active.
+
+    CluedIn restarts its servers by itself when it stores the new configuration, which briefly interrupts all organizations.
+
+1. Wait until the feature is **Active** again and the server has restarted:
+
+    ```
+    kubectl get features -n cluedin
+    kubectl rollout status deployment/cluedin-server -n cluedin
+    ```
+
+1. Run the command from step 1 again. If it prints nothing, the configuration was accepted.
