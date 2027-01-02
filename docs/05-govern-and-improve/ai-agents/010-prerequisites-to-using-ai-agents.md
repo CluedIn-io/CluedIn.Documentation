@@ -108,6 +108,8 @@ A deployment is a specific instance or configuration of an AI model hosted on a 
 
     The deployment is created, and you can proceed to configure the model endpoint.
 
+    CluedIn doesn't contact the model when you save a deployment. The deployment name is checked when you create an endpoint for it.
+
 ### Configure a model endpoint
 
 An endpoint is the address (URL) through which AI agents communicate with the deployed AI model. It serves as the access point for sending requests and receiving responses from the AI service. Typically, each deployment is associated with a unique endpoint, establishing a one-to-one mapping between them.
@@ -134,6 +136,8 @@ An endpoint is the address (URL) through which AI agents communicate with the de
     ![The Create pane for an AI endpoint, with Name, Deployment set to gpt-4.1, and Endpoint Type set to Chat]({{ "/assets/images/management/ai-agents/configure-an-endpoint/create_endpoint_pane.png" | relative_url }})
 
 1. Select **Create**.
+
+    CluedIn sends a short test request to the model before it saves the endpoint. If the model refuses the request, for example, because the deployment name is wrong, the endpoint isn't saved and you see the error message. Correct the deployment or the endpoint, and then try again. The same test runs when you save changes to an existing endpoint.
 
     The model endpoint is created, and you can proceed to [create AI agents and jobs](/govern/ai-agents/create-configure-and-run-an-ai-agent).
 
