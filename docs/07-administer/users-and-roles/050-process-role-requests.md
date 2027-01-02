@@ -31,6 +31,8 @@ The following diagram shows the flow of processing role requests.
 
     The dialog opens where you can view the details of the access request.
 
+    If the dialog says that the user could not be found, stop here and see [If something goes wrong](#if-something-goes-wrong).
+
 1. In the **Granting Access To** dialog box, do the following:
 
     1. Review the access level and select another level if necessary.
@@ -44,3 +46,19 @@ The following diagram shows the flow of processing role requests.
     1. In the lower-right corner, select **Grant Access**.
 
     The user will receive a notification about the role changes. For the changes to take effect, the user has to sign out and sign in again.
+
+## If something goes wrong
+
+**The user who requested this access could not be found. You can only reject the request.**
+
+There is no account to give the role to, for example because it was deleted after the request was sent. To reject the request:
+
+1. Close the dialog.
+
+1. In the **Actions** column, select **Reject**.
+
+1. Enter the reason, and then confirm.
+
+The request moves from the **Pending** tab to the **History** tab, together with your reason.
+
+CluedIn shows this message in version 5.1 and later.
